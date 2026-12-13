@@ -24,7 +24,8 @@ python scripts/parse_individual_results.py
 ```
 
 This writes `data/parsed/archer_results.json`, with one record per archer and
-round, including class, position, and season total.
+round, including class, position, and season total. Zero-score rounds are
+omitted because they indicate that no points were submitted.
 
 ## GitHub Pages
 

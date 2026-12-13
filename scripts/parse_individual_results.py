@@ -111,7 +111,7 @@ def _records_for_archer(
     results = []
     for round_number, column in rounds:
         score = _number(_cell(row, column))
-        if score is None:
+        if score is None or score == 0:
             continue
         results.append({
             "season": season,

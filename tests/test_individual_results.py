@@ -14,7 +14,7 @@ class IndividualResultParserTests(unittest.TestCase):
 
         results = parse_junior_rows(rows, "2026/2027", "junior.xlsx")
 
-        self.assertEqual(len(results), 4)
+        self.assertEqual(len(results), 3)
         self.assertEqual(
             results[0],
             {
@@ -31,8 +31,8 @@ class IndividualResultParserTests(unittest.TestCase):
                 "source": "junior.xlsx",
             },
         )
-        self.assertEqual(results[1]["score"], 0)
-        self.assertEqual(results[2]["style"], "Barebow")
+        self.assertEqual(results[1]["style"], "Barebow")
+        self.assertEqual({result["score"] for result in results}, {270, 275, 280})
 
     def test_senior_parser_handles_multiple_bow_tables(self):
         rows = [
@@ -44,11 +44,11 @@ class IndividualResultParserTests(unittest.TestCase):
 
         results = parse_senior_rows(rows, "2025/2026", "senior.xlsx")
 
-        self.assertEqual(len(results), 4)
+        self.assertEqual(len(results), 3)
         self.assertEqual(results[0]["style"], "Recurve")
         self.assertEqual(results[0]["class"], "RM")
-        self.assertEqual(results[2]["style"], "Traditional")
-        self.assertEqual(results[2]["archer"], "Archer Two")
+        self.assertEqual(results[1]["style"], "Traditional")
+        self.assertEqual(results[1]["archer"], "Archer Two")
 
 
 if __name__ == "__main__":

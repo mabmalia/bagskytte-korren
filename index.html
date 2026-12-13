@@ -49,15 +49,11 @@
             <span class="filter-label">BÅGKLASS</span>
             <select id="style-filter" aria-label="Filtrera på bågklass"></select>
           </label>
-          <label class="filter-field class-filter-field">
-            <span id="category-filter-label" class="filter-label">KLASS</span>
-            <select id="division-filter" aria-label="Filtrera på klass"></select>
-          </label>
           <label class="search-field">
-            <span class="filter-label">SÖK SKYTT, LAG ELLER KLUBB</span>
+            <span class="filter-label">SÖK SKYTT ELLER KLUBB</span>
             <span class="search-control">
               <span aria-hidden="true">⌕</span>
-              <input id="search-input" type="search" placeholder="Sök skytt, lag eller klubb" autocomplete="off">
+              <input id="search-input" type="search" placeholder="Sök skytt eller klubb" autocomplete="off">
             </span>
           </label>
         </div>
@@ -92,6 +88,10 @@
             <button class="tab" id="standings-tab" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="standings-panel">Tabell</button>
           </div>
 
+          <label id="class-filter-field" class="archer-class-filter team-filter-row">
+            <span id="category-filter-label" class="filter-label">KLASS</span>
+            <select id="division-filter" aria-label="Filtrera på klass"></select>
+          </label>
           <label id="schedule-division-field" class="schedule-division-filter team-filter-row" hidden>
             <span class="filter-label">DIVISION</span>
             <select id="schedule-division-filter" aria-label="Filtrera matcher och tabell på division"></select>
@@ -118,6 +118,7 @@
                 <tbody id="archer-rows"></tbody>
               </table>
             </div>
+
             <nav class="table-pagination archer-pagination" aria-label="Sidor i skyttelistan, längst ner" hidden>
               <button class="archer-previous" type="button" disabled>Föregående</button>
               <span class="archer-page-status" aria-live="polite"></span>

@@ -79,7 +79,7 @@ h2 span { color: #9aa49c; }
   box-shadow: var(--shadow);
 }
 .filter-field, .search-field { display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: 0; padding: 0 16px; border-right: 1px solid var(--line); }
-.filter-field[hidden], .schedule-division-filter[hidden] { display: none; }
+.filter-field[hidden], .archer-class-filter[hidden], .schedule-division-filter[hidden] { display: none; }
 .filter-field:first-child { padding-left: 2px; }
 .search-field { grid-column: 1 / -1; padding: 11px 0 0; border-top: 1px solid var(--line); border-right: 0; }
 .filter-label { color: var(--muted); font-size: 11px; font-weight: 750; letter-spacing: .08em; }
@@ -113,6 +113,8 @@ select { cursor: pointer; text-overflow: ellipsis; }
 .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
 h3 { margin: 0; font-size: 17px; letter-spacing: -.025em; font-weight: 680; }
 .panel-heading p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+.archer-class-filter, .schedule-division-filter { display: flex; width: 130px; flex-direction: column; gap: 4px; }
+.archer-class-filter select, .schedule-division-filter select { min-height: 36px; padding: 0 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--white); font-size: 13px; }
 .sort-note { color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .08em; }
 .sort-note span { color: var(--green); font-size: 13px; }
 
@@ -147,8 +149,6 @@ details[open] > summary .disclosure-icon { transform: rotate(225deg); }
 .fixture-vs { color: var(--muted); font-size: 10px; font-weight: 750; text-align: center; letter-spacing: .08em; }
 .fixture-score { color: var(--green); font-size: 12px; font-weight: 750; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .team-filter-row { justify-content: flex-end; padding: 14px 14px 0; }
-.schedule-division-filter { display: flex; width: 130px; flex-direction: column; gap: 4px; }
-.schedule-division-filter select { min-height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--white); font-size: 11px; }
 .standings-groups { display: grid; gap: 12px; margin-top: 12px; }
 .standings-group { overflow: hidden; border: 1px solid #edf0ec; border-radius: 9px; }
 .standings-group-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 14px; background: #f8f9f7; cursor: pointer; }

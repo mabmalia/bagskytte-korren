@@ -13,7 +13,7 @@ const elements = {
   season: document.querySelector("#season-filter"),
   style: document.querySelector("#style-filter"),
   division: document.querySelector("#division-filter"),
-  divisionField: document.querySelector(".class-filter-field"),
+  divisionField: document.querySelector("#class-filter-field"),
   scheduleDivision: document.querySelector("#schedule-division-filter"),
   scheduleDivisionField: document.querySelector("#schedule-division-field"),
   dataUpdated: document.querySelector("#data-updated"),

@@ -338,7 +338,7 @@ function updateStyles() {
       .map((item) => item.style),
   ).sort((a, b) => a.localeCompare(b, "sv"));
   populateSelect(elements.style, styles.map((value) => [value, value]), "Alla bågklasser");
-  const matchingStyle = styles.find((style) => styleMatches(style, previous));
+  const matchingStyle = previous ? styles.find((style) => styleMatches(style, previous)) : "";
   if (matchingStyle) elements.style.value = matchingStyle;
 }
 
@@ -401,6 +401,7 @@ function initializeFilters() {
   const seasonStart = now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1;
   const currentSeason = `${seasonStart}/${seasonStart + 1}`;
   elements.season.value = seasons.includes(currentSeason) ? currentSeason : seasons[0] || "";
+  elements.style.value = "";
 
   elements.season.addEventListener("change", () => {
     updateStyles();

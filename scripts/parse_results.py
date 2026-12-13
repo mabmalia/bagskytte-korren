@@ -10,6 +10,11 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
+if __package__:
+    from .data_metadata import record_data_updates
+else:
+    from data_metadata import record_data_updates
+
 import xlrd
 from openpyxl import load_workbook
 
@@ -321,6 +326,7 @@ def main() -> None:
         json.dumps(team_results, ensure_ascii=False, indent=2, default=_json_default) + "\n",
         encoding="utf-8",
     )
+    record_data_updates(args.output_dir, "schedule", "team_results")
     print(
         f"Wrote {len(schedules)} fixtures, {len(results)} archer results and "
         f"{len(team_results)} team round results."

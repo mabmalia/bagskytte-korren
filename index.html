@@ -30,11 +30,14 @@
       <section class="dashboard" aria-label="Korrenresultat">
         <div class="section-heading">
           <div>
-            <p class="eyebrow section-eyebrow">RESULTATÖVERSIKT</p>
+            <h2 class="eyebrow section-eyebrow">RESULTATÖVERSIKT</h2>
           </div>
-          <a class="updated-label" href="https://www.bagskytte.se/tavlingar--resultat/korren" target="_blank" rel="noreferrer">
-            <span class="live-dot"></span> DATA FRÅN OFFICIELLA RESULTATLISTOR <span aria-hidden="true">↗</span>
-          </a>
+          <div class="updated-label">
+            <time id="data-updated" datetime="">Uppdateringsdatum saknas</time>
+            <a href="https://www.bagskytte.se/tavlingar--resultat/korren" target="_blank" rel="noreferrer">
+              OFFICIELLA RESULTATLISTOR <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
 
         <div class="filter-panel">
@@ -51,15 +54,15 @@
             <select id="division-filter" aria-label="Filtrera på klass"></select>
           </label>
           <label class="search-field">
-            <span class="filter-label">SÖK SKYTT ELLER KLUBB</span>
+            <span class="filter-label">SÖK SKYTT, LAG ELLER KLUBB</span>
             <span class="search-control">
               <span aria-hidden="true">⌕</span>
-              <input id="search-input" type="search" placeholder="Sök namn eller klubb" autocomplete="off">
+              <input id="search-input" type="search" placeholder="Sök skytt, lag eller klubb" autocomplete="off">
             </span>
           </label>
         </div>
 
-        <div class="stat-grid" aria-live="polite">
+        <div class="stat-grid">
           <article class="stat-card stat-card-primary">
             <span class="stat-icon" aria-hidden="true">↗</span>
             <span class="stat-label">SENIORSKYTTAR</span>
@@ -83,10 +86,10 @@
         </div>
 
         <div class="content-panel">
-          <div class="tabs" role="tablist" aria-label="Resultatvy">
-            <button class="tab is-active" id="archers-tab" type="button" role="tab" aria-selected="true" aria-controls="archers-panel">Skytteliga <span id="archer-count" class="tab-count">—</span></button>
-            <button class="tab" id="matches-tab" type="button" role="tab" aria-selected="false" aria-controls="matches-panel">Matcher <span id="fixture-count" class="tab-count">—</span></button>
-            <button class="tab" id="standings-tab" type="button" role="tab" aria-selected="false" aria-controls="standings-panel">Tabell</button>
+          <div class="tabs" role="tablist" aria-label="Resultatvy" aria-orientation="horizontal">
+            <button class="tab is-active" id="archers-tab" type="button" role="tab" tabindex="0" aria-selected="true" aria-controls="archers-panel">Skytteliga <span id="archer-count" class="tab-count">—</span></button>
+            <button class="tab" id="matches-tab" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="matches-panel">Matcher <span id="fixture-count" class="tab-count">—</span></button>
+            <button class="tab" id="standings-tab" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="standings-panel">Tabell</button>
           </div>
 
           <label id="schedule-division-field" class="schedule-division-filter team-filter-row" hidden>
@@ -94,7 +97,7 @@
             <select id="schedule-division-filter" aria-label="Filtrera matcher och tabell på division"></select>
           </label>
 
-          <section id="archers-panel" class="tab-panel" role="tabpanel" aria-labelledby="archers-tab">
+          <section id="archers-panel" class="tab-panel" role="tabpanel" tabindex="0" aria-labelledby="archers-tab">
             <div class="panel-heading">
               <div>
                 <h3>Skytteligan</h3>
@@ -102,7 +105,12 @@
               </div>
               <span class="sort-note">SORTERAD PÅ TOTALPOÄNG <span aria-hidden="true">↓</span></span>
             </div>
-            <div class="table-wrap">
+            <nav id="archer-pagination" class="table-pagination" aria-label="Sidor i skyttelistan" hidden>
+              <button id="archer-previous" type="button" disabled>Föregående</button>
+              <span id="archer-page-status" aria-live="polite"></span>
+              <button id="archer-next" type="button" disabled>Nästa</button>
+            </nav>
+            <div class="table-wrap" role="region" tabindex="0" aria-label="Skytteliga, resultattabell">
               <table>
                 <thead>
                   <tr><th scope="col">PLAC.</th><th scope="col">SKYTT</th><th scope="col">KLASS</th><th scope="col">KLUBB</th><th scope="col" class="numeric">OMGÅNGAR</th><th scope="col" class="numeric">SNITT</th><th scope="col" class="numeric">TOTAL</th></tr>
@@ -113,7 +121,7 @@
             <p id="empty-archers" class="empty-state" hidden>Inga skyttar matchar din sökning och dina filter.</p>
           </section>
 
-          <section id="matches-panel" class="tab-panel" role="tabpanel" aria-labelledby="matches-tab" hidden>
+          <section id="matches-panel" class="tab-panel" role="tabpanel" tabindex="0" aria-labelledby="matches-tab" hidden>
             <div class="panel-heading">
               <div>
                 <h3>Matcher</h3>
@@ -123,7 +131,7 @@
             <div id="schedule-groups" class="schedule-groups"></div>
             <p id="empty-schedule" class="empty-state" hidden>Inga matcher matchar din sökning och dina filter.</p>
           </section>
-          <section id="standings-panel" class="tab-panel" role="tabpanel" aria-labelledby="standings-tab" hidden>
+          <section id="standings-panel" class="tab-panel" role="tabpanel" tabindex="0" aria-labelledby="standings-tab" hidden>
             <div class="panel-heading">
               <div>
                 <h3>Tabell</h3>
@@ -143,8 +151,8 @@
         <span class="flag-mark" aria-hidden="true"></span>
         <strong>Korren</strong>
       </a>
-      <span>Träning som räknas. <span aria-hidden="true">↗</span></span>
-      <a href="https://www.bagskytte.se/tavlingar--resultat/korren" target="_blank" rel="noreferrer">Källa: Svenska Bågskytteförbundet</a>
+      <span class="footer-credit">Ett projekt av <a href="https://github.com/mabmalia" target="_blank" rel="noopener noreferrer">Miguel Ângelo</a>.</span>
+      <a href="https://www.bagskytte.se/" target="_blank" rel="noreferrer">Källa: Svenska Bågskytteförbundet</a>
     </footer>
   </body>
 </html>

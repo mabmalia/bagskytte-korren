@@ -25,7 +25,9 @@ python scripts/parse_individual_results.py
 
 This writes `data/parsed/archer_results.json`, with one record per archer and
 round, including class, position, and season total. Zero-score rounds are
-omitted because they indicate that no points were submitted.
+omitted because they indicate that no points were submitted. Each parser also
+updates `data/parsed/metadata.json`; run both parsers before publishing so the
+page can show the latest result update date.
 
 ## GitHub Pages
 

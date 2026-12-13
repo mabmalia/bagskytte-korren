@@ -9,6 +9,11 @@ import re
 from pathlib import Path
 from typing import Any
 
+if __package__:
+    from .data_metadata import record_data_updates
+else:
+    from data_metadata import record_data_updates
+
 from openpyxl import load_workbook
 
 
@@ -269,6 +274,7 @@ def main() -> None:
         json.dumps(results, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+    record_data_updates(args.output_file.parent, "individual_results")
     print(f"Wrote {len(results)} individual archer results from {len(files)} workbooks.")
 
 

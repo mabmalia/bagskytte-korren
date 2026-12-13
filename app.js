@@ -1,10 +1,12 @@
 const DATA_PATH = "./data/parsed/";
+const ARCHER_PAGE_SIZE = 25;
 const state = {
   schedule: [],
   results: [],
   teamResults: [],
   matchResults: new Map(),
   activeTab: "archers",
+  archerPage: 1,
 };
 
 const elements = {
@@ -14,9 +16,14 @@ const elements = {
   divisionField: document.querySelector(".class-filter-field"),
   scheduleDivision: document.querySelector("#schedule-division-filter"),
   scheduleDivisionField: document.querySelector("#schedule-division-field"),
+  dataUpdated: document.querySelector("#data-updated"),
   search: document.querySelector("#search-input"),
   archerCount: document.querySelector("#archer-count"),
   fixtureCount: document.querySelector("#fixture-count"),
+  archerPagination: document.querySelector("#archer-pagination"),
+  archerPrevious: document.querySelector("#archer-previous"),
+  archerNext: document.querySelector("#archer-next"),
+  archerPageStatus: document.querySelector("#archer-page-status"),
   archers: document.querySelector("#archer-rows"),
   schedule: document.querySelector("#schedule-groups"),
   standings: document.querySelector("#team-standings"),
@@ -147,9 +154,13 @@ function renderStats(results) {
 
 function renderArchers(archers) {
   elements.archerCount.textContent = archers.length.toLocaleString("sv");
-  elements.archers.innerHTML = archers.map((archer, index) => `
+  const pageCount = Math.max(1, Math.ceil(archers.length / ARCHER_PAGE_SIZE));
+  state.archerPage = Math.min(state.archerPage, pageCount);
+  const start = (state.archerPage - 1) * ARCHER_PAGE_SIZE;
+  const visibleArchers = archers.slice(start, start + ARCHER_PAGE_SIZE);
+  elements.archers.innerHTML = visibleArchers.map((archer, index) => `
     <tr>
-      <td class="rank-cell">${String(index + 1).padStart(2, "0")}</td>
+      <td class="rank-cell">${String(start + index + 1).padStart(2, "0")}</td>
       <td class="archer-cell">${escapeHtml(archer.archer)}</td>
       <td class="class-cell">${escapeHtml(archer.class)}</td>
       <td class="club-cell">${escapeHtml(archer.club)}</td>
@@ -159,6 +170,12 @@ function renderArchers(archers) {
     </tr>
   `).join("");
   elements.emptyArchers.hidden = archers.length > 0;
+  elements.archerPagination.hidden = archers.length <= ARCHER_PAGE_SIZE;
+  elements.archerPrevious.disabled = state.archerPage === 1;
+  elements.archerNext.disabled = state.archerPage === pageCount;
+  elements.archerPageStatus.textContent = archers.length
+    ? `Visar ${start + 1}–${Math.min(start + ARCHER_PAGE_SIZE, archers.length)} av ${archers.length.toLocaleString("sv")}`
+    : "Visar 0 av 0";
 }
 
 function matchResultKey(season, style, division, round, homeTeam, awayTeam) {
@@ -227,12 +244,13 @@ function renderTeamStandings(teamResults, search) {
       ? `Ställning efter omgång ${group.round}`
       : "Inga matcher rapporterade";
     return `
-      <section class="standings-group">
-        <div class="standings-group-heading">
+      <details class="standings-group" ${groups.length === 1 ? "open" : ""}>
+        <summary class="standings-group-heading">
           <strong>${escapeHtml(title)}</strong>
-          <span>${snapshotLabel}</span>
-        </div>
-        <div class="table-wrap">
+          <span>${snapshotLabel} · ${group.standings.length} lag</span>
+          <span class="disclosure-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="table-wrap" role="region" tabindex="0" aria-label="Lagställning ${escapeHtml(title)}">
           <table class="standings-table">
             <thead>
               <tr><th scope="col">PLAC.</th><th scope="col">LAG</th><th scope="col" class="numeric">M</th><th scope="col" class="numeric">V</th><th scope="col" class="numeric">O</th><th scope="col" class="numeric">F</th><th scope="col" class="numeric">BÅGPOÄNG</th><th scope="col" class="numeric">MATCHPOÄNG</th></tr>
@@ -253,7 +271,7 @@ function renderTeamStandings(teamResults, search) {
             </tbody>
           </table>
         </div>
-      </section>
+      </details>
     `;
   }).join("");
   elements.emptyStandings.hidden = groups.length > 0;
@@ -285,11 +303,12 @@ function renderSchedule(schedule, teamResults, search) {
   const showSeason = unique(rounds.map((group) => group.season)).length > 1;
   elements.fixtureCount.textContent = schedule.length.toLocaleString("sv");
   elements.schedule.innerHTML = rounds.map((group) => `
-    <section class="round-group">
-      <div class="round-heading">
+    <details class="round-group">
+      <summary class="round-heading">
         <strong>${showSeason ? `${escapeHtml(group.season)} · ` : ""}${escapeHtml(group.style)} · ${escapeHtml(group.division)} · Omgång ${group.round}</strong>
-        <span>${escapeHtml(group.date || "")}</span>
-      </div>
+        <span>${escapeHtml(group.date || "")} · ${group.fixtures.length} ${group.fixtures.length === 1 ? "match" : "matcher"}</span>
+        <span class="disclosure-icon" aria-hidden="true"></span>
+      </summary>
       ${group.fixtures.map((fixture) => {
         const match = state.matchResults.get(matchResultKey(
           fixture.season,
@@ -315,13 +334,14 @@ function renderSchedule(schedule, teamResults, search) {
           </div>
         `;
       }).join("")}
-    </section>
+    </details>
   `).join("");
   elements.emptySchedule.hidden = schedule.length > 0;
   renderTeamStandings(teamResults, search);
 }
 
-function render() {
+function render(resetArcherPage = false) {
+  if (resetArcherPage) state.archerPage = 1;
   const { schedule, results, teamResults, search } = filteredData();
   const archers = groupArchers(results);
   renderStats(results);
@@ -379,6 +399,7 @@ function setActiveTab(tabName) {
   for (const tab of elements.tabs) {
     const selected = tab.id === `${tabName}-tab`;
     tab.classList.toggle("is-active", selected);
+    tab.tabIndex = selected ? 0 : -1;
     tab.setAttribute("aria-selected", String(selected));
   }
   document.querySelector("#archers-panel").hidden = tabName !== "archers";
@@ -391,6 +412,31 @@ function setActiveTab(tabName) {
   updateClasses();
   updateScheduleDivisions();
   render();
+}
+
+function handleTabKeydown(event) {
+  const currentIndex = elements.tabs.indexOf(event.currentTarget);
+  let nextIndex;
+  switch (event.key) {
+    case "ArrowRight":
+      nextIndex = (currentIndex + 1) % elements.tabs.length;
+      break;
+    case "ArrowLeft":
+      nextIndex = (currentIndex - 1 + elements.tabs.length) % elements.tabs.length;
+      break;
+    case "Home":
+      nextIndex = 0;
+      break;
+    case "End":
+      nextIndex = elements.tabs.length - 1;
+      break;
+    default:
+      return;
+  }
+  event.preventDefault();
+  const nextTab = elements.tabs[nextIndex];
+  setActiveTab(nextTab.id.replace(/-tab$/, ""));
+  nextTab.focus();
 }
 
 function initializeFilters() {
@@ -411,27 +457,70 @@ function initializeFilters() {
     updateStyles();
     updateClasses();
     updateScheduleDivisions();
-    render();
+    render(true);
   });
   elements.style.addEventListener("change", () => {
     updateClasses();
     updateScheduleDivisions();
+    render(true);
+  });
+  elements.division.addEventListener("change", () => render(true));
+  elements.scheduleDivision.addEventListener("change", render);
+  elements.search.addEventListener("input", () => render(true));
+  elements.archerPrevious.addEventListener("click", () => {
+    state.archerPage -= 1;
     render();
   });
-  elements.division.addEventListener("change", render);
-  elements.scheduleDivision.addEventListener("change", render);
-  elements.search.addEventListener("input", render);
+  elements.archerNext.addEventListener("click", () => {
+    state.archerPage += 1;
+    render();
+  });
   for (const tab of elements.tabs) {
     tab.addEventListener("click", () => setActiveTab(tab.id.replace("-tab", "")));
+    tab.addEventListener("keydown", handleTabKeydown);
   }
   setActiveTab(state.activeTab);
 }
 
+async function loadDataMetadata() {
+  const response = await fetch(`${DATA_PATH}metadata.json`);
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error("Uppdateringsdatumet kunde inte hämtas.");
+  const metadata = await response.json();
+  if (!metadata || typeof metadata !== "object" || Array.isArray(metadata)) {
+    throw new Error("Uppdateringsmetadata har ett ogiltigt format.");
+  }
+  return metadata;
+}
+
+function updateDataUpdated(metadata) {
+  const timestamps = [
+    metadata?.individual_results_updated_at,
+    metadata?.schedule_updated_at,
+    metadata?.team_results_updated_at,
+  ];
+  if (timestamps.some((timestamp) => typeof timestamp !== "string")) {
+    elements.dataUpdated.textContent = "Uppdateringsdatum saknas";
+    elements.dataUpdated.removeAttribute("datetime");
+    return;
+  }
+  const dates = timestamps.map((timestamp) => new Date(timestamp));
+  if (dates.some((date) => Number.isNaN(date.getTime()))) {
+    throw new Error("Uppdateringsmetadata innehåller ett ogiltigt datum.");
+  }
+  const lastUpdated = new Date(Math.max(...dates.map((date) => date.getTime())));
+  elements.dataUpdated.setAttribute("datetime", lastUpdated.toISOString());
+  elements.dataUpdated.textContent = `Data senast uppdaterad ${new Intl.DateTimeFormat("sv-SE", {
+    dateStyle: "medium",
+  }).format(lastUpdated)}`;
+}
+
 async function loadData() {
-  const [scheduleResponse, resultsResponse, teamResultsResponse] = await Promise.all([
+  const [scheduleResponse, resultsResponse, teamResultsResponse, metadata] = await Promise.all([
     fetch(`${DATA_PATH}schedule.json`),
     fetch(`${DATA_PATH}archer_results.json`),
     fetch(`${DATA_PATH}team_results.json`),
+    loadDataMetadata(),
   ]);
   if (!scheduleResponse.ok || !resultsResponse.ok || !teamResultsResponse.ok) {
     throw new Error("Resultatfilerna kunde inte hämtas.");
@@ -448,6 +537,7 @@ async function loadData() {
   ) {
     throw new Error("Resultatfilerna har ett ogiltigt format.");
   }
+  updateDataUpdated(metadata);
   state.matchResults = indexMatchResults(state.teamResults);
   initializeFilters();
 }
@@ -455,7 +545,8 @@ async function loadData() {
 loadData().catch((error) => {
   console.error(error);
   document.querySelector(".content-panel").innerHTML = `
-    <p class="empty-state">Kunde inte läsa resultatfilerna. Kontrollera att data/parsed/schedule.json,
-    data/parsed/archer_results.json och data/parsed/team_results.json finns publicerade tillsammans med sidan.</p>
+    <p class="empty-state">Kunde inte läsa resultatfilerna eller uppdateringsdatumet. Kontrollera att
+    data/parsed/schedule.json, data/parsed/archer_results.json, data/parsed/team_results.json och
+    data/parsed/metadata.json finns publicerade tillsammans med sidan.</p>
   `;
 });

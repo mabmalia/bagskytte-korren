@@ -168,7 +168,7 @@ function renderArchers(archers) {
       </td>
       <td class="class-cell">${escapeHtml(archer.class)}</td>
       <td class="numeric score-cell">${archer.roundCount}</td>
-      <td class="numeric score-cell">${archer.average.toLocaleString("sv", { maximumFractionDigits: 1 })}</td>
+      <td class="numeric score-cell">${archer.average.toLocaleString("sv", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</td>
       <td class="numeric total-cell">${archer.total.toLocaleString("sv")}</td>
     </tr>
   `).join("");

@@ -117,7 +117,7 @@ select { cursor: pointer; text-overflow: ellipsis; }
 .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
 h3 { margin: 0; font-size: 17px; letter-spacing: -.025em; font-weight: 680; }
 .panel-heading p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
-.archer-class-filter, .schedule-division-filter { display: flex; width: 130px; flex-direction: column; gap: 4px; }
+.archer-class-filter, .schedule-division-filter { display: flex; width: 180px; flex-direction: column; gap: 4px; }
 .archer-class-filter select, .schedule-division-filter select { min-height: 36px; padding: 0 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--white); font-size: 13px; }
 .sort-note { color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .08em; }
 .sort-note span { color: var(--green); font-size: 13px; }

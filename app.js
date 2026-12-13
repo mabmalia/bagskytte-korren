@@ -396,7 +396,11 @@ function setActiveTab(tabName) {
 function initializeFilters() {
   const seasons = unique(state.schedule.map((fixture) => fixture.season).filter(Boolean))
     .sort((a, b) => Number(b.slice(0, 4)) - Number(a.slice(0, 4)));
-  populateSelect(elements.season, seasons.map((value) => [value, value]), "Alla säsonger");
+  const seasonOptions = seasons.map((value) => [
+    value,
+    /^\d{4}\/\d{4}$/.test(value) ? `${value} (vinter)` : value,
+  ]);
+  populateSelect(elements.season, seasonOptions, "Alla säsonger");
   const now = new Date();
   const seasonStart = now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1;
   const currentSeason = `${seasonStart}/${seasonStart + 1}`;

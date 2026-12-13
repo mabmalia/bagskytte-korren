@@ -2,6 +2,8 @@ const DATA_PATH = "./data/parsed/";
 const state = {
   schedule: [],
   results: [],
+  teamResults: [],
+  matchResults: new Map(),
   activeTab: "archers",
 };
 
@@ -9,14 +11,18 @@ const elements = {
   season: document.querySelector("#season-filter"),
   style: document.querySelector("#style-filter"),
   division: document.querySelector("#division-filter"),
-  divisionLabel: document.querySelector("#category-filter-label"),
+  divisionField: document.querySelector(".class-filter-field"),
+  scheduleDivision: document.querySelector("#schedule-division-filter"),
+  scheduleDivisionField: document.querySelector("#schedule-division-field"),
   search: document.querySelector("#search-input"),
   archerCount: document.querySelector("#archer-count"),
   fixtureCount: document.querySelector("#fixture-count"),
   archers: document.querySelector("#archer-rows"),
   schedule: document.querySelector("#schedule-groups"),
+  standings: document.querySelector("#team-standings"),
   emptyArchers: document.querySelector("#empty-archers"),
   emptySchedule: document.querySelector("#empty-schedule"),
+  emptyStandings: document.querySelector("#empty-standings"),
   statSeniors: document.querySelector("#stat-seniors"),
   statJuniors: document.querySelector("#stat-juniors"),
   statClubs: document.querySelector("#stat-clubs"),
@@ -50,8 +56,13 @@ function getSelections() {
     season: elements.season.value,
     style: elements.style.value,
     division: elements.division.value,
+    scheduleDivision: elements.scheduleDivision.value,
     search: elements.search.value.trim().toLocaleLowerCase("sv"),
   };
+}
+
+function styleMatches(style, filter) {
+  return !filter || style.toLocaleLowerCase("sv") === filter.toLocaleLowerCase("sv");
 }
 
 function matchesSearch(text, query) {
@@ -60,19 +71,25 @@ function matchesSearch(text, query) {
 
 function filteredData() {
   const filters = getSelections();
+  const isTeamView = state.activeTab !== "archers";
   const schedule = state.schedule.filter((fixture) =>
     (!filters.season || fixture.season === filters.season)
-    && (!filters.style || fixture.style === filters.style)
-    && (state.activeTab !== "schedule" || !filters.division || fixture.division === filters.division)
+    && styleMatches(fixture.style, filters.style)
+    && (!isTeamView || !filters.scheduleDivision || fixture.division === filters.scheduleDivision)
     && matchesSearch(`${fixture.home_team} ${fixture.away_team}`, filters.search),
   );
   const results = state.results.filter((result) =>
     (!filters.season || result.season === filters.season)
-    && (!filters.style || result.style === filters.style)
+    && styleMatches(result.style, filters.style)
     && (state.activeTab !== "archers" || !filters.division || result.class === filters.division)
     && matchesSearch(`${result.archer} ${result.club}`, filters.search),
   );
-  return { schedule, results };
+  const teamResults = state.teamResults.filter((result) =>
+    (!filters.season || result.season === filters.season)
+    && styleMatches(result.style, filters.style)
+    && (!isTeamView || !filters.scheduleDivision || result.division === filters.scheduleDivision),
+  );
+  return { schedule, results, teamResults, search: filters.search };
 }
 
 function groupArchers(results) {
@@ -144,41 +161,172 @@ function renderArchers(archers) {
   elements.emptyArchers.hidden = archers.length > 0;
 }
 
-function renderSchedule(schedule) {
-  const groups = new Map();
-  for (const fixture of schedule) {
-    if (!groups.has(fixture.round)) {
-      groups.set(fixture.round, { date: fixture.date_range, fixtures: [] });
+function matchResultKey(season, style, division, round, homeTeam, awayTeam) {
+  return [season, style, division, round, homeTeam, awayTeam].join("\u0000");
+}
+
+function indexMatchResults(teamResults) {
+  const matches = new Map();
+  for (const result of teamResults) {
+    for (const match of result.matches || []) {
+      matches.set(
+        matchResultKey(
+          result.season,
+          result.style,
+          result.division,
+          result.round,
+          match.home_team,
+          match.away_team,
+        ),
+        match,
+      );
     }
-    groups.get(fixture.round).fixtures.push(fixture);
+  }
+  return matches;
+}
+
+function renderTeamStandings(teamResults, search) {
+  const snapshots = new Map();
+  for (const result of teamResults) {
+    if (!result.standings.length) continue;
+    const key = `${result.season}\u0000${result.style}\u0000${result.division}`;
+    const hasPlayed = result.standings.some((team) =>
+      Number(team.matches_played) > 0 || Number(team.points) > 0 || Number(team.total_score) > 0,
+    );
+    const current = snapshots.get(key);
+    if (
+      !current
+      || (hasPlayed && !current.hasPlayed)
+      || (hasPlayed === current.hasPlayed && result.round > current.result.round)
+    ) {
+      snapshots.set(key, { result, hasPlayed });
+    }
   }
 
-  const rounds = [...groups.entries()].sort(([a], [b]) => a - b);
+  const groups = [...snapshots.values()]
+    .map(({ result, hasPlayed }) => ({
+      ...result,
+      hasPlayed,
+      standings: result.standings
+        .filter((team) => matchesSearch(team.club, search))
+        .sort((a, b) => a.position - b.position),
+    }))
+    .filter((group) => group.standings.length)
+    .sort((a, b) =>
+      a.season.localeCompare(b.season, "sv")
+      || a.style.localeCompare(b.style, "sv")
+      || a.division.localeCompare(b.division, "sv", { numeric: true }),
+    );
+  const showSeason = unique(groups.map((group) => group.season)).length > 1;
+
+  elements.standings.innerHTML = groups.map((group) => {
+    const title = [showSeason ? group.season : "", group.style, group.division]
+      .filter(Boolean)
+      .join(" · ");
+    const snapshotLabel = group.hasPlayed
+      ? `Ställning efter omgång ${group.round}`
+      : "Inga matcher rapporterade";
+    return `
+      <section class="standings-group">
+        <div class="standings-group-heading">
+          <strong>${escapeHtml(title)}</strong>
+          <span>${snapshotLabel}</span>
+        </div>
+        <div class="table-wrap">
+          <table class="standings-table">
+            <thead>
+              <tr><th scope="col">PLAC.</th><th scope="col">LAG</th><th scope="col" class="numeric">M</th><th scope="col" class="numeric">V</th><th scope="col" class="numeric">O</th><th scope="col" class="numeric">F</th><th scope="col" class="numeric">BÅGPOÄNG</th><th scope="col" class="numeric">MATCHPOÄNG</th></tr>
+            </thead>
+            <tbody>
+              ${group.standings.map((team) => `
+                <tr>
+                  <td class="rank-cell">${escapeHtml(team.position ?? "–")}</td>
+                  <td class="club-cell">${escapeHtml(team.club)}</td>
+                  <td class="numeric">${Number(team.matches_played || 0).toLocaleString("sv")}</td>
+                  <td class="numeric">${Number(team.wins || 0).toLocaleString("sv")}</td>
+                  <td class="numeric">${Number(team.draws || 0).toLocaleString("sv")}</td>
+                  <td class="numeric">${Number(team.losses || 0).toLocaleString("sv")}</td>
+                  <td class="numeric">${Number(team.total_score || 0).toLocaleString("sv")}</td>
+                  <td class="numeric total-cell">${Number(team.points || 0).toLocaleString("sv")}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    `;
+  }).join("");
+  elements.emptyStandings.hidden = groups.length > 0;
+}
+
+function renderSchedule(schedule, teamResults, search) {
+  const groups = new Map();
+  for (const fixture of schedule) {
+    const key = `${fixture.season}\u0000${fixture.style}\u0000${fixture.division}\u0000${fixture.round}`;
+    if (!groups.has(key)) {
+      groups.set(key, {
+        season: fixture.season,
+        style: fixture.style,
+        division: fixture.division,
+        round: fixture.round,
+        date: fixture.date_range,
+        fixtures: [],
+      });
+    }
+    groups.get(key).fixtures.push(fixture);
+  }
+
+  const rounds = [...groups.values()].sort((a, b) =>
+    a.style.localeCompare(b.style, "sv")
+    || a.division.localeCompare(b.division, "sv", { numeric: true })
+    || b.season.localeCompare(a.season, "sv", { numeric: true })
+    || a.round - b.round,
+  );
+  const showSeason = unique(rounds.map((group) => group.season)).length > 1;
   elements.fixtureCount.textContent = schedule.length.toLocaleString("sv");
-  elements.schedule.innerHTML = rounds.map(([round, group]) => `
+  elements.schedule.innerHTML = rounds.map((group) => `
     <section class="round-group">
       <div class="round-heading">
-        <strong>Omgång ${round}</strong>
+        <strong>${showSeason ? `${escapeHtml(group.season)} · ` : ""}${escapeHtml(group.style)} · ${escapeHtml(group.division)} · Omgång ${group.round}</strong>
         <span>${escapeHtml(group.date || "")}</span>
       </div>
-      ${group.fixtures.map((fixture) => `
-        <div class="fixture-row">
-          <span class="fixture-team">${escapeHtml(fixture.home_team)}</span>
-          <span class="fixture-vs">MÖTER</span>
-          <span class="fixture-team">${escapeHtml(fixture.away_team)}</span>
-        </div>
-      `).join("")}
+      ${group.fixtures.map((fixture) => {
+        const match = state.matchResults.get(matchResultKey(
+          fixture.season,
+          fixture.style,
+          fixture.division,
+          fixture.round,
+          fixture.home_team,
+          fixture.away_team,
+        ));
+        const hasScore = match
+          && match.home_score !== null
+          && match.home_score !== undefined
+          && match.away_score !== null
+          && match.away_score !== undefined;
+        const scoreLabel = hasScore
+          ? `${Number(match.home_score).toLocaleString("sv")}–${Number(match.away_score).toLocaleString("sv")}`
+          : match ? "–" : "MÖTER";
+        return `
+          <div class="fixture-row">
+            <span class="fixture-team">${escapeHtml(fixture.home_team)}</span>
+            <span class="${hasScore ? "fixture-score" : "fixture-vs"}">${scoreLabel}</span>
+            <span class="fixture-team">${escapeHtml(fixture.away_team)}</span>
+          </div>
+        `;
+      }).join("")}
     </section>
   `).join("");
   elements.emptySchedule.hidden = schedule.length > 0;
+  renderTeamStandings(teamResults, search);
 }
 
 function render() {
-  const { schedule, results } = filteredData();
+  const { schedule, results, teamResults, search } = filteredData();
   const archers = groupArchers(results);
   renderStats(results);
   renderArchers(archers);
-  renderSchedule(schedule);
+  renderSchedule(schedule, teamResults, search);
 }
 
 function updateStyles() {
@@ -190,32 +338,40 @@ function updateStyles() {
       .map((item) => item.style),
   ).sort((a, b) => a.localeCompare(b, "sv"));
   populateSelect(elements.style, styles.map((value) => [value, value]), "Alla bågklasser");
-  if (styles.includes(previous)) elements.style.value = previous;
+  const matchingStyle = styles.find((style) => styleMatches(style, previous));
+  if (matchingStyle) elements.style.value = matchingStyle;
 }
 
-function updateDivisions() {
+function updateClasses() {
   const previous = elements.division.value;
-  const isArcherView = state.activeTab === "archers";
-  const data = isArcherView ? state.results : state.schedule;
   const categories = unique(
-    data
+    state.results
       .filter((item) =>
         (!elements.season.value || item.season === elements.season.value)
-        && (!elements.style.value || item.style === elements.style.value),
+        && styleMatches(item.style, elements.style.value),
       )
-      .map((item) => isArcherView ? item.class : item.division)
+      .map((item) => item.class)
       .filter(Boolean),
   ).sort((a, b) => a.localeCompare(b, "sv", { numeric: true }));
   const options = categories.map((category) => [category, category]);
-  const label = isArcherView ? "KLASS" : "DIVISION";
-  elements.divisionLabel.textContent = label;
-  elements.division.setAttribute("aria-label", `Filtrera på ${label.toLocaleLowerCase("sv")}`);
-  populateSelect(
-    elements.division,
-    options,
-    isArcherView ? "Alla klasser" : "Alla divisioner",
-  );
+  populateSelect(elements.division, options, "Alla klasser");
   if (options.some(([value]) => value === previous)) elements.division.value = previous;
+}
+
+function updateScheduleDivisions() {
+  const previous = elements.scheduleDivision.value;
+  const divisions = unique(
+    state.schedule
+      .filter((fixture) =>
+        (!elements.season.value || fixture.season === elements.season.value)
+        && styleMatches(fixture.style, elements.style.value),
+      )
+      .map((fixture) => fixture.division)
+      .filter(Boolean),
+  ).sort((a, b) => a.localeCompare(b, "sv", { numeric: true }));
+  const options = divisions.map((division) => [division, division]);
+  populateSelect(elements.scheduleDivision, options, "Alla divisioner");
+  if (options.some(([value]) => value === previous)) elements.scheduleDivision.value = previous;
 }
 
 function setActiveTab(tabName) {
@@ -226,9 +382,14 @@ function setActiveTab(tabName) {
     tab.setAttribute("aria-selected", String(selected));
   }
   document.querySelector("#archers-panel").hidden = tabName !== "archers";
-  document.querySelector("#schedule-panel").hidden = tabName !== "schedule";
+  document.querySelector("#matches-panel").hidden = tabName !== "matches";
+  document.querySelector("#standings-panel").hidden = tabName !== "standings";
+  const isArcherView = tabName === "archers";
+  elements.divisionField.hidden = !isArcherView;
+  elements.scheduleDivisionField.hidden = isArcherView;
   updateStyles();
-  updateDivisions();
+  updateClasses();
+  updateScheduleDivisions();
   render();
 }
 
@@ -243,42 +404,53 @@ function initializeFilters() {
 
   elements.season.addEventListener("change", () => {
     updateStyles();
-    updateDivisions();
+    updateClasses();
+    updateScheduleDivisions();
     render();
   });
   elements.style.addEventListener("change", () => {
-    updateDivisions();
+    updateClasses();
+    updateScheduleDivisions();
     render();
   });
   elements.division.addEventListener("change", render);
+  elements.scheduleDivision.addEventListener("change", render);
   elements.search.addEventListener("input", render);
-  elements.tabs[0].addEventListener("click", () => setActiveTab("archers"));
-  elements.tabs[1].addEventListener("click", () => setActiveTab("schedule"));
+  for (const tab of elements.tabs) {
+    tab.addEventListener("click", () => setActiveTab(tab.id.replace("-tab", "")));
+  }
   setActiveTab(state.activeTab);
 }
 
 async function loadData() {
-  const [scheduleResponse, resultsResponse] = await Promise.all([
+  const [scheduleResponse, resultsResponse, teamResultsResponse] = await Promise.all([
     fetch(`${DATA_PATH}schedule.json`),
     fetch(`${DATA_PATH}archer_results.json`),
+    fetch(`${DATA_PATH}team_results.json`),
   ]);
-  if (!scheduleResponse.ok || !resultsResponse.ok) {
+  if (!scheduleResponse.ok || !resultsResponse.ok || !teamResultsResponse.ok) {
     throw new Error("Resultatfilerna kunde inte hämtas.");
   }
-  [state.schedule, state.results] = await Promise.all([
+  [state.schedule, state.results, state.teamResults] = await Promise.all([
     scheduleResponse.json(),
     resultsResponse.json(),
+    teamResultsResponse.json(),
   ]);
-  if (!Array.isArray(state.schedule) || !Array.isArray(state.results)) {
+  if (
+    !Array.isArray(state.schedule)
+    || !Array.isArray(state.results)
+    || !Array.isArray(state.teamResults)
+  ) {
     throw new Error("Resultatfilerna har ett ogiltigt format.");
   }
+  state.matchResults = indexMatchResults(state.teamResults);
   initializeFilters();
 }
 
 loadData().catch((error) => {
   console.error(error);
   document.querySelector(".content-panel").innerHTML = `
-    <p class="empty-state">Kunde inte läsa resultatfilerna. Kontrollera att data/parsed/schedule.json och
-    data/parsed/archer_results.json finns publicerade tillsammans med sidan.</p>
+    <p class="empty-state">Kunde inte läsa resultatfilerna. Kontrollera att data/parsed/schedule.json,
+    data/parsed/archer_results.json och data/parsed/team_results.json finns publicerade tillsammans med sidan.</p>
   `;
 });

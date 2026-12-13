@@ -78,6 +78,7 @@ h2 span { color: #9aa49c; }
   box-shadow: var(--shadow);
 }
 .filter-field, .search-field { display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: 0; padding: 0 16px; border-right: 1px solid var(--line); }
+.filter-field[hidden], .schedule-division-filter[hidden] { display: none; }
 .filter-field:first-child { padding-left: 2px; }
 .search-field { grid-column: 1 / -1; padding: 11px 0 0; border-top: 1px solid var(--line); border-right: 0; }
 .filter-label { color: #929b94; font-size: 8px; font-weight: 750; letter-spacing: .13em; }
@@ -135,10 +136,21 @@ td { padding: 12px; border-top: 1px solid #f0f2ef; color: #58635b; font-size: 11
 .round-heading { display: flex; align-items: center; justify-content: space-between; padding: 12px 15px; background: #f8f9f7; }
 .round-heading strong { color: var(--green); font-size: 11px; }
 .round-heading span { color: #8e9890; font-size: 10px; }
-.fixture-row { display: grid; grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr); align-items: center; gap: 12px; padding: 13px 15px; border-top: 1px solid #f0f2ef; }
+.fixture-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(70px, auto) minmax(0, 1fr); align-items: center; gap: 12px; padding: 13px 15px; border-top: 1px solid #f0f2ef; }
 .fixture-team { overflow: hidden; color: #354239; font-size: 11px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .fixture-team:last-child { text-align: right; }
 .fixture-vs { color: #a7afa8; font-size: 8px; font-weight: 750; text-align: center; letter-spacing: .1em; }
+.fixture-score { color: var(--green); font-size: 11px; font-weight: 750; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.team-filter-row { justify-content: flex-end; padding: 14px 14px 0; }
+.schedule-division-filter { display: flex; width: 130px; flex-direction: column; gap: 4px; }
+.schedule-division-filter select { min-height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--white); font-size: 11px; }
+.standings-groups { display: grid; gap: 12px; margin-top: 12px; }
+.standings-group { overflow: hidden; border: 1px solid #edf0ec; border-radius: 9px; }
+.standings-group-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 14px; background: #f8f9f7; }
+.standings-group-heading strong { color: var(--green); font-size: 10px; }
+.standings-group-heading span { color: #8e9890; font-size: 9px; text-align: right; }
+.standings-table { min-width: 700px; }
+.standings-table th, .standings-table td { white-space: nowrap; }
 
 .footer { display: flex; min-height: 64px; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #e4e9e3; color: #8c968e; font-size: 10px; }
 .footer-brand { color: var(--ink); font-size: 11px; }
@@ -172,8 +184,8 @@ td { padding: 12px; border-top: 1px solid #f0f2ef; color: #58635b; font-size: 11
   .panel-heading { margin-bottom: 14px; }
   .sort-note { max-width: 88px; font-size: 7px; line-height: 1.6; text-align: right; }
   th, td { padding-inline: 8px; }
-  th:nth-child(5), td:nth-child(5),
-  th:nth-child(6), td:nth-child(6) { display: none; }
+  #archers-panel th:nth-child(5), #archers-panel td:nth-child(5),
+  #archers-panel th:nth-child(6), #archers-panel td:nth-child(6) { display: none; }
   th, td { font-size: 10px; }
   .data-note { padding: 12px 12px 14px; line-height: 1.5; }
   .footer { min-height: 56px; flex-wrap: wrap; padding-block: 10px; }
@@ -200,6 +212,6 @@ td { padding: 12px; border-top: 1px solid #f0f2ef; color: #58635b; font-size: 11
   .search-field { grid-column: auto; padding: 0 0 0 16px; border-top: 0; border-right: 0; }
   .stat-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
   .stat-card { min-height: 90px; padding: 15px 17px; }
-  th:nth-child(4), td:nth-child(4),
-  th:nth-child(5), td:nth-child(5) { display: table-cell; }
+  #archers-panel th:nth-child(4), #archers-panel td:nth-child(4),
+  #archers-panel th:nth-child(5), #archers-panel td:nth-child(5) { display: table-cell; }
 }

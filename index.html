@@ -46,7 +46,7 @@
             <span class="filter-label">BÅGKLASS</span>
             <select id="style-filter" aria-label="Filtrera på bågklass"></select>
           </label>
-          <label class="filter-field">
+          <label class="filter-field class-filter-field">
             <span id="category-filter-label" class="filter-label">KLASS</span>
             <select id="division-filter" aria-label="Filtrera på klass"></select>
           </label>
@@ -85,8 +85,14 @@
         <div class="content-panel">
           <div class="tabs" role="tablist" aria-label="Resultatvy">
             <button class="tab is-active" id="archers-tab" type="button" role="tab" aria-selected="true" aria-controls="archers-panel">Skytteliga <span id="archer-count" class="tab-count">—</span></button>
-            <button class="tab" id="schedule-tab" type="button" role="tab" aria-selected="false" aria-controls="schedule-panel">Spelschema <span id="fixture-count" class="tab-count">—</span></button>
+            <button class="tab" id="matches-tab" type="button" role="tab" aria-selected="false" aria-controls="matches-panel">Matcher <span id="fixture-count" class="tab-count">—</span></button>
+            <button class="tab" id="standings-tab" type="button" role="tab" aria-selected="false" aria-controls="standings-panel">Tabell</button>
           </div>
+
+          <label id="schedule-division-field" class="schedule-division-filter team-filter-row" hidden>
+            <span class="filter-label">DIVISION</span>
+            <select id="schedule-division-filter" aria-label="Filtrera matcher och tabell på division"></select>
+          </label>
 
           <section id="archers-panel" class="tab-panel" role="tabpanel" aria-labelledby="archers-tab">
             <div class="panel-heading">
@@ -107,17 +113,27 @@
             <p id="empty-archers" class="empty-state" hidden>Inga skyttar matchar din sökning och dina filter.</p>
           </section>
 
-          <section id="schedule-panel" class="tab-panel" role="tabpanel" aria-labelledby="schedule-tab" hidden>
+          <section id="matches-panel" class="tab-panel" role="tabpanel" aria-labelledby="matches-tab" hidden>
             <div class="panel-heading">
               <div>
-                <h3>Spelschema</h3>
-                <p>Alla möten i vald bågklass och division.</p>
+                <h3>Matcher</h3>
+                <p>Resultat per omgång för valda filter.</p>
               </div>
             </div>
             <div id="schedule-groups" class="schedule-groups"></div>
             <p id="empty-schedule" class="empty-state" hidden>Inga matcher matchar din sökning och dina filter.</p>
           </section>
-          <p class="data-note">Skytteligan bygger på individuella totalresultat. Matchresultat och officiell lagställning visas inte i den här datakällan.</p>
+          <section id="standings-panel" class="tab-panel" role="tabpanel" aria-labelledby="standings-tab" hidden>
+            <div class="panel-heading">
+              <div>
+                <h3>Tabell</h3>
+                <p>Lagställning efter senaste rapporterade omgång.</p>
+              </div>
+            </div>
+            <div id="team-standings" class="standings-groups"></div>
+            <p id="empty-standings" class="empty-state" hidden>Ingen lagställning finns för valda filter.</p>
+          </section>
+          <p class="data-note">Skytteligan bygger på individuella totalresultat. Matcher och lagställning visas från lagens resultatlistor.</p>
         </div>
       </section>
     </main>

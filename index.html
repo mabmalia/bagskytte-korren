@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f3">
+    <meta name="description" content="Följ resultaten i Korren – skyttar, klubbar och matcher.">
+    <title>Korren – resultat som räknas</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Korren, startsida">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span>svensk bågskytte<span class="brand-divider">/</span><strong>korren</strong></span>
+      </a>
+      <a class="federation-link" href="https://www.bagskytte.se/tavlingar--resultat/korren" target="_blank" rel="noreferrer">
+        Svenska Bågskytteförbundet <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span> SERIETÄVLING PÅ HEMMAPLAN</p>
+          <h1>Träning som<br><span>räknas.</span></h1>
+          <p class="hero-description">Följ skyttarna, klubbarna och omgångarna i Korren. Varje pil bidrar.</p>
+          <p class="season-label">SÄSONG <strong id="season-label">Laddar resultat …</strong></p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="target target-outer"></div>
+          <div class="target target-middle"></div>
+          <div class="target target-inner"></div>
+          <div class="target target-center"></div>
+          <span class="arrow"></span>
+          <span class="hero-note">SAMMA MÅL.<br>HELA SVERIGE.</span>
+        </div>
+      </section>
+
+      <section class="dashboard" aria-label="Korrenresultat">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow section-eyebrow">RESULTATÖVERSIKT</p>
+            <h2>Hela serien. <span>Din vy.</span></h2>
+          </div>
+          <p class="updated-label"><span class="live-dot"></span> DATA FRÅN OFFICIELLA RESULTATLISTOR</p>
+        </div>
+
+        <div class="filter-panel">
+          <label class="filter-field">
+            <span class="filter-label">BÅGKLASS</span>
+            <select id="style-filter" aria-label="Filtrera på bågklass"></select>
+          </label>
+          <label class="filter-field">
+            <span class="filter-label">DIVISION</span>
+            <select id="division-filter" aria-label="Filtrera på division"></select>
+          </label>
+          <label class="filter-field">
+            <span class="filter-label">OMGÅNG</span>
+            <select id="round-filter" aria-label="Filtrera på omgång"></select>
+          </label>
+          <label class="search-field">
+            <span class="filter-label">SÖK SKYTT ELLER KLUBB</span>
+            <span class="search-control">
+              <span aria-hidden="true">⌕</span>
+              <input id="search-input" type="search" placeholder="Sök namn eller klubb" autocomplete="off">
+            </span>
+          </label>
+        </div>
+
+        <div class="stat-grid" aria-live="polite">
+          <article class="stat-card stat-card-primary">
+            <span class="stat-icon" aria-hidden="true">↗</span>
+            <span class="stat-label">SKYTTAR</span>
+            <strong id="stat-archers">—</strong>
+            <span class="stat-detail">i vald vy</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon" aria-hidden="true">⌂</span>
+            <span class="stat-label">KLUBBAR</span>
+            <strong id="stat-clubs">—</strong>
+            <span class="stat-detail">representerade</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon" aria-hidden="true">◎</span>
+            <span class="stat-label">RESULTATRADER</span>
+            <strong id="stat-scores">—</strong>
+            <span class="stat-detail">skytteresultat</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon" aria-hidden="true">◷</span>
+            <span class="stat-label">OMGÅNGAR</span>
+            <strong id="stat-rounds">—</strong>
+            <span class="stat-detail">i schemat</span>
+          </article>
+        </div>
+
+        <div class="content-panel">
+          <div class="tabs" role="tablist" aria-label="Resultatvy">
+            <button class="tab is-active" id="archers-tab" type="button" role="tab" aria-selected="true" aria-controls="archers-panel">Skytteliga <span id="archer-count" class="tab-count">—</span></button>
+            <button class="tab" id="schedule-tab" type="button" role="tab" aria-selected="false" aria-controls="schedule-panel">Spelschema <span id="fixture-count" class="tab-count">—</span></button>
+          </div>
+
+          <section id="archers-panel" class="tab-panel" role="tabpanel" aria-labelledby="archers-tab">
+            <div class="panel-heading">
+              <div>
+                <h3>Skytteligan</h3>
+                <p>Summerade poäng per skytt i vald omgång eller hela serien.</p>
+              </div>
+              <span class="sort-note">SORTERAD PÅ TOTALPOÄNG <span aria-hidden="true">↓</span></span>
+            </div>
+            <div id="top-archers" class="top-archers" aria-label="Topp tre skyttar"></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th scope="col">PLAC.</th><th scope="col">SKYTT</th><th scope="col">KLUBB</th><th scope="col" class="numeric">OMGÅNGAR</th><th scope="col" class="numeric">SNITT</th><th scope="col" class="numeric">TOTAL</th></tr>
+                </thead>
+                <tbody id="archer-rows"></tbody>
+              </table>
+            </div>
+            <p id="empty-archers" class="empty-state" hidden>Inga skyttar matchar din sökning och dina filter.</p>
+          </section>
+
+          <section id="schedule-panel" class="tab-panel" role="tabpanel" aria-labelledby="schedule-tab" hidden>
+            <div class="panel-heading">
+              <div>
+                <h3>Spelschema</h3>
+                <p>Alla möten i vald bågklass och division.</p>
+              </div>
+            </div>
+            <div id="schedule-groups" class="schedule-groups"></div>
+            <p id="empty-schedule" class="empty-state" hidden>Inga matcher matchar din sökning och dina filter.</p>
+          </section>
+          <p class="data-note">Skytteligan summerar de registrerade poängen. Matchresultat och officiell lagställning visas inte i den här datakällan.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="./">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span>korren<span class="brand-divider">/</span><strong>resultat</strong></span>
+      </a>
+      <span>Träning som räknas. <span aria-hidden="true">↗</span></span>
+      <a href="https://www.bagskytte.se/tavlingar--resultat/korren" target="_blank" rel="noreferrer">Källa: Svenska Bågskytteförbundet</a>
+    </footer>
+  </body>
+</html>

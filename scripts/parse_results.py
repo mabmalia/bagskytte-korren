@@ -280,8 +280,8 @@ def _json_default(value: Any) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--input-dir", type=Path, default=ROOT / "data" / "raw",
-        help="folder containing .xls/.xlsx workbooks (default: data/raw)",
+        "--input-dir", type=Path, default=ROOT / "data" / "raw" / "winter" / "team",
+        help="folder containing Korren division workbooks (default: data/raw/winter/team)",
     )
     parser.add_argument(
         "--output-dir", type=Path, default=ROOT / "data" / "parsed",
@@ -293,6 +293,7 @@ def main() -> None:
         path for path in args.input_dir.iterdir()
         if path.is_file()
         and path.suffix.lower() in {".xls", ".xlsx"}
+        and path.stem.casefold().startswith("inne-")
         and not path.name.startswith("~$")
     )
     if not files:

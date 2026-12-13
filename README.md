@@ -10,10 +10,21 @@ python -m pip install -r requirements.txt
 python scripts/parse_results.py
 ```
 
-Put `.xls`/`.xlsx` league workbooks in `data/raw`. The script writes
+Put Korren division workbooks (filenames beginning with `Inne-`) in
+`data/raw/winter/team`. The script writes
 `data/parsed/schedule.json`, `data/parsed/team_archer_results.json`, and
 `data/parsed/team_results.json`, including round match scores and standings.
 Override the folders with `--input-dir` and `--output-dir`.
+
+Individual junior and senior workbooks in `data/raw/winter/individual` are
+parsed separately with:
+
+```powershell
+python scripts/parse_individual_results.py
+```
+
+This writes `data/parsed/archer_results.json`, with one record per archer and
+round, including class, position, and season total.
 
 ## GitHub Pages
 

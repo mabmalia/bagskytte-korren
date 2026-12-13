@@ -88,8 +88,12 @@ select { cursor: pointer; text-overflow: ellipsis; }
 .filter-field select { min-height: 34px; }
 .search-control { display: flex; align-items: center; gap: 8px; color: #87918a; }
 .search-control > span { font-size: 19px; line-height: 1; transform: rotate(-15deg); }
-.search-control input { outline: 0; }
+.search-control input { flex: 1; width: auto; outline: 0; }
 .search-control input::placeholder { color: #58635b; font-weight: 450; opacity: 1; }
+.search-control input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.search-clear { display: inline-flex; width: 32px; height: 32px; flex: 0 0 32px; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; font-size: 20px; line-height: 1; }
+.search-clear[hidden] { display: none; }
+.search-clear:hover { background: var(--green-soft); color: var(--ink); }
 
 .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin: 12px 0 18px; }
 .stat-card { position: relative; min-height: 80px; padding: 13px 14px; overflow: hidden; border: 1px solid var(--line); border-radius: 11px; background: var(--white); }
@@ -183,8 +187,7 @@ details[open] > summary .disclosure-icon { transform: rotate(225deg); }
   .filter-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 0; padding: 11px; }
   .filter-field { gap: 4px; padding: 0 9px; }
   .filter-field:first-child { grid-column: 1 / -1; padding: 0 0 8px; border-right: 0; border-bottom: 1px solid var(--line); }
-  .filter-field:nth-child(2) { padding-left: 0; }
-  .filter-field:nth-child(3) { border-right: 0; }
+  .filter-field:nth-child(2) { grid-column: 1 / -1; padding: 8px 0 0; border-right: 0; }
   .search-field { grid-column: 1 / -1; padding-top: 8px; }
   .search-control input { min-height: 30px; }
   .stat-grid { margin: 10px 0 14px; }
@@ -239,7 +242,7 @@ details[open] > summary .disclosure-icon { transform: rotate(225deg); }
   .hero { min-height: 190px; padding: 30px 42px; }
   .hero-copy { max-width: 560px; }
   .dashboard { padding: 42px 0 54px; }
-  .filter-panel { grid-template-columns: 1.15fr 1.05fr .8fr 1.4fr; gap: 0; padding: 15px 18px; }
+  .filter-panel { grid-template-columns: 1.15fr 1.05fr 1.4fr; gap: 0; padding: 15px 18px; }
   .filter-field:first-child { grid-column: auto; padding: 0 16px 0 2px; border-bottom: 0; border-right: 1px solid var(--line); }
   .search-field { grid-column: auto; padding: 0 0 0 16px; border-top: 0; border-right: 0; }
   .stat-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }

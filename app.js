@@ -18,6 +18,7 @@ const elements = {
   scheduleDivisionField: document.querySelector("#schedule-division-field"),
   dataUpdated: document.querySelector("#data-updated"),
   search: document.querySelector("#search-input"),
+  searchClear: document.querySelector("#search-clear"),
   archerCount: document.querySelector("#archer-count"),
   fixtureCount: document.querySelector("#fixture-count"),
   archerPagination: [...document.querySelectorAll(".archer-pagination")],
@@ -478,7 +479,16 @@ function initializeFilters() {
   });
   elements.division.addEventListener("change", () => render(true));
   elements.scheduleDivision.addEventListener("change", render);
-  elements.search.addEventListener("input", () => render(true));
+  elements.search.addEventListener("input", () => {
+    elements.searchClear.hidden = !elements.search.value;
+    render(true);
+  });
+  elements.searchClear.addEventListener("click", () => {
+    elements.search.value = "";
+    elements.searchClear.hidden = true;
+    render(true);
+    elements.search.focus();
+  });
   for (const previous of elements.archerPrevious) {
     previous.addEventListener("click", () => {
       state.archerPage -= 1;

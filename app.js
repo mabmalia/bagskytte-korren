@@ -6,10 +6,9 @@ const state = {
 };
 
 const elements = {
-  season: document.querySelector("#season-label"),
+  season: document.querySelector("#season-filter"),
   style: document.querySelector("#style-filter"),
   division: document.querySelector("#division-filter"),
-  round: document.querySelector("#round-filter"),
   search: document.querySelector("#search-input"),
   archerCount: document.querySelector("#archer-count"),
   fixtureCount: document.querySelector("#fixture-count"),
@@ -48,9 +47,9 @@ function populateSelect(select, options, allLabel) {
 
 function getSelections() {
   return {
+    season: elements.season.value,
     style: elements.style.value,
     division: elements.division.value,
-    round: elements.round.value === "" ? null : Number(elements.round.value),
     search: elements.search.value.trim().toLocaleLowerCase("sv"),
   };
 }
@@ -62,15 +61,15 @@ function matchesSearch(text, query) {
 function filteredData() {
   const filters = getSelections();
   const schedule = state.schedule.filter((fixture) =>
-    (!filters.style || fixture.style === filters.style)
+    (!filters.season || fixture.season === filters.season)
+    && (!filters.style || fixture.style === filters.style)
     && (!filters.division || fixture.division === filters.division)
-    && (filters.round === null || fixture.round === filters.round)
     && matchesSearch(`${fixture.home_team} ${fixture.away_team}`, filters.search),
   );
   const results = state.results.filter((result) =>
-    (!filters.style || result.style === filters.style)
+    (!filters.season || result.season === filters.season)
+    && (!filters.style || result.style === filters.style)
     && (!filters.division || result.division === filters.division)
-    && (filters.round === null || result.round === filters.round)
     && matchesSearch(`${result.archer} ${result.club}`, filters.search),
   );
   return { schedule, results };
@@ -176,26 +175,29 @@ function render() {
   renderSchedule(schedule);
 }
 
+function updateStyles() {
+  const previous = elements.style.value;
+  const styles = unique(
+    state.schedule
+      .filter((fixture) => !elements.season.value || fixture.season === elements.season.value)
+      .map((fixture) => fixture.style),
+  ).sort((a, b) => a.localeCompare(b, "sv"));
+  populateSelect(elements.style, styles.map((value) => [value, value]), "Alla bågklasser");
+  if (styles.includes(previous)) elements.style.value = previous;
+}
+
 function updateDivisions() {
   const previous = elements.division.value;
   const divisions = unique(
     state.schedule
-      .filter((fixture) => !elements.style.value || fixture.style === elements.style.value)
+      .filter((fixture) =>
+        (!elements.season.value || fixture.season === elements.season.value)
+        && (!elements.style.value || fixture.style === elements.style.value),
+      )
       .map((fixture) => fixture.division),
   ).sort((a, b) => a.localeCompare(b, "sv", { numeric: true }));
   populateSelect(elements.division, divisions.map((value) => [value, value]), "Alla divisioner");
   if (divisions.includes(previous)) elements.division.value = previous;
-}
-
-function updateRounds() {
-  const previous = elements.round.value;
-  const fixtures = state.schedule.filter((fixture) =>
-    (!elements.style.value || fixture.style === elements.style.value)
-    && (!elements.division.value || fixture.division === elements.division.value),
-  );
-  const rounds = unique(fixtures.map((fixture) => fixture.round)).sort((a, b) => a - b);
-  populateSelect(elements.round, rounds.map((value) => [value, `Omgång ${value}`]), "Alla omgångar");
-  if (rounds.includes(Number(previous))) elements.round.value = previous;
 }
 
 function setActiveTab(tabName) {
@@ -210,30 +212,35 @@ function setActiveTab(tabName) {
 }
 
 function initializeFilters() {
-  const styles = unique(state.schedule.map((fixture) => fixture.style))
-    .sort((a, b) => a.localeCompare(b, "sv"));
-  populateSelect(elements.style, styles.map((value) => [value, value]), "Alla bågklasser");
+  const seasons = unique(state.schedule.map((fixture) => fixture.season).filter(Boolean))
+    .sort((a, b) => Number(b.slice(0, 4)) - Number(a.slice(0, 4)));
+  populateSelect(elements.season, seasons.map((value) => [value, value]), "Alla säsonger");
+  const now = new Date();
+  const seasonStart = now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1;
+  const currentSeason = `${seasonStart}/${seasonStart + 1}`;
+  elements.season.value = seasons.includes(currentSeason) ? currentSeason : seasons[0] || "";
+
+  updateStyles();
+  elements.season.addEventListener("change", () => {
+    updateStyles();
+    updateDivisions();
+    render();
+  });
   elements.style.addEventListener("change", () => {
     updateDivisions();
-    updateRounds();
     render();
   });
-  elements.division.addEventListener("change", () => {
-    updateRounds();
-    render();
-  });
-  elements.round.addEventListener("change", render);
+  elements.division.addEventListener("change", render);
   elements.search.addEventListener("input", render);
   elements.tabs[0].addEventListener("click", () => setActiveTab("archers"));
   elements.tabs[1].addEventListener("click", () => setActiveTab("schedule"));
   updateDivisions();
-  updateRounds();
 }
 
 async function loadData() {
   const [scheduleResponse, resultsResponse] = await Promise.all([
     fetch(`${DATA_PATH}schedule.json`),
-    fetch(`${DATA_PATH}archer_results.json`),
+    fetch(`${DATA_PATH}team_archer_results.json`),
   ]);
   if (!scheduleResponse.ok || !resultsResponse.ok) {
     throw new Error("Resultatfilerna kunde inte hämtas.");
@@ -245,17 +252,14 @@ async function loadData() {
   if (!Array.isArray(state.schedule) || !Array.isArray(state.results)) {
     throw new Error("Resultatfilerna har ett ogiltigt format.");
   }
-  const season = unique(state.schedule.map((fixture) => fixture.season).filter(Boolean));
-  elements.season.textContent = season.join(" · ") || "Resultat tillgängliga";
   initializeFilters();
   render();
 }
 
 loadData().catch((error) => {
   console.error(error);
-  elements.season.textContent = "Resultaten kunde inte laddas";
   document.querySelector(".content-panel").innerHTML = `
     <p class="empty-state">Kunde inte läsa resultatfilerna. Kontrollera att data/parsed/schedule.json och
-    data/parsed/archer_results.json finns publicerade tillsammans med sidan.</p>
+    data/parsed/team_archer_results.json finns publicerade tillsammans med sidan.</p>
   `;
 });

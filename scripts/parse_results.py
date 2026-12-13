@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export Korren schedules and archer scores from Excel workbooks to JSON."""
+"""Export Korren schedules, archer scores and team results from Excel workbooks."""
 
 from __future__ import annotations
 
@@ -110,6 +110,91 @@ def parse_archer_results(
     return results
 
 
+def parse_team_standings(rows: list[list[Any]]) -> list[dict[str, Any]]:
+    header_index = next(
+        (
+            index
+            for index, row in enumerate(rows)
+            if [_text(_cell(row, column)).upper() for column in (7, 8, 9, 10, 12)]
+            == ["M", "V", "O", "F", "P"]
+        ),
+        None,
+    )
+    if header_index is None:
+        raise ValueError("standings header not found")
+
+    standings: list[dict[str, Any]] = []
+    for row in rows[header_index + 1:]:
+        club = _text(_cell(row, 6))
+        if not club:
+            break
+        standings.append({
+            "position": len(standings) + 1,
+            "club": club,
+            "matches_played": _number(_cell(row, 7)),
+            "wins": _number(_cell(row, 8)),
+            "draws": _number(_cell(row, 9)),
+            "losses": _number(_cell(row, 10)),
+            "total_score": _number(_cell(row, 11)),
+            "points": _number(_cell(row, 12)),
+        })
+
+    if not standings:
+        raise ValueError("standings table is empty")
+    return standings
+
+
+def parse_team_results(
+    rows: list[list[Any]],
+    fixtures: list[dict[str, Any]],
+    round_number: int,
+) -> dict[str, Any]:
+    matches: dict[tuple[str, str], dict[str, Any]] = {}
+    for fixture in fixtures:
+        key = (fixture["home_team"].casefold(), fixture["away_team"].casefold())
+        matches[key] = {
+            "home_team": fixture["home_team"],
+            "home_score": None,
+            "away_team": fixture["away_team"],
+            "away_score": None,
+        }
+
+    for row in rows:
+        home_team = _text(_cell(row, 0))
+        away_team = _text(_cell(row, 1))
+        home_score = _number(_cell(row, 2))
+        away_score = _number(_cell(row, 4))
+        if not home_team or not away_team:
+            continue
+        if _text(_cell(row, 3)) != "--" and home_score is None and away_score is None:
+            continue
+
+        key = (home_team.casefold(), away_team.casefold())
+        match = matches.setdefault(key, {
+            "home_team": home_team,
+            "home_score": None,
+            "away_team": away_team,
+            "away_score": None,
+        })
+        match["home_score"] = home_score
+        match["away_score"] = away_score
+
+    date_range = fixtures[0]["date_range"] if fixtures else ""
+    if not date_range:
+        for row in rows:
+            round_match = ROUND_HEADER.fullmatch(_text(_cell(row, 0)))
+            if round_match and int(round_match.group(1)) == round_number:
+                date_range = _text(_cell(row, 1))
+                break
+
+    return {
+        "round": round_number,
+        "date_range": date_range,
+        "matches": list(matches.values()),
+        "standings": parse_team_standings(rows),
+    }
+
+
 def _season_from_name(filename: str) -> str | None:
     match = re.search(r"(?<!\d)(\d{2})\s+(\d{2})(?!\d)", filename)
     if not match:
@@ -117,7 +202,9 @@ def _season_from_name(filename: str) -> str | None:
     return f"20{match.group(1)}/20{match.group(2)}"
 
 
-def parse_workbook(path: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+def parse_workbook(
+    path: Path,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
     sheets = _load_sheets(path)
     schedule_rows = next(
         (rows for name, rows in sheets.items() if name.casefold() == "lottning"),
@@ -155,13 +242,15 @@ def parse_workbook(path: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any
     }
     schedules = [{**metadata, **fixture} for fixture in schedule]
     results: list[dict[str, Any]] = []
+    team_results: list[dict[str, Any]] = []
 
     round_sheets = {
         int(match.group(1)): (name, rows)
         for name, rows in sheets.items()
         if (match := ROUND_SHEET.fullmatch(name))
     }
-    for round_number in sorted({fixture["round"] for fixture in schedule}):
+    schedule_rounds = sorted({fixture["round"] for fixture in schedule})
+    for round_number in schedule_rounds:
         if round_number not in round_sheets:
             raise ValueError(f"{path.name}: missing 'Omg{round_number}' sheet")
         _, rows = round_sheets[round_number]
@@ -170,7 +259,16 @@ def parse_workbook(path: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any
             for result in parse_archer_results(rows, teams, round_number)
         )
 
-    return schedules, results
+    for round_number in sorted(round_sheets):
+        _, rows = round_sheets[round_number]
+        round_fixtures = [fixture for fixture in schedule if fixture["round"] == round_number]
+        try:
+            round_team_results = parse_team_results(rows, round_fixtures, round_number)
+        except ValueError as error:
+            raise ValueError(f"{path.name}: Omg{round_number}: {error}") from error
+        team_results.append({**metadata, **round_team_results})
+
+    return schedules, results, team_results
 
 
 def _json_default(value: Any) -> str:
@@ -202,21 +300,30 @@ def main() -> None:
 
     schedules: list[dict[str, Any]] = []
     results: list[dict[str, Any]] = []
+    team_results: list[dict[str, Any]] = []
     for path in files:
-        workbook_schedule, workbook_results = parse_workbook(path)
+        workbook_schedule, workbook_results, workbook_team_results = parse_workbook(path)
         schedules.extend(workbook_schedule)
         results.extend(workbook_results)
+        team_results.extend(workbook_team_results)
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     (args.output_dir / "schedule.json").write_text(
         json.dumps(schedules, ensure_ascii=False, indent=2, default=_json_default) + "\n",
         encoding="utf-8",
     )
-    (args.output_dir / "archer_results.json").write_text(
+    (args.output_dir / "team_archer_results.json").write_text(
         json.dumps(results, ensure_ascii=False, indent=2, default=_json_default) + "\n",
         encoding="utf-8",
     )
-    print(f"Wrote {len(schedules)} fixtures and {len(results)} archer results.")
+    (args.output_dir / "team_results.json").write_text(
+        json.dumps(team_results, ensure_ascii=False, indent=2, default=_json_default) + "\n",
+        encoding="utf-8",
+    )
+    print(
+        f"Wrote {len(schedules)} fixtures, {len(results)} archer results and "
+        f"{len(team_results)} team round results."
+    )
 
 
 if __name__ == "__main__":

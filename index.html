@@ -47,8 +47,8 @@
             <select id="style-filter" aria-label="Filtrera på bågklass"></select>
           </label>
           <label class="filter-field">
-            <span class="filter-label">DIVISION</span>
-            <select id="division-filter" aria-label="Filtrera på division"></select>
+            <span id="category-filter-label" class="filter-label">KLASS</span>
+            <select id="division-filter" aria-label="Filtrera på klass"></select>
           </label>
           <label class="search-field">
             <span class="filter-label">SÖK SKYTT ELLER KLUBB</span>
@@ -62,27 +62,23 @@
         <div class="stat-grid" aria-live="polite">
           <article class="stat-card stat-card-primary">
             <span class="stat-icon" aria-hidden="true">↗</span>
-            <span class="stat-label">SKYTTAR</span>
-            <strong id="stat-archers">—</strong>
-            <span class="stat-detail">i vald vy</span>
+            <span class="stat-label">SENIORSKYTTAR</span>
+            <strong id="stat-seniors">—</strong>
+          </article>
+          <article class="stat-card stat-card-primary">
+            <span class="stat-icon" aria-hidden="true">↗</span>
+            <span class="stat-label">JUNIORSKYTTAR</span>
+            <strong id="stat-juniors">—</strong>
           </article>
           <article class="stat-card">
             <span class="stat-icon" aria-hidden="true">⌂</span>
             <span class="stat-label">KLUBBAR</span>
             <strong id="stat-clubs">—</strong>
-            <span class="stat-detail">representerade</span>
           </article>
-          <article class="stat-card">
+          <article class="stat-card stat-card-points">
             <span class="stat-icon" aria-hidden="true">◎</span>
-            <span class="stat-label">RESULTATRADER</span>
-            <strong id="stat-scores">—</strong>
-            <span class="stat-detail">skytteresultat</span>
-          </article>
-          <article class="stat-card">
-            <span class="stat-icon" aria-hidden="true">◷</span>
-            <span class="stat-label">OMGÅNGAR</span>
-            <strong id="stat-rounds">—</strong>
-            <span class="stat-detail">i schemat</span>
+            <span class="stat-label">TOTALA POÄNG</span>
+            <strong id="stat-points">—</strong>
           </article>
         </div>
 
@@ -96,15 +92,14 @@
             <div class="panel-heading">
               <div>
                 <h3>Skytteligan</h3>
-                <p>Summerade poäng per skytt i vald omgång eller hela serien.</p>
+                <p>Officiell totalpoäng per skytt i vald klass.</p>
               </div>
               <span class="sort-note">SORTERAD PÅ TOTALPOÄNG <span aria-hidden="true">↓</span></span>
             </div>
-            <div id="top-archers" class="top-archers" aria-label="Topp tre skyttar"></div>
             <div class="table-wrap">
               <table>
                 <thead>
-                  <tr><th scope="col">PLAC.</th><th scope="col">SKYTT</th><th scope="col">KLUBB</th><th scope="col" class="numeric">OMGÅNGAR</th><th scope="col" class="numeric">SNITT</th><th scope="col" class="numeric">TOTAL</th></tr>
+                  <tr><th scope="col">PLAC.</th><th scope="col">SKYTT</th><th scope="col">KLASS</th><th scope="col">KLUBB</th><th scope="col" class="numeric">OMGÅNGAR</th><th scope="col" class="numeric">SNITT</th><th scope="col" class="numeric">TOTAL</th></tr>
                 </thead>
                 <tbody id="archer-rows"></tbody>
               </table>
@@ -122,7 +117,7 @@
             <div id="schedule-groups" class="schedule-groups"></div>
             <p id="empty-schedule" class="empty-state" hidden>Inga matcher matchar din sökning och dina filter.</p>
           </section>
-          <p class="data-note">Skytteligan summerar de registrerade poängen. Matchresultat och officiell lagställning visas inte i den här datakällan.</p>
+          <p class="data-note">Skytteligan bygger på individuella totalresultat. Matchresultat och officiell lagställning visas inte i den här datakällan.</p>
         </div>
       </section>
     </main>

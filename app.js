@@ -9,18 +9,18 @@ const elements = {
   season: document.querySelector("#season-filter"),
   style: document.querySelector("#style-filter"),
   division: document.querySelector("#division-filter"),
+  divisionLabel: document.querySelector("#category-filter-label"),
   search: document.querySelector("#search-input"),
   archerCount: document.querySelector("#archer-count"),
   fixtureCount: document.querySelector("#fixture-count"),
   archers: document.querySelector("#archer-rows"),
-  top: document.querySelector("#top-archers"),
   schedule: document.querySelector("#schedule-groups"),
   emptyArchers: document.querySelector("#empty-archers"),
   emptySchedule: document.querySelector("#empty-schedule"),
-  statArchers: document.querySelector("#stat-archers"),
+  statSeniors: document.querySelector("#stat-seniors"),
+  statJuniors: document.querySelector("#stat-juniors"),
   statClubs: document.querySelector("#stat-clubs"),
-  statScores: document.querySelector("#stat-scores"),
-  statRounds: document.querySelector("#stat-rounds"),
+  statPoints: document.querySelector("#stat-points"),
   tabs: [...document.querySelectorAll(".tab")],
 };
 
@@ -63,13 +63,13 @@ function filteredData() {
   const schedule = state.schedule.filter((fixture) =>
     (!filters.season || fixture.season === filters.season)
     && (!filters.style || fixture.style === filters.style)
-    && (!filters.division || fixture.division === filters.division)
+    && (state.activeTab !== "schedule" || !filters.division || fixture.division === filters.division)
     && matchesSearch(`${fixture.home_team} ${fixture.away_team}`, filters.search),
   );
   const results = state.results.filter((result) =>
     (!filters.season || result.season === filters.season)
     && (!filters.style || result.style === filters.style)
-    && (!filters.division || result.division === filters.division)
+    && (state.activeTab !== "archers" || !filters.division || result.class === filters.division)
     && matchesSearch(`${result.archer} ${result.club}`, filters.search),
   );
   return { schedule, results };
@@ -77,58 +77,64 @@ function filteredData() {
 
 function groupArchers(results) {
   const grouped = new Map();
+  const officialTotals = new Set();
   for (const result of results) {
-    const key = `${result.club}\u0000${result.archer}`;
+    const key = `${result.class}\u0000${result.archer_type}\u0000${result.club}\u0000${result.archer}`;
+    const totalScore = Number(result.total_score);
+    const hasOfficialTotal = result.total_score !== null
+      && result.total_score !== undefined
+      && Number.isFinite(totalScore);
     if (!grouped.has(key)) {
       grouped.set(key, {
         archer: result.archer,
+        class: result.class,
         club: result.club,
         rounds: new Set(),
-        total: 0,
-        best: 0,
+        total: hasOfficialTotal ? totalScore : 0,
+        roundTotal: 0,
       });
     }
     const archer = grouped.get(key);
     archer.rounds.add(result.round);
-    archer.total += Number(result.score) || 0;
-    archer.best = Math.max(archer.best, Number(result.score) || 0);
+    const score = Number(result.score) || 0;
+    archer.roundTotal += score;
+    if (hasOfficialTotal) {
+      archer.total = totalScore;
+      officialTotals.add(key);
+    } else if (!officialTotals.has(key)) {
+      archer.total += score;
+    }
   }
   return [...grouped.values()]
-    .map((archer) => ({
+    .map(({ rounds, roundTotal, ...archer }) => ({
       ...archer,
-      roundCount: archer.rounds.size,
-      average: archer.total / archer.rounds.size,
+      roundCount: rounds.size,
+      average: roundTotal / rounds.size,
     }))
     .sort((a, b) => b.total - a.total || b.average - a.average || a.archer.localeCompare(b.archer, "sv"));
 }
 
-function renderStats(schedule, results, archers) {
-  elements.statArchers.textContent = archers.length.toLocaleString("sv");
+function renderStats(results) {
+  const countArchers = (type) => unique(
+    results
+      .filter((result) => result.archer_type === type)
+      .map((result) => `${result.club}\u0000${result.archer}`),
+  ).length;
+  elements.statSeniors.textContent = countArchers("senior").toLocaleString("sv");
+  elements.statJuniors.textContent = countArchers("junior").toLocaleString("sv");
   elements.statClubs.textContent = unique(results.map((result) => result.club)).length.toLocaleString("sv");
-  elements.statScores.textContent = results.length.toLocaleString("sv");
-  elements.statRounds.textContent = unique(schedule.map((fixture) => fixture.round)).length.toLocaleString("sv");
-}
-
-function renderTop(archers) {
-  elements.top.innerHTML = archers.slice(0, 3).map((archer, index) => `
-    <article class="podium-card">
-      <span class="podium-rank">${String(index + 1).padStart(2, "0")}</span>
-      <div class="podium-copy">
-        <div class="podium-name">${escapeHtml(archer.archer)}</div>
-        <div class="podium-club">${escapeHtml(archer.club)}</div>
-      </div>
-      <span class="podium-score">${archer.total.toLocaleString("sv")}<small>POÄNG</small></span>
-    </article>
-  `).join("");
+  elements.statPoints.textContent = results
+    .reduce((total, result) => total + (Number(result.score) || 0), 0)
+    .toLocaleString("sv");
 }
 
 function renderArchers(archers) {
   elements.archerCount.textContent = archers.length.toLocaleString("sv");
-  renderTop(archers);
   elements.archers.innerHTML = archers.map((archer, index) => `
     <tr>
       <td class="rank-cell">${String(index + 1).padStart(2, "0")}</td>
       <td class="archer-cell">${escapeHtml(archer.archer)}</td>
+      <td class="class-cell">${escapeHtml(archer.class)}</td>
       <td class="club-cell">${escapeHtml(archer.club)}</td>
       <td class="numeric score-cell">${archer.roundCount}</td>
       <td class="numeric score-cell">${archer.average.toLocaleString("sv", { maximumFractionDigits: 1 })}</td>
@@ -170,17 +176,18 @@ function renderSchedule(schedule) {
 function render() {
   const { schedule, results } = filteredData();
   const archers = groupArchers(results);
-  renderStats(schedule, results, archers);
+  renderStats(results);
   renderArchers(archers);
   renderSchedule(schedule);
 }
 
 function updateStyles() {
   const previous = elements.style.value;
+  const data = state.activeTab === "archers" ? state.results : state.schedule;
   const styles = unique(
-    state.schedule
-      .filter((fixture) => !elements.season.value || fixture.season === elements.season.value)
-      .map((fixture) => fixture.style),
+    data
+      .filter((item) => !elements.season.value || item.season === elements.season.value)
+      .map((item) => item.style),
   ).sort((a, b) => a.localeCompare(b, "sv"));
   populateSelect(elements.style, styles.map((value) => [value, value]), "Alla bågklasser");
   if (styles.includes(previous)) elements.style.value = previous;
@@ -188,16 +195,27 @@ function updateStyles() {
 
 function updateDivisions() {
   const previous = elements.division.value;
-  const divisions = unique(
-    state.schedule
-      .filter((fixture) =>
-        (!elements.season.value || fixture.season === elements.season.value)
-        && (!elements.style.value || fixture.style === elements.style.value),
+  const isArcherView = state.activeTab === "archers";
+  const data = isArcherView ? state.results : state.schedule;
+  const categories = unique(
+    data
+      .filter((item) =>
+        (!elements.season.value || item.season === elements.season.value)
+        && (!elements.style.value || item.style === elements.style.value),
       )
-      .map((fixture) => fixture.division),
+      .map((item) => isArcherView ? item.class : item.division)
+      .filter(Boolean),
   ).sort((a, b) => a.localeCompare(b, "sv", { numeric: true }));
-  populateSelect(elements.division, divisions.map((value) => [value, value]), "Alla divisioner");
-  if (divisions.includes(previous)) elements.division.value = previous;
+  const options = categories.map((category) => [category, category]);
+  const label = isArcherView ? "KLASS" : "DIVISION";
+  elements.divisionLabel.textContent = label;
+  elements.division.setAttribute("aria-label", `Filtrera på ${label.toLocaleLowerCase("sv")}`);
+  populateSelect(
+    elements.division,
+    options,
+    isArcherView ? "Alla klasser" : "Alla divisioner",
+  );
+  if (options.some(([value]) => value === previous)) elements.division.value = previous;
 }
 
 function setActiveTab(tabName) {
@@ -209,6 +227,9 @@ function setActiveTab(tabName) {
   }
   document.querySelector("#archers-panel").hidden = tabName !== "archers";
   document.querySelector("#schedule-panel").hidden = tabName !== "schedule";
+  updateStyles();
+  updateDivisions();
+  render();
 }
 
 function initializeFilters() {
@@ -220,7 +241,6 @@ function initializeFilters() {
   const currentSeason = `${seasonStart}/${seasonStart + 1}`;
   elements.season.value = seasons.includes(currentSeason) ? currentSeason : seasons[0] || "";
 
-  updateStyles();
   elements.season.addEventListener("change", () => {
     updateStyles();
     updateDivisions();
@@ -234,13 +254,13 @@ function initializeFilters() {
   elements.search.addEventListener("input", render);
   elements.tabs[0].addEventListener("click", () => setActiveTab("archers"));
   elements.tabs[1].addEventListener("click", () => setActiveTab("schedule"));
-  updateDivisions();
+  setActiveTab(state.activeTab);
 }
 
 async function loadData() {
   const [scheduleResponse, resultsResponse] = await Promise.all([
     fetch(`${DATA_PATH}schedule.json`),
-    fetch(`${DATA_PATH}team_archer_results.json`),
+    fetch(`${DATA_PATH}archer_results.json`),
   ]);
   if (!scheduleResponse.ok || !resultsResponse.ok) {
     throw new Error("Resultatfilerna kunde inte hämtas.");
@@ -253,13 +273,12 @@ async function loadData() {
     throw new Error("Resultatfilerna har ett ogiltigt format.");
   }
   initializeFilters();
-  render();
 }
 
 loadData().catch((error) => {
   console.error(error);
   document.querySelector(".content-panel").innerHTML = `
     <p class="empty-state">Kunde inte läsa resultatfilerna. Kontrollera att data/parsed/schedule.json och
-    data/parsed/team_archer_results.json finns publicerade tillsammans med sidan.</p>
+    data/parsed/archer_results.json finns publicerade tillsammans med sidan.</p>
   `;
 });

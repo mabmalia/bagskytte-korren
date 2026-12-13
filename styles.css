@@ -125,8 +125,10 @@ td { padding: 12px; border-top: 1px solid #f0f2ef; color: #354239; font-size: 12
 .numeric { text-align: right; }
 .rank-cell { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .archer-cell { color: #25352b; font-weight: 680; }
+.archer-name, .archer-club { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.archer-club { margin-top: 2px; color: var(--muted); font-size: 11px; font-weight: 450; }
 .class-cell { color: #69766c; white-space: nowrap; }
-.club-cell { color: var(--muted); }
+.club-cell { color: var(--muted); white-space: nowrap; }
 .total-cell { color: var(--green); font-weight: 750; font-variant-numeric: tabular-nums; }
 .score-cell { font-variant-numeric: tabular-nums; }
 .data-note { margin: 0; padding: 16px 24px 19px; color: var(--muted); font-size: 12px; line-height: 1.5; }
@@ -154,6 +156,8 @@ details[open] > summary .disclosure-icon { transform: rotate(225deg); }
 .standings-group-heading span { color: var(--muted); font-size: 11px; text-align: right; }
 .standings-table { min-width: 700px; }
 .standings-table th, .standings-table td { white-space: nowrap; }
+.standings-record { display: none; }
+.standings-mobile-label { display: none; }
 .table-wrap[tabindex="0"] { overflow-x: auto; }
 .table-pagination { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px; color: var(--muted); font-size: 12px; }
 .table-pagination[hidden] { display: none; }
@@ -193,8 +197,28 @@ details[open] > summary .disclosure-icon { transform: rotate(225deg); }
   .panel-heading { margin-bottom: 14px; }
   .sort-note { max-width: 110px; font-size: 10px; line-height: 1.5; text-align: right; }
   th, td { padding-inline: 8px; }
-  #archers-panel th:nth-child(5), #archers-panel td:nth-child(5),
-  #archers-panel th:nth-child(6), #archers-panel td:nth-child(6) { display: none; }
+  #archers-panel table { table-layout: fixed; }
+  #archers-panel th:nth-child(1), #archers-panel td:nth-child(1) { width: 14%; }
+  #archers-panel th:first-child { padding-inline: 4px; font-size: 9px; }
+  #archers-panel th:nth-child(2), #archers-panel td:nth-child(2) { width: 54%; }
+  #archers-panel th:nth-child(3), #archers-panel td:nth-child(3) { width: 16%; }
+  #archers-panel th:nth-child(6), #archers-panel td:nth-child(6) { width: 16%; }
+  #archers-panel .archer-name, #archers-panel .archer-club { overflow: hidden; text-overflow: ellipsis; }
+  #archers-panel th:nth-child(4), #archers-panel td:nth-child(4),
+  #archers-panel th:nth-child(5), #archers-panel td:nth-child(5) { display: none; }
+  .standings-table { min-width: 0; table-layout: fixed; }
+  .standings-table th, .standings-table td { padding-inline: 4px; font-size: 12px; }
+  .standings-table th { font-size: 11px; letter-spacing: 0; }
+  .standings-full-label { display: none; }
+  .standings-mobile-label { display: inline; }
+  .standings-table th:nth-child(1), .standings-table td:nth-child(1) { width: 14%; }
+  .standings-table th:first-child { padding-inline: 3px; font-size: 8px; }
+  .standings-table th:nth-child(2), .standings-table td:nth-child(2) { width: 21%; }
+  .standings-table .standings-record { display: table-cell; width: 22%; }
+  .standings-table .standings-detail { display: none; }
+  .standings-table th:nth-child(8), .standings-table td:nth-child(8) { width: 22%; }
+  .standings-table th:nth-child(9), .standings-table td:nth-child(9) { width: 17%; }
+  .standings-table .club-cell { overflow: hidden; text-overflow: ellipsis; }
   th, td { font-size: 11px; }
   .data-note { padding: 12px 12px 14px; line-height: 1.5; }
   .footer { min-height: 56px; flex-wrap: wrap; padding-block: 10px; }

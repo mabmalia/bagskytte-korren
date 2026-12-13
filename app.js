@@ -20,10 +20,10 @@ const elements = {
   search: document.querySelector("#search-input"),
   archerCount: document.querySelector("#archer-count"),
   fixtureCount: document.querySelector("#fixture-count"),
-  archerPagination: document.querySelector("#archer-pagination"),
-  archerPrevious: document.querySelector("#archer-previous"),
-  archerNext: document.querySelector("#archer-next"),
-  archerPageStatus: document.querySelector("#archer-page-status"),
+  archerPagination: [...document.querySelectorAll(".archer-pagination")],
+  archerPrevious: [...document.querySelectorAll(".archer-previous")],
+  archerNext: [...document.querySelectorAll(".archer-next")],
+  archerPageStatus: [...document.querySelectorAll(".archer-page-status")],
   archers: document.querySelector("#archer-rows"),
   schedule: document.querySelector("#schedule-groups"),
   standings: document.querySelector("#team-standings"),
@@ -161,21 +161,32 @@ function renderArchers(archers) {
   elements.archers.innerHTML = visibleArchers.map((archer, index) => `
     <tr>
       <td class="rank-cell">${String(start + index + 1).padStart(2, "0")}</td>
-      <td class="archer-cell">${escapeHtml(archer.archer)}</td>
+      <td class="archer-cell">
+        <span class="archer-name" title="${escapeHtml(archer.archer)}">${escapeHtml(archer.archer)}</span>
+        <span class="archer-club" title="${escapeHtml(archer.club)}">${escapeHtml(archer.club)}</span>
+      </td>
       <td class="class-cell">${escapeHtml(archer.class)}</td>
-      <td class="club-cell">${escapeHtml(archer.club)}</td>
       <td class="numeric score-cell">${archer.roundCount}</td>
       <td class="numeric score-cell">${archer.average.toLocaleString("sv", { maximumFractionDigits: 1 })}</td>
       <td class="numeric total-cell">${archer.total.toLocaleString("sv")}</td>
     </tr>
   `).join("");
   elements.emptyArchers.hidden = archers.length > 0;
-  elements.archerPagination.hidden = archers.length <= ARCHER_PAGE_SIZE;
-  elements.archerPrevious.disabled = state.archerPage === 1;
-  elements.archerNext.disabled = state.archerPage === pageCount;
-  elements.archerPageStatus.textContent = archers.length
+  for (const pagination of elements.archerPagination) {
+    pagination.hidden = archers.length <= ARCHER_PAGE_SIZE;
+  }
+  for (const previous of elements.archerPrevious) {
+    previous.disabled = state.archerPage === 1;
+  }
+  for (const next of elements.archerNext) {
+    next.disabled = state.archerPage === pageCount;
+  }
+  const pageStatus = archers.length
     ? `Visar ${start + 1}–${Math.min(start + ARCHER_PAGE_SIZE, archers.length)} av ${archers.length.toLocaleString("sv")}`
     : "Visar 0 av 0";
+  for (const status of elements.archerPageStatus) {
+    status.textContent = pageStatus;
+  }
 }
 
 function matchResultKey(season, style, division, round, homeTeam, awayTeam) {
@@ -253,17 +264,18 @@ function renderTeamStandings(teamResults, search) {
         <div class="table-wrap" role="region" tabindex="0" aria-label="Lagställning ${escapeHtml(title)}">
           <table class="standings-table">
             <thead>
-              <tr><th scope="col">PLAC.</th><th scope="col">LAG</th><th scope="col" class="numeric">M</th><th scope="col" class="numeric">V</th><th scope="col" class="numeric">O</th><th scope="col" class="numeric">F</th><th scope="col" class="numeric">BÅGPOÄNG</th><th scope="col" class="numeric">MATCHPOÄNG</th></tr>
+              <tr><th scope="col">PLATS</th><th scope="col">LAG</th><th scope="col" class="numeric standings-record">M–V–O–F</th><th scope="col" class="numeric standings-detail">M</th><th scope="col" class="numeric standings-detail">V</th><th scope="col" class="numeric standings-detail">O</th><th scope="col" class="numeric standings-detail">F</th><th scope="col" class="numeric" aria-label="Bågpoäng"><span class="standings-full-label">BÅGPOÄNG</span><span class="standings-mobile-label" aria-hidden="true">BÅG</span></th><th scope="col" class="numeric" aria-label="Matchpoäng"><span class="standings-full-label">MATCHPOÄNG</span><span class="standings-mobile-label" aria-hidden="true">MATCH</span></th></tr>
             </thead>
             <tbody>
               ${group.standings.map((team) => `
                 <tr>
                   <td class="rank-cell">${escapeHtml(team.position ?? "–")}</td>
-                  <td class="club-cell">${escapeHtml(team.club)}</td>
-                  <td class="numeric">${Number(team.matches_played || 0).toLocaleString("sv")}</td>
-                  <td class="numeric">${Number(team.wins || 0).toLocaleString("sv")}</td>
-                  <td class="numeric">${Number(team.draws || 0).toLocaleString("sv")}</td>
-                  <td class="numeric">${Number(team.losses || 0).toLocaleString("sv")}</td>
+                  <td class="club-cell" title="${escapeHtml(team.club)}">${escapeHtml(team.club)}</td>
+                  <td class="numeric standings-record">${Number(team.matches_played || 0).toLocaleString("sv")}–${Number(team.wins || 0).toLocaleString("sv")}–${Number(team.draws || 0).toLocaleString("sv")}–${Number(team.losses || 0).toLocaleString("sv")}</td>
+                  <td class="numeric standings-detail">${Number(team.matches_played || 0).toLocaleString("sv")}</td>
+                  <td class="numeric standings-detail">${Number(team.wins || 0).toLocaleString("sv")}</td>
+                  <td class="numeric standings-detail">${Number(team.draws || 0).toLocaleString("sv")}</td>
+                  <td class="numeric standings-detail">${Number(team.losses || 0).toLocaleString("sv")}</td>
                   <td class="numeric">${Number(team.total_score || 0).toLocaleString("sv")}</td>
                   <td class="numeric total-cell">${Number(team.points || 0).toLocaleString("sv")}</td>
                 </tr>
@@ -467,14 +479,18 @@ function initializeFilters() {
   elements.division.addEventListener("change", () => render(true));
   elements.scheduleDivision.addEventListener("change", render);
   elements.search.addEventListener("input", () => render(true));
-  elements.archerPrevious.addEventListener("click", () => {
-    state.archerPage -= 1;
-    render();
-  });
-  elements.archerNext.addEventListener("click", () => {
-    state.archerPage += 1;
-    render();
-  });
+  for (const previous of elements.archerPrevious) {
+    previous.addEventListener("click", () => {
+      state.archerPage -= 1;
+      render();
+    });
+  }
+  for (const next of elements.archerNext) {
+    next.addEventListener("click", () => {
+      state.archerPage += 1;
+      render();
+    });
+  }
   for (const tab of elements.tabs) {
     tab.addEventListener("click", () => setActiveTab(tab.id.replace("-tab", "")));
     tab.addEventListener("keydown", handleTabKeydown);

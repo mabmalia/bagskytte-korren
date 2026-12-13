@@ -105,19 +105,24 @@
               </div>
               <span class="sort-note">SORTERAD PÅ TOTALPOÄNG <span aria-hidden="true">↓</span></span>
             </div>
-            <nav id="archer-pagination" class="table-pagination" aria-label="Sidor i skyttelistan" hidden>
-              <button id="archer-previous" type="button" disabled>Föregående</button>
-              <span id="archer-page-status" aria-live="polite"></span>
-              <button id="archer-next" type="button" disabled>Nästa</button>
+            <nav class="table-pagination archer-pagination" aria-label="Sidor i skyttelistan" hidden>
+              <button class="archer-previous" type="button" disabled>Föregående</button>
+              <span class="archer-page-status" aria-live="polite"></span>
+              <button class="archer-next" type="button" disabled>Nästa</button>
             </nav>
             <div class="table-wrap" role="region" tabindex="0" aria-label="Skytteliga, resultattabell">
               <table>
                 <thead>
-                  <tr><th scope="col">PLAC.</th><th scope="col">SKYTT</th><th scope="col">KLASS</th><th scope="col">KLUBB</th><th scope="col" class="numeric">OMGÅNGAR</th><th scope="col" class="numeric">SNITT</th><th scope="col" class="numeric">TOTAL</th></tr>
+                  <tr><th scope="col">PLATS</th><th scope="col">SKYTT</th><th scope="col">KLASS</th><th scope="col" class="numeric">OMGÅNGAR</th><th scope="col" class="numeric">SNITT</th><th scope="col" class="numeric">TOTAL</th></tr>
                 </thead>
                 <tbody id="archer-rows"></tbody>
               </table>
             </div>
+            <nav class="table-pagination archer-pagination" aria-label="Sidor i skyttelistan, längst ner" hidden>
+              <button class="archer-previous" type="button" disabled>Föregående</button>
+              <span class="archer-page-status" aria-live="polite"></span>
+              <button class="archer-next" type="button" disabled>Nästa</button>
+            </nav>
             <p id="empty-archers" class="empty-state" hidden>Inga skyttar matchar din sökning och dina filter.</p>
           </section>
 

@@ -7,15 +7,12 @@ const state = {
   matchResults: new Map(),
   activeTab: "archers",
   archerPage: 1,
-  selectedClasses: [],
 };
 
 const elements = {
   season: document.querySelector("#season-filter"),
   style: document.querySelector("#style-filter"),
   division: document.querySelector("#division-filter"),
-  classFilterSummary: document.querySelector("#class-filter-summary"),
-  classFilterOptions: document.querySelector("#class-filter-options"),
   divisionField: document.querySelector("#class-filter-field"),
   scheduleDivision: document.querySelector("#schedule-division-filter"),
   scheduleDivisionField: document.querySelector("#schedule-division-field"),
@@ -66,7 +63,7 @@ function getSelections() {
   return {
     season: elements.season.value,
     style: elements.style.value,
-    division: state.selectedClasses,
+    division: elements.division.value,
     scheduleDivision: elements.scheduleDivision.value,
     search: elements.search.value.trim().toLocaleLowerCase("sv"),
   };
@@ -92,7 +89,7 @@ function filteredData() {
   const results = state.results.filter((result) =>
     (!filters.season || result.season === filters.season)
     && styleMatches(result.style, filters.style)
-    && (state.activeTab !== "archers" || filters.division.length === 0 || filters.division.includes(result.class))
+    && (state.activeTab !== "archers" || !filters.division || result.class === filters.division)
     && matchesSearch(`${result.archer} ${result.club}`, filters.search),
   );
   const teamResults = state.teamResults.filter((result) =>
@@ -379,6 +376,7 @@ function updateStyles() {
 }
 
 function updateClasses() {
+  const previous = elements.division.value;
   const categories = unique(
     state.results
       .filter((item) =>
@@ -388,41 +386,9 @@ function updateClasses() {
       .map((item) => item.class)
       .filter(Boolean),
   ).sort((a, b) => a.localeCompare(b, "sv", { numeric: true }));
-  state.selectedClasses = state.selectedClasses.filter((category) => categories.includes(category));
-  renderClassFilterSummary();
-  elements.classFilterOptions.innerHTML = `
-      <label class="class-multiselect-option">
-        <input type="checkbox" value="" ${state.selectedClasses.length === 0 ? "checked" : ""}>
-        <span>Alla klasser</span>
-      </label>
-      ${categories.map((category) => `
-        <label class="class-multiselect-option">
-          <input type="checkbox" value="${escapeHtml(category)}" ${state.selectedClasses.includes(category) ? "checked" : ""}>
-          <span>${escapeHtml(category)}</span>
-        </label>
-      `).join("")}
-  `;
-  elements.classFilterOptions.querySelectorAll('input[type="checkbox"]').forEach((checkbox) => {
-      checkbox.addEventListener("change", () => {
-        state.selectedClasses = checkbox.value === ""
-          ? []
-          : checkbox.checked
-            ? [...state.selectedClasses, checkbox.value]
-            : state.selectedClasses.filter((category) => category !== checkbox.value);
-        renderClassFilterSummary();
-        elements.classFilterOptions.querySelector('input[value=""]').checked = state.selectedClasses.length === 0;
-        render(true);
-      });
-  });
-}
-
-function renderClassFilterSummary() {
-  const allSelected = state.selectedClasses.length === 0;
-  elements.classFilterSummary.textContent = allSelected
-    ? "Alla klasser"
-    : state.selectedClasses.length === 1
-      ? state.selectedClasses[0]
-      : `${state.selectedClasses.length} klasser valda`;
+  const options = categories.map((category) => [category, category]);
+  populateSelect(elements.division, options, "Alla klasser");
+  if (options.some(([value]) => value === previous)) elements.division.value = previous;
 }
 
 function updateScheduleDivisions() {
@@ -511,15 +477,7 @@ function initializeFilters() {
     updateScheduleDivisions();
     render(true);
   });
-  document.addEventListener("click", (event) => {
-    if (!elements.division.contains(event.target)) elements.division.open = false;
-  });
-  elements.division.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      elements.division.open = false;
-      elements.division.querySelector("summary").focus();
-    }
-  });
+  elements.division.addEventListener("change", () => render(true));
   elements.scheduleDivision.addEventListener("change", render);
   elements.search.addEventListener("input", () => {
     elements.searchClear.hidden = !elements.search.value;

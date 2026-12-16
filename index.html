@@ -89,10 +89,16 @@
             <button class="tab" id="standings-tab" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="standings-panel">Tabell</button>
           </div>
 
-          <label id="class-filter-field" class="archer-class-filter team-filter-row">
+          <div id="class-filter-field" class="archer-class-filter team-filter-row">
             <span id="category-filter-label" class="filter-label">KLASS</span>
-            <select id="division-filter" aria-label="Filtrera på klass"></select>
-          </label>
+            <details id="division-filter" class="class-multiselect">
+              <summary aria-labelledby="category-filter-label class-filter-summary">
+                <span id="class-filter-summary">Alla klasser</span>
+                <span class="disclosure-icon" aria-hidden="true"></span>
+              </summary>
+              <div id="class-filter-options" class="class-multiselect-options"></div>
+            </details>
+          </div>
           <label id="schedule-division-field" class="schedule-division-filter team-filter-row" hidden>
             <span class="filter-label">DIVISION</span>
             <select id="schedule-division-filter" aria-label="Filtrera matcher och tabell på division"></select>

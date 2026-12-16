@@ -118,7 +118,15 @@ select { cursor: pointer; text-overflow: ellipsis; }
 h3 { margin: 0; font-size: 17px; letter-spacing: -.025em; font-weight: 680; }
 .panel-heading p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
 .archer-class-filter, .schedule-division-filter { display: flex; width: 180px; flex-direction: column; gap: 4px; }
-.archer-class-filter select, .schedule-division-filter select { min-height: 36px; padding: 0 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--white); font-size: 13px; }
+.schedule-division-filter select { min-height: 36px; padding: 0 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--white); font-size: 13px; }
+.class-multiselect { position: relative; }
+.class-multiselect summary { display: flex; min-height: 36px; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--white); color: var(--ink); cursor: pointer; font-size: 13px; list-style: none; }
+.class-multiselect summary::-webkit-details-marker { display: none; }
+.class-multiselect[open] summary { border-color: #b7c9bc; border-radius: 7px 7px 0 0; }
+.class-multiselect-options { position: absolute; z-index: 5; top: 100%; right: 0; left: 0; max-height: 260px; overflow-y: auto; padding: 5px; border: 1px solid #b7c9bc; border-top: 0; border-radius: 0 0 7px 7px; background: var(--white); box-shadow: var(--shadow); }
+.class-multiselect-option { display: flex; min-height: 36px; align-items: center; gap: 9px; padding: 0 8px; border-radius: 5px; color: var(--ink); cursor: pointer; font-size: 13px; }
+.class-multiselect-option:hover { background: var(--green-soft); }
+.class-multiselect-option input { width: 15px; height: 15px; margin: 0; accent-color: var(--green); }
 .sort-note { color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .08em; }
 .sort-note span { color: var(--green); font-size: 13px; }
 
@@ -145,7 +153,7 @@ td { padding: 12px; border-top: 1px solid #f0f2ef; color: #354239; font-size: 12
 .round-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 15px; background: #f8f9f7; cursor: pointer; }
 .round-heading strong { color: var(--green); font-size: 12px; }
 .round-heading span { color: var(--muted); font-size: 11px; text-align: right; }
-.round-heading .disclosure-icon, .standings-group-heading .disclosure-icon { flex: 0 0 9px; width: 9px; height: 9px; border: solid var(--green); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.class-multiselect .disclosure-icon, .round-heading .disclosure-icon, .standings-group-heading .disclosure-icon { flex: 0 0 9px; width: 9px; height: 9px; border: solid var(--green); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 details[open] > summary .disclosure-icon { transform: rotate(225deg); }
 .fixture-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(70px, auto) minmax(0, 1fr); align-items: center; gap: 12px; padding: 13px 15px; border-top: 1px solid #f0f2ef; }
 .fixture-team { overflow: hidden; color: #354239; font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }

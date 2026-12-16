@@ -224,7 +224,7 @@ details[open] > summary .disclosure-icon { transform: rotate(225deg); }
   .standings-table .club-cell { overflow: hidden; text-overflow: ellipsis; }
   th, td { font-size: 11px; }
   .data-note { padding: 12px 12px 14px; line-height: 1.5; }
-  .footer { min-height: 56px; flex-wrap: wrap; padding-block: 10px; }
+  .footer { min-height: 0; align-items: flex-start; flex-direction: column; gap: 9px; padding-block: 14px; }
 }
 
 @media (max-width: 420px) {

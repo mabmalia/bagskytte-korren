@@ -73,6 +73,11 @@ function styleMatches(style, filter) {
   return !filter || style.toLocaleLowerCase("sv") === filter.toLocaleLowerCase("sv");
 }
 
+function archerClassGroup(classCode) {
+  const seniorClass = /^([RBCLT])[MW]$/i.exec(classCode);
+  return seniorClass ? `${seniorClass[1].toUpperCase()}M/${seniorClass[1].toUpperCase()}W` : classCode;
+}
+
 function matchesSearch(text, query) {
   return !query || text.toLocaleLowerCase("sv").includes(query);
 }
@@ -89,7 +94,7 @@ function filteredData() {
   const results = state.results.filter((result) =>
     (!filters.season || result.season === filters.season)
     && styleMatches(result.style, filters.style)
-    && (state.activeTab !== "archers" || !filters.division || result.class === filters.division)
+    && (state.activeTab !== "archers" || !filters.division || archerClassGroup(result.class) === filters.division)
     && matchesSearch(`${result.archer} ${result.club}`, filters.search),
   );
   const teamResults = state.teamResults.filter((result) =>
@@ -112,7 +117,7 @@ function groupArchers(results) {
     if (!grouped.has(key)) {
       grouped.set(key, {
         archer: result.archer,
-        class: result.class,
+        class: archerClassGroup(result.class),
         club: result.club,
         rounds: new Set(),
         total: hasOfficialTotal ? totalScore : 0,
@@ -383,7 +388,7 @@ function updateClasses() {
         (!elements.season.value || item.season === elements.season.value)
         && styleMatches(item.style, elements.style.value),
       )
-      .map((item) => item.class)
+      .map((item) => archerClassGroup(item.class))
       .filter(Boolean),
   ).sort((a, b) => a.localeCompare(b, "sv", { numeric: true }));
   const options = categories.map((category) => [category, category]);

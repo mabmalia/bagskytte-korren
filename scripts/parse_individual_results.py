@@ -20,7 +20,6 @@ from openpyxl import load_workbook
 ROOT = Path(__file__).resolve().parents[1]
 ROUND_HEADER = re.compile(r"^OMG\s*(\d+)$", re.IGNORECASE)
 JUNIOR_CLASS = re.compile(r"^[RBCLT]U\d+[MW]$", re.IGNORECASE)
-SENIOR_CLASS = re.compile(r"^[RBCLT][MW]$", re.IGNORECASE)
 JUNIOR_STYLES = {
     "R": "Recurve",
     "B": "Barebow",
@@ -39,6 +38,13 @@ SENIOR_STYLES = {
     "traditionell": "Traditional",
     "traditonel": "Traditional",
     "traditonell": "Traditional",
+}
+SENIOR_CLASS_GROUPS = {
+    "Recurve": "RM/RW",
+    "Barebow": "BM/BW",
+    "Compound": "CM/CW",
+    "Longbow": "LM/LW",
+    "Traditional": "TM/TW",
 }
 
 
@@ -188,15 +194,14 @@ def parse_senior_rows(
             found_header = True
             continue
 
-        class_code = _text(_cell(row, 1)).upper()
-        if not found_header or not SENIOR_CLASS.fullmatch(class_code):
+        if not found_header or not _text(_cell(row, 2)) or not _text(_cell(row, 3)):
             continue
         results.extend(_records_for_archer(
             row=row,
             season=season,
             archer_type="senior",
             style=style,
-            class_code=class_code,
+            class_code=SENIOR_CLASS_GROUPS[style],
             rounds=rounds,
             total_column=total_column,
             source=source,

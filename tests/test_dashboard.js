@@ -55,6 +55,17 @@ test("points card matches the filtered Skytteliga totals", async () => {
   assert.equal(nodes.get("#stat-points").textContent, (1088).toLocaleString("sv"));
   assert.doesNotMatch(nodes.get("#archer-rows").innerHTML, />793<\/td>/);
 
+  nodes.get("#season-filter").value = "";
+  vm.runInContext("render(true)", context);
+  assert.equal(nodes.get("#stat-points").textContent, (1900).toLocaleString("sv"));
+  assert.match(nodes.get("#archer-rows").innerHTML, />10<\/td>\s*<td class="numeric score-cell">270,7<\/td>/);
+
+  nodes.get("#style-filter").value = "";
+  vm.runInContext("render(true)", context);
+  assert.equal(nodes.get("#stat-points").textContent, (2693).toLocaleString("sv"));
+  assert.match(nodes.get("#archer-rows").innerHTML, />1[ \s]?900<\/td>/);
+  assert.match(nodes.get("#archer-rows").innerHTML, />793<\/td>/);
+
   nodes.get("#search-input").value = "no matching archer";
   vm.runInContext("render(true)", context);
   assert.equal(nodes.get("#stat-points").textContent, "0");
@@ -69,10 +80,24 @@ test("points card includes the leaderboard fallback for missing official totals"
         club: "Club", archer: "Archer", round: 1, score: 200, total_score: null },
       { season: "2025/2026", style: "Recurve", class: "RM/RW", archer_type: "senior",
         club: "Club", archer: "Archer", round: 2, score: 220, total_score: null },
+      { season: "2026/2027", style: "Recurve", class: "RM/RW", archer_type: "senior",
+        club: "Club", archer: "Archer", round: 1, score: 90, total_score: null },
+      { season: "2026/2027", style: "Recurve", class: "RM/RW", archer_type: "senior",
+        club: "Club", archer: "Archer", round: 2, score: 110, total_score: 210 },
+      { season: "2027/2028", style: "Recurve", class: "RM/RW", archer_type: "senior",
+        club: "Club", archer: "Archer", round: 1, score: 100, total_score: 300 },
+      { season: "2027/2028", style: "Recurve", class: "RM/RW", archer_type: "senior",
+        club: "Club", archer: "Archer", round: 2, score: 150, total_score: null },
     ];
   `, context);
   nodes.get("#season-filter").value = "2025/2026";
   vm.runInContext("render(true)", context);
   assert.equal(nodes.get("#stat-points").textContent, "420");
   assert.match(nodes.get("#archer-rows").innerHTML, />420<\/td>/);
+
+  nodes.get("#season-filter").value = "";
+  vm.runInContext("render(true)", context);
+  assert.equal(nodes.get("#stat-points").textContent, "930");
+  assert.match(nodes.get("#archer-rows").innerHTML, />6<\/td>\s*<td class="numeric score-cell">145,0<\/td>/);
+  assert.match(nodes.get("#archer-rows").innerHTML, />930<\/td>/);
 });

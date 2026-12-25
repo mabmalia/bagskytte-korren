@@ -107,7 +107,6 @@ function filteredData() {
 
 function groupArchers(results) {
   const grouped = new Map();
-  const officialTotals = new Set();
   for (const result of results) {
     const key = `${result.class}\u0000${result.archer_type}\u0000${result.club}\u0000${result.archer}`;
     const totalScore = Number(result.total_score);
@@ -120,24 +119,29 @@ function groupArchers(results) {
         class: archerClassGroup(result.class),
         club: result.club,
         rounds: new Set(),
-        total: hasOfficialTotal ? totalScore : 0,
+        seasonTotals: new Map(),
         roundTotal: 0,
       });
     }
     const archer = grouped.get(key);
-    archer.rounds.add(result.round);
+    if (!archer.seasonTotals.has(result.season)) {
+      archer.seasonTotals.set(result.season, { total: 0, hasOfficialTotal: false });
+    }
+    const season = archer.seasonTotals.get(result.season);
+    archer.rounds.add(`${result.season}\u0000${result.round}`);
     const score = Number(result.score) || 0;
     archer.roundTotal += score;
     if (hasOfficialTotal) {
-      archer.total = totalScore;
-      officialTotals.add(key);
-    } else if (!officialTotals.has(key)) {
-      archer.total += score;
+      season.total = totalScore;
+      season.hasOfficialTotal = true;
+    } else if (!season.hasOfficialTotal) {
+      season.total += score;
     }
   }
   return [...grouped.values()]
-    .map(({ rounds, roundTotal, ...archer }) => ({
+    .map(({ rounds, roundTotal, seasonTotals, ...archer }) => ({
       ...archer,
+      total: [...seasonTotals.values()].reduce((total, season) => total + season.total, 0),
       roundCount: rounds.size,
       average: roundTotal / rounds.size,
     }))

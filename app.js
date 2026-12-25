@@ -144,7 +144,7 @@ function groupArchers(results) {
     .sort((a, b) => b.total - a.total || b.average - a.average || a.archer.localeCompare(b.archer, "sv"));
 }
 
-function renderStats(results) {
+function renderStats(results, archers) {
   const countArchers = (type) => unique(
     results
       .filter((result) => result.archer_type === type)
@@ -153,8 +153,8 @@ function renderStats(results) {
   elements.statSeniors.textContent = countArchers("senior").toLocaleString("sv");
   elements.statJuniors.textContent = countArchers("junior").toLocaleString("sv");
   elements.statClubs.textContent = unique(results.map((result) => result.club)).length.toLocaleString("sv");
-  elements.statPoints.textContent = results
-    .reduce((total, result) => total + (Number(result.score) || 0), 0)
+  elements.statPoints.textContent = archers
+    .reduce((total, archer) => total + archer.total, 0)
     .toLocaleString("sv");
 }
 
@@ -362,7 +362,7 @@ function render(resetArcherPage = false) {
   if (resetArcherPage) state.archerPage = 1;
   const { schedule, results, teamResults, search } = filteredData();
   const archers = groupArchers(results);
-  renderStats(results);
+  renderStats(results, archers);
   renderArchers(archers);
   renderSchedule(schedule, teamResults, search);
 }

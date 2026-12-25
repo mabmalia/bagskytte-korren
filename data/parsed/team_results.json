@@ -58852,7 +58852,7 @@
       {
         "home_team": "Södertälje BF 1",
         "home_score": 786,
-        "away_team": "Strängnäs BSK 1",
+        "away_team": "Strängnäs BK 1",
         "away_score": 763
       },
       {
@@ -58956,7 +58956,7 @@
       {
         "home_team": "BSK Edsbyn 1",
         "home_score": 846,
-        "away_team": "Strängnäs BSK 1",
+        "away_team": "Strängnäs BK 1",
         "away_score": 728
       },
       {
@@ -59071,108 +59071,108 @@
     "matches": [
       {
         "home_team": "BSK Edsbyn 1",
-        "home_score": null,
+        "home_score": 836,
         "away_team": "BS Gothia",
-        "away_score": null
+        "away_score": 784
       },
       {
         "home_team": "Grimslövs AIF",
-        "home_score": null,
+        "home_score": 741,
         "away_team": "Huskvarna BK",
-        "away_score": null
+        "away_score": 682
       },
       {
         "home_team": "Södertälje BF 1",
-        "home_score": null,
+        "home_score": 790,
         "away_team": "Tranås BSK 1",
-        "away_score": null
+        "away_score": 787
       },
       {
-        "home_team": "Strängnäs BSK 1",
-        "home_score": null,
+        "home_team": "Strängnäs BK 1",
+        "home_score": 722,
         "away_team": "Lindome BK 1",
-        "away_score": null
+        "away_score": 829
       }
     ],
     "standings": [
       {
         "position": 1,
-        "club": "BS Gothia",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "BSK Edsbyn 1",
+        "matches_played": 3,
+        "wins": 3,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2530,
+        "points": 6
       },
       {
         "position": 2,
-        "club": "BSK Edsbyn 1",
-        "matches_played": 0,
-        "wins": 0,
-        "draws": 0,
+        "club": "Lindome BK 1",
+        "matches_played": 3,
+        "wins": 2,
+        "draws": 1,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2446,
+        "points": 5
       },
       {
         "position": 3,
-        "club": "Grimslövs AIF",
-        "matches_played": 0,
-        "wins": 0,
-        "draws": 0,
+        "club": "Södertälje BF 1",
+        "matches_played": 3,
+        "wins": 2,
+        "draws": 1,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2354,
+        "points": 5
       },
       {
         "position": 4,
-        "club": "Huskvarna BK 1",
-        "matches_played": 0,
-        "wins": 0,
-        "draws": 0,
+        "club": "Tranås BSK 1",
+        "matches_played": 3,
+        "wins": 1,
+        "draws": 2,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2352,
+        "points": 4
       },
       {
         "position": 5,
-        "club": "Lindome BK 1",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "BS Gothia",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2338,
+        "points": 2
       },
       {
         "position": 6,
-        "club": "Strängnäs BSK 1",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Grimslövs AIF",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2178,
+        "points": 2
       },
       {
         "position": 7,
-        "club": "Södertälje BF 1",
-        "matches_played": 0,
+        "club": "Strängnäs BK 1",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 2213,
         "points": 0
       },
       {
         "position": 8,
-        "club": "Tranås BSK 1",
-        "matches_played": 0,
+        "club": "Huskvarna BK",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 2184,
         "points": 0
       }
     ]
@@ -59205,6 +59205,12 @@
       },
       {
         "home_team": "Strängnäs BSK 1",
+        "home_score": null,
+        "away_team": "Tranås BSK 1",
+        "away_score": null
+      },
+      {
+        "home_team": "Strängnäs BK 1",
         "home_score": null,
         "away_team": "Tranås BSK 1",
         "away_score": null
@@ -59310,7 +59316,7 @@
       {
         "home_team": "Grimslövs AIF",
         "home_score": null,
-        "away_team": "Strängnäs BSK 1",
+        "away_team": "Strängnäs BK 1",
         "away_score": null
       },
       {
@@ -59438,7 +59444,7 @@
       {
         "home_team": "Huskvarna BK",
         "home_score": null,
-        "away_team": "Strängnäs BSK 1",
+        "away_team": "Strängnäs BK 1",
         "away_score": null
       }
     ],
@@ -59548,7 +59554,7 @@
       {
         "home_team": "BS Gothia",
         "home_score": null,
-        "away_team": "Strängnäs BSK 1",
+        "away_team": "Strängnäs BK 1",
         "away_score": null
       }
     ],
@@ -59909,124 +59915,124 @@
     "matches": [
       {
         "home_team": "BS Kungsbacka 1",
-        "home_score": null,
+        "home_score": 796,
         "away_team": "Uppl/Väsby BF",
-        "away_score": null
+        "away_score": 762
       },
       {
         "home_team": "Järnvägens BF",
-        "home_score": null,
+        "home_score": 775,
         "away_team": "IF Ulvarna 1",
-        "away_score": null
+        "away_score": 758
       },
       {
         "home_team": "BSK Sturarna",
-        "home_score": null,
+        "home_score": 671,
         "away_team": "Karlstads BK",
-        "away_score": null
+        "away_score": 685
       },
       {
         "home_team": "Eskilstuna BS",
-        "home_score": null,
+        "home_score": 757,
         "away_team": "Kungsängens BK",
-        "away_score": null
+        "away_score": 730
       },
       {
         "home_team": "Tranås BSK 2",
-        "home_score": null,
+        "home_score": 478,
         "away_team": "Uppl/Väsby BF",
-        "away_score": null
+        "away_score": 762
       }
     ],
     "standings": [
       {
         "position": 1,
-        "club": "BS Kungsbacka 1",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Järnvägens BF",
+        "matches_played": 4,
+        "wins": 4,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 3159,
+        "points": 8
       },
       {
         "position": 2,
-        "club": "Järnvägens BF",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "BS Kungsbacka 1",
+        "matches_played": 4,
+        "wins": 3,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 3149,
+        "points": 6
       },
       {
         "position": 3,
-        "club": "Uppl/Väsby BF",
-        "matches_played": 0,
-        "wins": 0,
-        "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "club": "IF Ulvarna 1",
+        "matches_played": 4,
+        "wins": 2,
+        "draws": 1,
+        "losses": 1,
+        "total_score": 3053,
+        "points": 5
       },
       {
         "position": 4,
-        "club": "IF Ulvarna 1",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Eskilstuna BS",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2302,
+        "points": 4
       },
       {
         "position": 5,
-        "club": "BSK Sturarna",
-        "matches_played": 0,
-        "wins": 0,
-        "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "club": "Uppl/Väsby BF",
+        "matches_played": 3,
+        "wins": 1,
+        "draws": 1,
+        "losses": 1,
+        "total_score": 2268,
+        "points": 3
       },
       {
         "position": 6,
-        "club": "Eskilstuna BS",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Kungsängens BK",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2194,
+        "points": 2
       },
       {
         "position": 7,
         "club": "Karlstads BK",
-        "matches_played": 0,
-        "wins": 0,
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2056,
+        "points": 2
       },
       {
         "position": 8,
-        "club": "Kungsängens BK",
-        "matches_played": 0,
+        "club": "BSK Sturarna",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 2088,
         "points": 0
       },
       {
         "position": 9,
         "club": "Tranås BSK 2",
-        "matches_played": 0,
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 1904,
         "points": 0
       }
     ]
@@ -60839,124 +60845,124 @@
     "matches": [
       {
         "home_team": "Stockamöllans IF",
-        "home_score": null,
+        "home_score": 719,
         "away_team": "BK Pantern",
-        "away_score": null
+        "away_score": 667
       },
       {
         "home_team": "Tyresö BS 1",
-        "home_score": null,
+        "home_score": 702,
         "away_team": "BK Friskyttarna",
-        "away_score": null
+        "away_score": 761
       },
       {
         "home_team": "Skellefteå BK",
-        "home_score": null,
+        "home_score": 766,
         "away_team": "Karlskrona BK",
-        "away_score": null
+        "away_score": 794
       },
       {
         "home_team": "Uddevalla BSK 1",
-        "home_score": null,
+        "home_score": 800,
         "away_team": "Roslagens BSK",
-        "away_score": null
+        "away_score": 756
       },
       {
         "home_team": "Avesta BSK",
-        "home_score": null,
+        "home_score": 734,
         "away_team": "BK Pantern",
-        "away_score": null
+        "away_score": 667
       }
     ],
     "standings": [
       {
         "position": 1,
-        "club": "Stockamöllans IF",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Avesta BSK",
+        "matches_played": 4,
+        "wins": 4,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 3030,
+        "points": 8
       },
       {
         "position": 2,
-        "club": "Roslagens BSK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Karskrona BK",
+        "matches_played": 4,
+        "wins": 3,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 3127,
+        "points": 6
       },
       {
         "position": 3,
-        "club": "Tyresö BS 1",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Uddevalla BSK 1",
+        "matches_played": 3,
+        "wins": 3,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2343,
+        "points": 6
       },
       {
         "position": 4,
-        "club": "Karskrona BK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Skellefteå BK",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2294,
+        "points": 4
       },
       {
         "position": 5,
-        "club": "BK Pantern",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Stockamöllans IF",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2181,
+        "points": 4
       },
       {
         "position": 6,
-        "club": "Uddevalla BSK 1",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Roslagens BSK",
+        "matches_played": 4,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 3,
+        "total_score": 2951,
+        "points": 2
       },
       {
         "position": 7,
         "club": "BK Friskyttarna",
-        "matches_played": 0,
-        "wins": 0,
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2082,
+        "points": 2
       },
       {
         "position": 8,
-        "club": "Skellefteå BK",
-        "matches_played": 0,
+        "club": "Tyresö BS 1",
+        "matches_played": 4,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 4,
+        "total_score": 2801,
         "points": 0
       },
       {
         "position": 9,
-        "club": "Avesta BSK",
-        "matches_played": 0,
+        "club": "BK Pantern",
+        "matches_played": 4,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 4,
+        "total_score": 2718,
         "points": 0
       }
     ]
@@ -61763,124 +61769,124 @@
     "matches": [
       {
         "home_team": "Västerås BK",
-        "home_score": null,
+        "home_score": 663,
         "away_team": "Södertälje BF 2",
-        "away_score": null
+        "away_score": 742
       },
       {
         "home_team": "Vänersborgs BK 1",
-        "home_score": null,
+        "home_score": 728,
         "away_team": "Sigtuna BK",
-        "away_score": null
+        "away_score": 709
       },
       {
         "home_team": "IF Ulvarna 2",
-        "home_score": null,
+        "home_score": 351,
         "away_team": "Tibro BS",
-        "away_score": null
+        "away_score": 450
       },
       {
         "home_team": "BSK Edsbyn 2",
-        "home_score": null,
+        "home_score": 734,
         "away_team": "Lindome BK 2",
-        "away_score": null
+        "away_score": 779
       },
       {
         "home_team": "Mjölby BS",
-        "home_score": null,
+        "home_score": 588,
         "away_team": "Södertälje BF 2",
-        "away_score": null
+        "away_score": 742
       }
     ],
     "standings": [
       {
         "position": 1,
-        "club": "Västerås BK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Vänersborgs BK 1",
+        "matches_played": 4,
+        "wins": 4,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2944,
+        "points": 8
       },
       {
         "position": 2,
-        "club": "Vänersborgs BK 1",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Södertälje BF 2",
+        "matches_played": 4,
+        "wins": 3,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2954,
+        "points": 6
       },
       {
         "position": 3,
-        "club": "Södertälje BF 2",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Lindome BK 2",
+        "matches_played": 3,
+        "wins": 3,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2295,
+        "points": 6
       },
       {
         "position": 4,
-        "club": "Sigtuna BK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "BSK Edsbyn 2",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2229,
+        "points": 4
       },
       {
         "position": 5,
-        "club": "IF Ulvarna 2",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Västerås BK",
+        "matches_played": 4,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 3,
+        "total_score": 2536,
+        "points": 2
       },
       {
         "position": 6,
-        "club": "BSK Edsbyn 2",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Sigtuna BK",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2182,
+        "points": 2
       },
       {
         "position": 7,
         "club": "Tibro BS",
-        "matches_played": 0,
-        "wins": 0,
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 1667,
+        "points": 2
       },
       {
         "position": 8,
-        "club": "Lindome BK 2",
-        "matches_played": 0,
+        "club": "Mjölby BS",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 1781,
         "points": 0
       },
       {
         "position": 9,
-        "club": "Mjölby BS",
-        "matches_played": 0,
+        "club": "IF Ulvarna 2",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 1364,
         "points": 0
       }
     ]
@@ -62434,7 +62440,7 @@
         "away_score": 591
       },
       {
-        "home_team": "Strängnäs BSK 2",
+        "home_team": "Strängnäs BK 2",
         "home_score": 694,
         "away_team": "Härnö IF",
         "away_score": 643
@@ -62567,14 +62573,14 @@
       },
       {
         "home_team": "Uddevalla BSK 2",
-        "home_score": 697,
+        "home_score": 597,
         "away_team": "Djurö-Vindö IF",
         "away_score": 553
       },
       {
         "home_team": "Trollhättans BK",
         "home_score": 699,
-        "away_team": "Strängnäs BSK 2",
+        "away_team": "Strängnäs BK 2",
         "away_score": 675
       },
       {
@@ -62622,7 +62628,7 @@
         "wins": 2,
         "draws": 0,
         "losses": 0,
-        "total_score": 1367,
+        "total_score": 1267,
         "points": 4
       },
       {
@@ -62687,124 +62693,124 @@
     "matches": [
       {
         "home_team": "IK Österviking",
-        "home_score": null,
+        "home_score": 691,
         "away_team": "Uddevalla BSK 2",
-        "away_score": null
+        "away_score": 685
       },
       {
         "home_team": "Trollhättans BK",
-        "home_score": null,
+        "home_score": 712,
         "away_team": "Skara BK",
-        "away_score": null
+        "away_score": 594
       },
       {
-        "home_team": "Strängnäs BSK 2",
-        "home_score": null,
+        "home_team": "Strängnäs BK 2",
+        "home_score": 658,
         "away_team": "Kristianstads BK",
-        "away_score": null
+        "away_score": 730
       },
       {
         "home_team": "Härnö IF",
-        "home_score": null,
+        "home_score": 661,
         "away_team": "Djurö-Vindö IF",
-        "away_score": null
+        "away_score": 618
       },
       {
         "home_team": "Kävlinge BSK",
-        "home_score": null,
+        "home_score": 556,
         "away_team": "Uddevalla BSK 2",
-        "away_score": null
+        "away_score": 685
       }
     ],
     "standings": [
       {
         "position": 1,
-        "club": "IK Österviking",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Trollhättans BK",
+        "matches_played": 4,
+        "wins": 4,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2826,
+        "points": 8
       },
       {
         "position": 2,
-        "club": "Trollhättans BK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "IK Österviking",
+        "matches_played": 4,
+        "wins": 3,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2696,
+        "points": 6
       },
       {
         "position": 3,
         "club": "Uddevalla BSK 2",
-        "matches_played": 0,
-        "wins": 0,
+        "matches_played": 4,
+        "wins": 3,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2637,
+        "points": 6
       },
       {
         "position": 4,
-        "club": "Skara BK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Kristianstads BK",
+        "matches_played": 3,
+        "wins": 3,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2190,
+        "points": 6
       },
       {
         "position": 5,
-        "club": "Strängnäs BSK 2",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Härnö IF",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2058,
+        "points": 2
       },
       {
         "position": 6,
-        "club": "Härnö IF",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Strängnäs BK 2",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2027,
+        "points": 2
       },
       {
         "position": 7,
-        "club": "Kristianstads BK",
-        "matches_played": 0,
+        "club": "Djurö-Vindö IF",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 1878,
         "points": 0
       },
       {
         "position": 8,
-        "club": "Djurö-Vindö IF",
-        "matches_played": 0,
+        "club": "Skara BK",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 1622,
         "points": 0
       },
       {
         "position": 9,
         "club": "Kävlinges BSK",
-        "matches_played": 0,
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 1207,
         "points": 0
       }
     ]
@@ -62830,7 +62836,7 @@
         "away_score": null
       },
       {
-        "home_team": "Strängnäs BSK 2",
+        "home_team": "Strängnäs BK 2",
         "home_score": null,
         "away_team": "Djurö-Vindö IF",
         "away_score": null
@@ -62952,7 +62958,7 @@
       {
         "home_team": "IK Österviking",
         "home_score": null,
-        "away_team": "Strängnäs BSK 2",
+        "away_team": "Strängnäs BK 2",
         "away_score": null
       },
       {
@@ -62971,6 +62977,12 @@
         "home_team": "Skara BK",
         "home_score": null,
         "away_team": "Djurö-Vindö IF",
+        "away_score": null
+      },
+      {
+        "home_team": "Kävlinge BSK",
+        "home_score": null,
+        "away_team": "Strängnäs BK 2",
         "away_score": null
       },
       {
@@ -63096,7 +63108,7 @@
       {
         "home_team": "Uddevalla BSK 2",
         "home_score": null,
-        "away_team": "Strängnäs BSK 2",
+        "away_team": "Strängnäs BK 2",
         "away_score": null
       },
       {
@@ -63611,124 +63623,124 @@
     "matches": [
       {
         "home_team": "Bromölla BSK",
-        "home_score": null,
+        "home_score": 703,
         "away_team": "Vänersborgs BK 2",
-        "away_score": null
+        "away_score": 664
       },
       {
         "home_team": "Tyresö BS 2",
-        "home_score": null,
+        "home_score": 207,
         "away_team": "Åtvidabergs BSK",
-        "away_score": null
+        "away_score": 751
       },
       {
         "home_team": "BS Kungsbacka 2",
-        "home_score": null,
+        "home_score": 672,
         "away_team": "Sollentuna BSK",
-        "away_score": null
+        "away_score": 816
       },
       {
         "home_team": "Wij BS",
-        "home_score": null,
+        "home_score": 714,
         "away_team": "BK Dalpilen",
-        "away_score": null
+        "away_score": 767
       },
       {
         "home_team": "Göteborgs PSSK",
-        "home_score": null,
+        "home_score": 582,
         "away_team": "Vänersborgs BK 2",
-        "away_score": null
+        "away_score": 664
       }
     ],
     "standings": [
       {
         "position": 1,
-        "club": "Bromölla BSK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Solletnuna BSK",
+        "matches_played": 3,
+        "wins": 3,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2391,
+        "points": 6
       },
       {
         "position": 2,
-        "club": "Solletnuna BSK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "BK Dalpilen",
+        "matches_played": 3,
+        "wins": 3,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2298,
+        "points": 6
       },
       {
         "position": 3,
-        "club": "Tyresö BS 2",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Åtvidabergs BSK",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2239,
+        "points": 4
       },
       {
         "position": 4,
-        "club": "BK Dalpilen",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Bromölla BSK",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2088,
+        "points": 4
       },
       {
         "position": 5,
-        "club": "Vänersborgs BK 2",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "BS Kungsbacka 2",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2034,
+        "points": 4
       },
       {
         "position": 6,
-        "club": "BS Kungsbacka 2",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Wij BS",
+        "matches_played": 4,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 3,
+        "total_score": 2702,
+        "points": 2
       },
       {
         "position": 7,
-        "club": "Åtvidabergs BSK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Vänersborgs BK 2",
+        "matches_played": 4,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 3,
+        "total_score": 2682,
+        "points": 2
       },
       {
         "position": 8,
-        "club": "Wij BS",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Göteborgs PSSK",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 1747,
+        "points": 2
       },
       {
         "position": 9,
-        "club": "Göteborgs PSSK",
-        "matches_played": 0,
+        "club": "Tyresö BS 2",
+        "matches_played": 4,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 4,
+        "total_score": 1924,
         "points": 0
       }
     ]
@@ -64503,108 +64515,108 @@
     "matches": [
       {
         "home_team": "Södertälje BF",
-        "home_score": null,
+        "home_score": 875,
         "away_team": "BSK Edsbyn",
-        "away_score": null
+        "away_score": 827
       },
       {
         "home_team": "Timrå AIF 1",
-        "home_score": null,
+        "home_score": 862,
         "away_team": "BS Gothia",
-        "away_score": null
+        "away_score": 859
       },
       {
         "home_team": "Kalmar BS",
-        "home_score": null,
+        "home_score": 883,
         "away_team": "Stockholms BK",
-        "away_score": null
+        "away_score": 888
       },
       {
         "home_team": "Skogens IF",
-        "home_score": null,
+        "home_score": 856,
         "away_team": "Järnvägens BF",
-        "away_score": null
+        "away_score": 872
       }
     ],
     "standings": [
       {
         "position": 1,
-        "club": "Södertälje BF",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Stockholms BK",
+        "matches_played": 3,
+        "wins": 3,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2651,
+        "points": 6
       },
       {
         "position": 2,
-        "club": "Järnvägens BF",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Kalmar BS",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2639,
+        "points": 4
       },
       {
         "position": 3,
-        "club": "Timrå AIF 1",
-        "matches_played": 0,
-        "wins": 0,
-        "draws": 0,
+        "club": "Järnvägens BF",
+        "matches_played": 3,
+        "wins": 2,
+        "draws": 1,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2614,
+        "points": 4
       },
       {
         "position": 4,
-        "club": "Stockholms BK",
-        "matches_played": 0,
-        "wins": 0,
-        "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "club": "Södertälje BF",
+        "matches_played": 3,
+        "wins": 1,
+        "draws": 1,
+        "losses": 1,
+        "total_score": 2614,
+        "points": 3
       },
       {
         "position": 5,
         "club": "BS Gothia",
-        "matches_played": 0,
-        "wins": 0,
-        "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "matches_played": 3,
+        "wins": 1,
+        "draws": 1,
+        "losses": 1,
+        "total_score": 2569,
+        "points": 3
       },
       {
         "position": 6,
-        "club": "Kalmar BS",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Skogens IF",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2259,
+        "points": 2
       },
       {
         "position": 7,
-        "club": "BSK Edsbyn",
-        "matches_played": 0,
+        "club": "Timrå AIF 1",
+        "matches_played": 3,
         "wins": 0,
-        "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "draws": 1,
+        "losses": 2,
+        "total_score": 2588,
+        "points": 1
       },
       {
         "position": 8,
-        "club": "Skogens IF",
-        "matches_played": 0,
+        "club": "BSK Edsbyn",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 2497,
         "points": 0
       }
     ]
@@ -64645,82 +64657,82 @@
     "standings": [
       {
         "position": 1,
-        "club": "Södertälje BF",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Stockholms BK",
+        "matches_played": 3,
+        "wins": 3,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2651,
+        "points": 6
       },
       {
         "position": 2,
-        "club": "Järnvägens BF",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Kalmar BS",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2639,
+        "points": 4
       },
       {
         "position": 3,
-        "club": "Timrå AIF 1",
-        "matches_played": 0,
-        "wins": 0,
-        "draws": 0,
+        "club": "Järnvägens BF",
+        "matches_played": 3,
+        "wins": 2,
+        "draws": 1,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2614,
+        "points": 4
       },
       {
         "position": 4,
-        "club": "Stockholms BK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "BS Gothia",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2569,
+        "points": 4
       },
       {
         "position": 5,
-        "club": "BS Gothia",
-        "matches_played": 0,
-        "wins": 0,
-        "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "club": "Södertälje BF",
+        "matches_played": 3,
+        "wins": 1,
+        "draws": 1,
+        "losses": 1,
+        "total_score": 2614,
+        "points": 3
       },
       {
         "position": 6,
-        "club": "Kalmar BS",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Skogens IF",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2259,
+        "points": 2
       },
       {
         "position": 7,
-        "club": "BSK Edsbyn",
-        "matches_played": 0,
+        "club": "Timrå AIF 1",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 2578,
         "points": 0
       },
       {
         "position": 8,
-        "club": "Skogens IF",
-        "matches_played": 0,
+        "club": "BSK Edsbyn",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 2497,
         "points": 0
       }
     ]
@@ -65219,7 +65231,7 @@
         "home_team": "Timrå AIF 2",
         "home_score": 545,
         "away_team": "Ljusdals AC",
-        "away_score": 808
+        "away_score": 840
       }
     ],
     "standings": [
@@ -65240,7 +65252,7 @@
         "wins": 1,
         "draws": 1,
         "losses": 0,
-        "total_score": 1642,
+        "total_score": 1674,
         "points": 3
       },
       {
@@ -65315,108 +65327,108 @@
     "matches": [
       {
         "home_team": "Avesta BSK",
-        "home_score": null,
+        "home_score": 819,
         "away_team": "Timrå AIF 2",
-        "away_score": null
+        "away_score": 279
       },
       {
         "home_team": "Huddinge BSK",
-        "home_score": null,
+        "home_score": 813,
         "away_team": "BSK Sturarna",
-        "away_score": null
+        "away_score": 816
       },
       {
         "home_team": "Ljusdals AC",
-        "home_score": null,
+        "home_score": 563,
         "away_team": "BK Friskyttarna",
-        "away_score": null
+        "away_score": 815
       },
       {
         "home_team": "Mjölby BS",
-        "home_score": null,
+        "home_score": 856,
         "away_team": "Skövde BK",
-        "away_score": null
+        "away_score": 846
       }
     ],
     "standings": [
       {
         "position": 1,
-        "club": "Avesta BSK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Mjölby BS",
+        "matches_played": 3,
+        "wins": 3,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2531,
+        "points": 6
       },
       {
         "position": 2,
-        "club": "BSK Sturarna",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Avesta BSK",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2485,
+        "points": 4
       },
       {
         "position": 3,
-        "club": "Huddinge BSK",
-        "matches_played": 0,
-        "wins": 0,
-        "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "club": "BSK Sturarna",
+        "matches_played": 3,
+        "wins": 1,
+        "draws": 1,
+        "losses": 1,
+        "total_score": 2474,
+        "points": 3
       },
       {
         "position": 4,
-        "club": "Timrå AIF 2",
-        "matches_played": 0,
-        "wins": 0,
-        "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "club": "Huddinge BSK",
+        "matches_played": 3,
+        "wins": 1,
+        "draws": 1,
+        "losses": 1,
+        "total_score": 2394,
+        "points": 3
       },
       {
         "position": 5,
         "club": "Ljusdals AC",
-        "matches_played": 0,
-        "wins": 0,
-        "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "matches_played": 3,
+        "wins": 1,
+        "draws": 1,
+        "losses": 1,
+        "total_score": 2237,
+        "points": 3
       },
       {
         "position": 6,
-        "club": "Skövde BK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "BK Friskyttarna",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2440,
+        "points": 2
       },
       {
         "position": 7,
-        "club": "Mjölby BS",
-        "matches_played": 0,
-        "wins": 0,
-        "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "club": "Skövde BK",
+        "matches_played": 3,
+        "wins": 1,
+        "draws": 1,
+        "losses": 1,
+        "total_score": 2525,
+        "points": 1
       },
       {
         "position": 8,
-        "club": "BK Friskyttarna",
-        "matches_played": 0,
+        "club": "Timrå AIF 2",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 1366,
         "points": 0
       }
     ]
@@ -66127,107 +66139,107 @@
     "matches": [
       {
         "home_team": "Härnö IF",
-        "home_score": null,
+        "home_score": 819,
         "away_team": "IF Ulvarna",
-        "away_score": null
+        "away_score": 792
       },
       {
         "home_team": "Huskvarna BK",
-        "home_score": null,
+        "home_score": 571,
         "away_team": "Odens BS, Falköping",
-        "away_score": null
+        "away_score": 785
       },
       {
         "home_team": "Skellefteå BK",
-        "home_score": null,
+        "home_score": 831,
         "away_team": "Står över",
-        "away_score": null
+        "away_score": 0
       },
       {
         "home_team": "BK Pantern",
-        "home_score": null,
+        "home_score": 822,
         "away_team": "Tyresö BS",
-        "away_score": null
+        "away_score": 692
       }
     ],
     "standings": [
       {
         "position": 1,
-        "club": "Härnö IF",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Skellefteå BK",
+        "matches_played": 3,
+        "wins": 3,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2506,
+        "points": 6
       },
       {
         "position": 2,
-        "club": "Skellefteå BK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Härnö IF",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2439,
+        "points": 4
       },
       {
         "position": 3,
-        "club": "IF Ulvarna",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Huskvarna BK",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2290,
+        "points": 4
       },
       {
         "position": 4,
-        "club": "Huskvarna BK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "BK Pantern",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2195,
+        "points": 4
       },
       {
         "position": 5,
-        "club": "BK Pantern",
-        "matches_played": 0,
-        "wins": 0,
-        "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "club": "Odens BS",
+        "matches_played": 3,
+        "wins": 1,
+        "draws": 1,
+        "losses": 1,
+        "total_score": 2345,
+        "points": 3
       },
       {
         "position": 6,
-        "club": "Odens BS",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "IF Ulvarna",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2351,
+        "points": 2
       },
       {
         "position": 7,
         "club": "Tyresö BS",
-        "matches_played": 0,
+        "matches_played": 3,
         "wins": 0,
-        "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "draws": 1,
+        "losses": 2,
+        "total_score": 2245,
+        "points": 1
       },
       {
         "position": 8,
         "club": "Står Över",
-        "matches_played": 0,
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
+        "losses": 3,
         "total_score": 0,
         "points": 0
       }
@@ -66939,108 +66951,108 @@
     "matches": [
       {
         "home_team": "Karlskrona BK",
-        "home_score": null,
+        "home_score": 746,
         "away_team": "Jämtlands BK",
-        "away_score": null
+        "away_score": 754
       },
       {
         "home_team": "Djurö-Vindö IF",
-        "home_score": null,
+        "home_score": 725,
         "away_team": "Lindome BK",
-        "away_score": null
+        "away_score": 648
       },
       {
         "home_team": "Östersunds BK",
-        "home_score": null,
+        "home_score": 732,
         "away_team": "Järnvägens BF",
-        "away_score": null
+        "away_score": 792
       },
       {
         "home_team": "Timrå AIF 1",
-        "home_score": null,
+        "home_score": 789,
         "away_team": "IF Karlsvik",
-        "away_score": null
+        "away_score": 741
       }
     ],
     "standings": [
       {
         "position": 1,
-        "club": "Karlskrona BK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Järnvägens BF",
+        "matches_played": 3,
+        "wins": 3,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2323,
+        "points": 6
       },
       {
         "position": 2,
-        "club": "IF Karlsvik",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Timrå AIF 1",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2335,
+        "points": 4
       },
       {
         "position": 3,
-        "club": "Djurö-Vindö IF",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Karlskrona BK",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2279,
+        "points": 4
       },
       {
         "position": 4,
-        "club": "Järnvägens BF",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Jämtlands BK",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2253,
+        "points": 4
       },
       {
         "position": 5,
         "club": "Östersunds BK",
-        "matches_played": 0,
-        "wins": 0,
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2225,
+        "points": 4
       },
       {
         "position": 6,
-        "club": "Lindome BK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Djurö-Vindö IF",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2161,
+        "points": 2
       },
       {
         "position": 7,
-        "club": "Timrå AIF 1",
-        "matches_played": 0,
+        "club": "IF Karlsvik",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 2179,
         "points": 0
       },
       {
         "position": 8,
-        "club": "Jämtlands BK",
-        "matches_played": 0,
+        "club": "Lindome BK",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 1928,
         "points": 0
       }
     ]
@@ -67686,7 +67698,7 @@
         "wins": 1,
         "draws": 0,
         "losses": 1,
-        "total_score": 13997,
+        "total_score": 1397,
         "points": 2
       },
       {
@@ -67751,108 +67763,108 @@
     "matches": [
       {
         "home_team": "Uppl/Väsby BF",
-        "home_score": null,
+        "home_score": 604,
         "away_team": "Kalmar BS",
-        "away_score": null
+        "away_score": 268
       },
       {
         "home_team": "BSK Sturarna",
-        "home_score": null,
+        "home_score": 756,
         "away_team": "Tyresö BS",
-        "away_score": null
+        "away_score": 616
       },
       {
         "home_team": "Sigtuna BK",
-        "home_score": null,
+        "home_score": 696,
         "away_team": "BSK Hudik",
-        "away_score": null
+        "away_score": 677
       },
       {
         "home_team": "Kristianstads BK",
-        "home_score": null,
+        "home_score": 717,
         "away_team": "Bollnäs BK 1",
-        "away_score": null
+        "away_score": 709
       }
     ],
     "standings": [
       {
         "position": 1,
-        "club": "Uppl/Väsby BF",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Kristianstads BK",
+        "matches_played": 3,
+        "wins": 3,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2158,
+        "points": 6
       },
       {
         "position": 2,
         "club": "Bollnäs BK 1",
-        "matches_played": 0,
-        "wins": 0,
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2220,
+        "points": 4
       },
       {
         "position": 3,
         "club": "BSK Sturarna",
-        "matches_played": 0,
-        "wins": 0,
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2175,
+        "points": 4
       },
       {
         "position": 4,
-        "club": "BSK Hudik",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Sigtuna BK",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2074,
+        "points": 4
       },
       {
         "position": 5,
-        "club": "Sigtuna BK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Uppl/Väsby BF",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 1866,
+        "points": 4
       },
       {
         "position": 6,
-        "club": "Tyresö BS",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "BSK Hudik",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2093,
+        "points": 2
       },
       {
         "position": 7,
-        "club": "Kristianstads BK",
-        "matches_played": 0,
+        "club": "Tyresö BS",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 1666,
         "points": 0
       },
       {
         "position": 8,
         "club": "Kalmar BS",
-        "matches_played": 0,
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 972,
         "points": 0
       }
     ]
@@ -68595,124 +68607,124 @@
     "matches": [
       {
         "home_team": "BSK Iggesund",
-        "home_score": null,
+        "home_score": 708,
         "away_team": "Timrå AIF 2",
-        "away_score": null
+        "away_score": 735
       },
       {
         "home_team": "Kungsängens BK",
-        "home_score": null,
+        "home_score": 733,
         "away_team": "Roslagens BSK",
-        "away_score": null
+        "away_score": 768
       },
       {
         "home_team": "Tibro BS",
-        "home_score": null,
+        "home_score": 581,
         "away_team": "Mariehamns BF",
-        "away_score": null
+        "away_score": 561
       },
       {
         "home_team": "Skogens IF",
-        "home_score": null,
+        "home_score": 714,
         "away_team": "Bollnäs BK 2",
-        "away_score": null
+        "away_score": 654
       },
       {
         "home_team": "Stånga BK",
-        "home_score": null,
+        "home_score": 756,
         "away_team": "Kungsängens BK",
-        "away_score": null
+        "away_score": 733
       }
     ],
     "standings": [
       {
         "position": 1,
-        "club": "BSK Iggesund",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Roslagens BSK",
+        "matches_played": 3,
+        "wins": 3,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2303,
+        "points": 6
       },
       {
         "position": 2,
-        "club": "Bollnäs BK 2",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Stånga IF/BK",
+        "matches_played": 3,
+        "wins": 3,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2279,
+        "points": 6
       },
       {
         "position": 3,
-        "club": "Kungsängens BK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Skogens IF",
+        "matches_played": 3,
+        "wins": 3,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2092,
+        "points": 6
       },
       {
         "position": 4,
-        "club": "Mariehamns BF",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Kungsängens BK",
+        "matches_played": 4,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2893,
+        "points": 4
       },
       {
         "position": 5,
-        "club": "Tibro BS",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Bollnäs BK 2",
+        "matches_played": 4,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2705,
+        "points": 4
       },
       {
         "position": 6,
-        "club": "Roslagens BSK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Timrå AIF 2",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 1976,
+        "points": 2
       },
       {
         "position": 7,
-        "club": "Stånga IF/BK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Tibro BS",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 1788,
+        "points": 2
       },
       {
         "position": 8,
-        "club": "Skogens IF",
-        "matches_played": 0,
+        "club": "BSK Iggesund",
+        "matches_played": 4,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 4,
+        "total_score": 2472,
         "points": 0
       },
       {
         "position": 9,
-        "club": "Timrå AIF 2",
-        "matches_played": 0,
+        "club": "Mariehamns BF",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 1717,
         "points": 0
       }
     ]
@@ -69493,108 +69505,108 @@
     "matches": [
       {
         "home_team": "Karlshamns BK",
-        "home_score": null,
+        "home_score": 803,
         "away_team": "Umeå BK",
-        "away_score": null
+        "away_score": 848
       },
       {
         "home_team": "Sundsv/Ortv BK 1",
-        "home_score": null,
+        "home_score": 836,
         "away_team": "Sandvikens BK",
-        "away_score": null
+        "away_score": 830
       },
       {
         "home_team": "Södertälje BF 1",
-        "home_score": null,
+        "home_score": 842,
         "away_team": "Karlstads BK",
-        "away_score": null
+        "away_score": 765
       },
       {
         "home_team": "Trollhättans BK",
-        "home_score": null,
+        "home_score": 816,
         "away_team": "Lindome BK",
-        "away_score": null
+        "away_score": 275
       }
     ],
     "standings": [
       {
         "position": 1,
-        "club": "Karlshamns BK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Umeå BK",
+        "matches_played": 3,
+        "wins": 3,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2547,
+        "points": 6
       },
       {
         "position": 2,
-        "club": "Sundsv/Ortv BK 1",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Södertälje BF 1",
+        "matches_played": 3,
+        "wins": 3,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2514,
+        "points": 6
       },
       {
         "position": 3,
-        "club": "Umeå BK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Sundsv/Ortv BK 1",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2513,
+        "points": 4
       },
       {
         "position": 4,
         "club": "Sandvikens BK",
-        "matches_played": 0,
-        "wins": 0,
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2463,
+        "points": 2
       },
       {
         "position": 5,
-        "club": "Södertälje BF 1",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Karlshamns BK",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2430,
+        "points": 2
       },
       {
         "position": 6,
         "club": "Trollhättans BK",
-        "matches_played": 0,
-        "wins": 0,
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2423,
+        "points": 2
       },
       {
         "position": 7,
-        "club": "Karlstads BK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Lindome BK",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 1809,
+        "points": 2
       },
       {
         "position": 8,
-        "club": "Lindome BK",
-        "matches_played": 0,
+        "club": "Karlstads BK",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 1527,
         "points": 0
       }
     ]
@@ -70305,108 +70317,108 @@
     "matches": [
       {
         "home_team": "Västerås BK",
-        "home_score": null,
+        "home_score": 723,
         "away_team": "Uppl/Väsby BF 1",
-        "away_score": null
+        "away_score": 822
       },
       {
         "home_team": "Mjölby BS 1",
-        "home_score": null,
+        "home_score": 833,
         "away_team": "Järnvägens BF",
-        "away_score": null
+        "away_score": 788
       },
       {
         "home_team": "Mariehamns BF 1",
-        "home_score": null,
+        "home_score": 785,
         "away_team": "IF Karlsvik 1",
-        "away_score": null
+        "away_score": 811
       },
       {
         "home_team": "Bodens BKP",
-        "home_score": null,
+        "home_score": 789,
         "away_team": "BSK Sturarna",
-        "away_score": null
+        "away_score": 818
       }
     ],
     "standings": [
       {
         "position": 1,
-        "club": "Västerså BK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Mjölby BS 1",
+        "matches_played": 3,
+        "wins": 3,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2473,
+        "points": 6
       },
       {
         "position": 2,
-        "club": "Mjölby BS 1",
-        "matches_played": 0,
-        "wins": 0,
-        "draws": 0,
+        "club": "BSK Sturarna",
+        "matches_played": 3,
+        "wins": 2,
+        "draws": 1,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2412,
+        "points": 5
       },
       {
         "position": 3,
-        "club": "Uppl/Väsby BF 1",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Bodens BKP",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2477,
+        "points": 4
       },
       {
         "position": 4,
-        "club": "Järnvägens BF",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Uppl/Väsby BF 1",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2431,
+        "points": 4
       },
       {
         "position": 5,
-        "club": "Mariehamns BF 1",
-        "matches_played": 0,
-        "wins": 0,
-        "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "club": "IF Karlsvik 1",
+        "matches_played": 3,
+        "wins": 1,
+        "draws": 1,
+        "losses": 1,
+        "total_score": 2356,
+        "points": 3
       },
       {
         "position": 6,
-        "club": "Bodens BKP",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Järnvägens BF",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2444,
+        "points": 2
       },
       {
         "position": 7,
-        "club": "IF Karlsvik 1",
-        "matches_played": 0,
+        "club": "Mariehamns BF 1",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 2380,
         "points": 0
       },
       {
         "position": 8,
-        "club": "BSK Sturarna",
-        "matches_played": 0,
+        "club": "Västerås BK",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 2250,
         "points": 0
       }
     ]
@@ -71117,108 +71129,108 @@
     "matches": [
       {
         "home_team": "BK Pantern",
-        "home_score": null,
+        "home_score": 812,
         "away_team": "Sundsv/Ortv BK 2",
-        "away_score": null
+        "away_score": 783
       },
       {
         "home_team": "Stockamöllans IF",
-        "home_score": null,
+        "home_score": 797,
         "away_team": "Timrå AIF 1",
-        "away_score": null
+        "away_score": 806
       },
       {
         "home_team": "BK Friskyttarna",
-        "home_score": null,
+        "home_score": 806,
         "away_team": "Södertälje BF 2",
-        "away_score": null
+        "away_score": 712
       },
       {
         "home_team": "Uddevalla BSK",
-        "home_score": null,
+        "home_score": 779,
         "away_team": "Tyresö BS",
-        "away_score": null
+        "away_score": 730
       }
     ],
     "standings": [
       {
         "position": 1,
         "club": "BK Pantern",
-        "matches_played": 0,
-        "wins": 0,
-        "draws": 0,
+        "matches_played": 3,
+        "wins": 2,
+        "draws": 1,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2429,
+        "points": 5
       },
       {
         "position": 2,
-        "club": "Stockamöllans IF",
-        "matches_played": 0,
-        "wins": 0,
-        "draws": 0,
+        "club": "Timrå AIF 1",
+        "matches_played": 3,
+        "wins": 2,
+        "draws": 1,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2403,
+        "points": 5
       },
       {
         "position": 3,
-        "club": "Sundsv/Ortv BK 2",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Uddevalla BSK",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2318,
+        "points": 4
       },
       {
         "position": 4,
-        "club": "Timrå AIF 1",
-        "matches_played": 0,
-        "wins": 0,
-        "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "club": "Sundsv/Ortv BK 2",
+        "matches_played": 3,
+        "wins": 1,
+        "draws": 1,
+        "losses": 1,
+        "total_score": 2380,
+        "points": 3
       },
       {
         "position": 5,
         "club": "BK Friskyttarna",
-        "matches_played": 0,
-        "wins": 0,
-        "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "matches_played": 3,
+        "wins": 1,
+        "draws": 1,
+        "losses": 1,
+        "total_score": 2369,
+        "points": 3
       },
       {
         "position": 6,
-        "club": "Uddevalla BSK",
-        "matches_played": 0,
+        "club": "Stockamöllans IF",
+        "matches_played": 3,
         "wins": 0,
-        "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "draws": 2,
+        "losses": 1,
+        "total_score": 2419,
+        "points": 2
       },
       {
         "position": 7,
-        "club": "Södertälje BF 2",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Tyresö BS",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2211,
+        "points": 2
       },
       {
         "position": 8,
-        "club": "Tyresö BS",
-        "matches_played": 0,
+        "club": "Södertälje BF 2",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 1903,
         "points": 0
       }
     ]
@@ -71929,108 +71941,108 @@
     "matches": [
       {
         "home_team": "Mariehamns BF 2",
-        "home_score": null,
+        "home_score": 743,
         "away_team": "IF Karlsvik 2",
-        "away_score": null
+        "away_score": 702
       },
       {
         "home_team": "Mjölby BS 2",
-        "home_score": null,
+        "home_score": 752,
         "away_team": "Timrå AIF 2",
-        "away_score": null
+        "away_score": 703
       },
       {
         "home_team": "Härnö IF",
-        "home_score": null,
+        "home_score": 457,
         "away_team": "Tibro BS",
-        "away_score": null
+        "away_score": 764
       },
       {
         "home_team": "Finspångs BSK",
-        "home_score": null,
+        "home_score": 654,
         "away_team": "Roslagens BSK",
-        "away_score": null
+        "away_score": 745
       }
     ],
     "standings": [
       {
         "position": 1,
         "club": "Mariehamns BF 2",
-        "matches_played": 0,
-        "wins": 0,
+        "matches_played": 3,
+        "wins": 3,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2144,
+        "points": 6
       },
       {
         "position": 2,
-        "club": "Mjölby BS 2",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Roslagens BSK",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2237,
+        "points": 4
       },
       {
         "position": 3,
-        "club": "IF Karlsvik 2",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Tibro BS",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2203,
+        "points": 4
       },
       {
         "position": 4,
         "club": "Timrå AIF 2",
-        "matches_played": 0,
-        "wins": 0,
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2120,
+        "points": 4
       },
       {
         "position": 5,
-        "club": "Härnö IF",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Mjölby BS 2",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2083,
+        "points": 4
       },
       {
         "position": 6,
-        "club": "Fispångs BSK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Härnö IF",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 1535,
+        "points": 2
       },
       {
         "position": 7,
-        "club": "Tibro BS",
-        "matches_played": 0,
+        "club": "IF Karlsvik 2",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 2048,
         "points": 0
       },
       {
         "position": 8,
-        "club": "Roslagens BSK",
-        "matches_played": 0,
+        "club": "Fispångs BSK",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 1974,
         "points": 0
       }
     ]
@@ -72741,108 +72753,108 @@
     "matches": [
       {
         "home_team": "BS Kil",
-        "home_score": null,
+        "home_score": 755,
         "away_team": "Uppl/Väsby BF 2",
-        "away_score": null
+        "away_score": 701
       },
       {
         "home_team": "IK Österviking",
-        "home_score": null,
+        "home_score": 674,
         "away_team": "Timrå AIF 3",
-        "away_score": null
+        "away_score": 612
       },
       {
         "home_team": "BK Dalpilen",
-        "home_score": null,
+        "home_score": 803,
         "away_team": "IF Ulvarna",
-        "away_score": null
+        "away_score": 754
       },
       {
         "home_team": "Karlskrona BK",
-        "home_score": null,
+        "home_score": 795,
         "away_team": "Odens BS Falköping",
-        "away_score": null
+        "away_score": 715
       }
     ],
     "standings": [
       {
         "position": 1,
-        "club": "Bs Kil",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "BK Dalpilen",
+        "matches_played": 3,
+        "wins": 3,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2437,
+        "points": 6
       },
       {
         "position": 2,
-        "club": "Odens BS",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "IF Ulvarna",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2275,
+        "points": 4
       },
       {
         "position": 3,
-        "club": "IK Österviking",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "BS Kil",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2219,
+        "points": 4
       },
       {
         "position": 4,
-        "club": "IF Ulvarna",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Odens BS",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2172,
+        "points": 4
       },
       {
         "position": 5,
-        "club": "Uppl/Väsby BF",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Karlskrona BK",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2057,
+        "points": 4
       },
       {
         "position": 6,
-        "club": "Karlskrona BK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "IK Österviking",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2078,
+        "points": 2
       },
       {
         "position": 7,
-        "club": "Timrå AIF 3",
-        "matches_played": 0,
+        "club": "Uppl/Väsby BF",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 2108,
         "points": 0
       },
       {
         "position": 8,
-        "club": "BK Dalpilen",
-        "matches_played": 0,
+        "club": "Timrå AIF 3",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 1887,
         "points": 0
       }
     ]
@@ -73553,108 +73565,108 @@
     "matches": [
       {
         "home_team": "Sundsv/Ortv BK",
-        "home_score": null,
+        "home_score": 808,
         "away_team": "Sigtuna BK",
-        "away_score": null
+        "away_score": 785
       },
       {
         "home_team": "BS Gothia",
-        "home_score": null,
+        "home_score": 807,
         "away_team": "IF Karlsvik",
-        "away_score": null
+        "away_score": 758
       },
       {
         "home_team": "Västerås BK",
-        "home_score": null,
+        "home_score": 500,
         "away_team": "Södertälje BF",
-        "away_score": null
+        "away_score": 760
       },
       {
         "home_team": "Umeå BK",
-        "home_score": null,
+        "home_score": 788,
         "away_team": "BSK Sturarna",
-        "away_score": null
+        "away_score": 799
       }
     ],
     "standings": [
       {
         "position": 1,
-        "club": "Sundsv/Ortv BK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "BS Gothia",
+        "matches_played": 3,
+        "wins": 3,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2432,
+        "points": 6
       },
       {
         "position": 2,
-        "club": "Södertälje BF",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Sundsv/Ortv BK",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2409,
+        "points": 4
       },
       {
         "position": 3,
-        "club": "BS Gothia",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "BSK Sturarna",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2396,
+        "points": 4
       },
       {
         "position": 4,
-        "club": "BSK Sturarna",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Umeå BK",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2376,
+        "points": 4
       },
       {
         "position": 5,
-        "club": "IF Karlsvik",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Sigtuna BK",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2355,
+        "points": 2
       },
       {
         "position": 6,
-        "club": "Umeå BK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "IF Karlsvik",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2254,
+        "points": 2
       },
       {
         "position": 7,
-        "club": "Sigtuna BK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Södertälje BF",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2242,
+        "points": 2
       },
       {
         "position": 8,
         "club": "Västerås BK",
-        "matches_played": 0,
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 1954,
         "points": 0
       }
     ]
@@ -74365,108 +74377,108 @@
     "matches": [
       {
         "home_team": "Tyresö BS",
-        "home_score": null,
+        "home_score": 233,
         "away_team": "BK Dalpilen",
-        "away_score": null
+        "away_score": 718
       },
       {
         "home_team": "Säters IF/BK",
-        "home_score": null,
+        "home_score": 772,
         "away_team": "Ttibro BS",
-        "away_score": null
+        "away_score": 716
       },
       {
         "home_team": "Kävlinge BSK",
-        "home_score": null,
+        "home_score": 788,
         "away_team": "Finspångs BSK",
-        "away_score": null
+        "away_score": 611
       },
       {
         "home_team": "Grimslövs AIF",
-        "home_score": null,
+        "home_score": 757,
         "away_team": "Mjölby BS",
-        "away_score": null
+        "away_score": 757
       }
     ],
     "standings": [
       {
         "position": 1,
-        "club": "Tyresö BS",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Kävlinge BSK",
+        "matches_played": 3,
+        "wins": 3,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2422,
+        "points": 6
       },
       {
         "position": 2,
-        "club": "Finspångs BSK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Säters IF/BK",
+        "matches_played": 3,
+        "wins": 3,
         "draws": 0,
         "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "total_score": 2274,
+        "points": 6
       },
       {
         "position": 3,
-        "club": "Säters IF/BK",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Mjölby BS",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2181,
+        "points": 4
       },
       {
         "position": 4,
-        "club": "Mjölby BS",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "BK Dalpilen",
+        "matches_played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 1,
+        "total_score": 2166,
+        "points": 4
       },
       {
         "position": 5,
-        "club": "Tibro BS",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Grimslövs AIF",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 2196,
+        "points": 2
       },
       {
         "position": 6,
-        "club": "Grimslövs AIF",
-        "matches_played": 0,
-        "wins": 0,
+        "club": "Tyresö BS",
+        "matches_played": 3,
+        "wins": 1,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
-        "points": 0
+        "losses": 2,
+        "total_score": 1565,
+        "points": 2
       },
       {
         "position": 7,
-        "club": "BK Dalpilen",
-        "matches_played": 0,
+        "club": "Tibro BS",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 1914,
         "points": 0
       },
       {
         "position": 8,
-        "club": "Kävlinge BSK",
-        "matches_played": 0,
+        "club": "Finspångs BSK",
+        "matches_played": 3,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
-        "total_score": 0,
+        "losses": 3,
+        "total_score": 1873,
         "points": 0
       }
     ]

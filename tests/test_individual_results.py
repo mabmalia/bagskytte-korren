@@ -46,9 +46,37 @@ class IndividualResultParserTests(unittest.TestCase):
 
         self.assertEqual(len(results), 3)
         self.assertEqual(results[0]["style"], "Recurve")
-        self.assertEqual(results[0]["class"], "RM")
+        self.assertEqual(results[0]["class"], "RM/RW")
         self.assertEqual(results[1]["style"], "Traditional")
+        self.assertEqual(results[1]["class"], "TM/TW")
         self.assertEqual(results[1]["archer"], "Archer Two")
+
+    def test_senior_class_comes_from_bow_style_not_column_b(self):
+        rows = [
+            ["", "KL", "RECURVE", "Klubb", "OMG 1", "TOTALT"],
+            [1, "CQ", "Archer One", "Club A", 290, 290],
+            ["", "KL", "COMPOUND", "Klubb", "OMG 1", "TOTALT"],
+            [1, "RW", "Archer Two", "Club B", 280, 280],
+            ["", "KL", "BAREBOW", "Klubb", "OMG 1", "TOTALT"],
+            [1, "BM", "Archer Three", "Club C", 270, 270],
+            ["", "KL", "LONGBOW", "Klubb", "OMG 1", "TOTALT"],
+            [1, "BW", "Archer Four", "Club D", 260, 260],
+            ["", "KL", "TRADITONEL", "Klubb", "OMG 1", "TOTALT"],
+            [1, "TM", "Archer Five", "Club E", 250, 250],
+        ]
+
+        results = parse_senior_rows(rows, "2025/2026", "senior.xlsx")
+
+        self.assertEqual(
+            [(result["style"], result["class"]) for result in results],
+            [
+                ("Recurve", "RM/RW"),
+                ("Compound", "CM/CW"),
+                ("Barebow", "BM/BW"),
+                ("Longbow", "LM/LW"),
+                ("Traditional", "TM/TW"),
+            ],
+        )
 
 
 if __name__ == "__main__":

@@ -274,7 +274,7 @@ function renderTeamStandings(teamResults, search) {
         <div class="table-wrap" role="region" tabindex="0" aria-label="Lagställning ${escapeHtml(title)}">
           <table class="standings-table">
             <thead>
-              <tr><th scope="col">PLATS</th><th scope="col">LAG</th><th scope="col" class="numeric standings-record">M–V–O–F</th><th scope="col" class="numeric standings-detail">M</th><th scope="col" class="numeric standings-detail">V</th><th scope="col" class="numeric standings-detail">O</th><th scope="col" class="numeric standings-detail">F</th><th scope="col" class="numeric" aria-label="Bågpoäng"><span class="standings-full-label">BÅGPOÄNG</span><span class="standings-mobile-label" aria-hidden="true">BÅG</span></th><th scope="col" class="numeric" aria-label="Matchpoäng"><span class="standings-full-label">MATCHPOÄNG</span><span class="standings-mobile-label" aria-hidden="true">MATCH</span></th></tr>
+              <tr><th scope="col" aria-label="Plats"><span class="standings-full-label">PLATS</span><span class="standings-mobile-label" aria-hidden="true">#</span></th><th scope="col">LAG</th><th scope="col" class="numeric standings-record">M–V–O–F</th><th scope="col" class="numeric standings-detail">M</th><th scope="col" class="numeric standings-detail">V</th><th scope="col" class="numeric standings-detail">O</th><th scope="col" class="numeric standings-detail">F</th><th scope="col" class="numeric" aria-label="Bågpoäng"><span class="standings-full-label">BÅGPOÄNG</span><span class="standings-mobile-label" aria-hidden="true">BP</span></th><th scope="col" class="numeric" aria-label="Matchpoäng"><span class="standings-full-label">MATCHPOÄNG</span><span class="standings-mobile-label" aria-hidden="true">MP</span></th></tr>
             </thead>
             <tbody>
               ${group.standings.map((team) => `
@@ -293,6 +293,10 @@ function renderTeamStandings(teamResults, search) {
             </tbody>
           </table>
         </div>
+        <p class="standings-legend">
+          <span>M matcher · V vinster · O oavgjorda · F förluster</span>
+          <span class="standings-legend-points">BP bågpoäng · MP matchpoäng</span>
+        </p>
       </details>
     `;
   }).join("");

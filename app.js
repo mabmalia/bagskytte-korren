@@ -472,7 +472,7 @@ function initializeFilters() {
     value,
     /^\d{4}\/\d{4}$/.test(value) ? `${value} (vinter)` : value,
   ]);
-  populateSelect(elements.season, seasonOptions, "Alla säsonger");
+  elements.season.replaceChildren(...seasonOptions.map(([value, label]) => new Option(label, value)));
   const now = new Date();
   const seasonStart = now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1;
   const currentSeason = `${seasonStart}/${seasonStart + 1}`;

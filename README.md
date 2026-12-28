@@ -37,3 +37,46 @@ available, otherwise the newest season in the data. Enable GitHub Pages in
 the repository settings and publish from the `main` branch, root folder.
 Re-run the parser and publish the updated JSON files whenever new results are
 available.
+
+## Data Quality
+
+The results come from manually maintained Excel workbooks, and the individual
+results parser does not correct the problems below. The figures are based on the
+files up to 2026/2027, round 3.
+
+### Club names
+
+The same club is spelled in different ways, for example:
+
+| In the files | Probably meant |
+| --- | --- |
+| Brömölla BK | Bromölla BK |
+| Götebrogs PSSK | Göteborgs PSSK |
+| Kamlar BS | Kalmar BS |
+| Kalrshamns BSK | Karlshamns BSK |
+| Västervks BSK | Västerviks BSK |
+
+Each spelling counts as a separate club, so the **KLUBBAR** card is too high (at
+least 9 extra clubs in 2026/2027). It can also split one archer into several
+rows in Skytteliga, and a club search misses the other spellings.
+
+Some clubs also appear as both `BK` and `BSK`. It is not known whether these are
+the same club.
+
+### Classes in the senior lists (Seniorbästalistan)
+
+- **Class does not match the bow style tab**, such as `RM` or `RW` on a Barebow
+  tab, or `BW` on a Recurve tab. There are also invalid codes such as `CQ` and
+  `MW`. This affects nine rows across all seasons. The site takes the bow style
+  from the tab and ignores the `Klass` column, so an archer on the wrong tab is
+  shown under the wrong bow style.
+- **Men's and women's classes are mixed up**, such as a man listed as `BW`.
+  64 archers (same name and club) appear in both an M and a W class, 15 of them
+  within the same season. The site combines these classes (for example `BM/BW`),
+  so this is not visible today, but it would affect any results split by gender.
+
+### Archer names
+
+The same person can be written with different capitalisation or with a middle
+name abbreviated. Each spelling counts as a separate archer in the **SKYTTAR**
+card and in Skytteliga.

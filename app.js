@@ -31,9 +31,9 @@ const elements = {
   emptyArchers: document.querySelector("#empty-archers"),
   emptySchedule: document.querySelector("#empty-schedule"),
   emptyStandings: document.querySelector("#empty-standings"),
-  statSeniors: document.querySelector("#stat-seniors"),
-  statJuniors: document.querySelector("#stat-juniors"),
+  statArchers: document.querySelector("#stat-archers"),
   statClubs: document.querySelector("#stat-clubs"),
+  statAverage: document.querySelector("#stat-average"),
   statPoints: document.querySelector("#stat-points"),
   tabs: [...document.querySelectorAll(".tab")],
 };
@@ -149,14 +149,17 @@ function groupArchers(results) {
 }
 
 function renderStats(results, archers) {
-  const countArchers = (type) => unique(
-    results
-      .filter((result) => result.archer_type === type)
-      .map((result) => `${result.club}\u0000${result.archer}`),
-  ).length;
-  elements.statSeniors.textContent = countArchers("senior").toLocaleString("sv");
-  elements.statJuniors.textContent = countArchers("junior").toLocaleString("sv");
+  // Juniors shooting a senior match are listed in both classes, so identical repeated scores count once.
+  const roundScores = [...new Map(results.map((result) => [
+    [result.season, result.style, result.archer, result.round, result.score].join("\u0000"),
+    Number(result.score) || 0,
+  ])).values()];
+  elements.statArchers.textContent = unique(results.map((result) => result.archer)).length.toLocaleString("sv");
   elements.statClubs.textContent = unique(results.map((result) => result.club)).length.toLocaleString("sv");
+  elements.statAverage.textContent = roundScores.length
+    ? (roundScores.reduce((total, score) => total + score, 0) / roundScores.length)
+      .toLocaleString("sv", { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+    : "–";
   elements.statPoints.textContent = archers
     .reduce((total, archer) => total + archer.total, 0)
     .toLocaleString("sv");

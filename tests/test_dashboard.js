@@ -72,6 +72,46 @@ test("points card matches the filtered Skytteliga totals", async () => {
   assert.equal(nodes.get("#archer-rows").innerHTML, "");
 });
 
+test("archer card counts each name once across junior and senior results", async () => {
+  const { context, nodes } = await loadDashboard();
+  vm.runInContext(`
+    state.results = [
+      { season: "2026/2027", style: "Recurve", class: "RM", archer_type: "senior",
+        club: "Club A", archer: "Archer One", round: 1, score: 200, total_score: 200 },
+      { season: "2026/2027", style: "Recurve", class: "RU21M", archer_type: "junior",
+        club: "Club B", archer: "Archer One", round: 1, score: 200, total_score: 200 },
+      { season: "2026/2027", style: "Recurve", class: "RU21W", archer_type: "junior",
+        club: "Club A", archer: "Archer Two", round: 1, score: 180, total_score: 180 },
+    ];
+  `, context);
+  nodes.get("#season-filter").value = "2026/2027";
+  vm.runInContext("render(true)", context);
+  assert.equal(nodes.get("#stat-archers").textContent, "2");
+});
+
+test("average card counts an identical score listed in two classes once", async () => {
+  const { context, nodes } = await loadDashboard();
+  vm.runInContext(`
+    state.results = [
+      { season: "2026/2027", style: "Recurve", class: "RM", archer_type: "senior",
+        club: "Club", archer: "Archer One", round: 1, score: 200, total_score: 200 },
+      { season: "2026/2027", style: "Recurve", class: "RU21M", archer_type: "junior",
+        club: "Club", archer: "Archer One", round: 1, score: 200, total_score: 200 },
+      { season: "2026/2027", style: "Recurve", class: "RU18M", archer_type: "junior",
+        club: "Club", archer: "Archer One", round: 1, score: 203, total_score: 203 },
+      { season: "2026/2027", style: "Recurve", class: "RW", archer_type: "senior",
+        club: "Club", archer: "Archer Two", round: 1, score: 101, total_score: 101 },
+    ];
+  `, context);
+  nodes.get("#season-filter").value = "2026/2027";
+  vm.runInContext("render(true)", context);
+  assert.equal(nodes.get("#stat-average").textContent, "168,0");
+
+  nodes.get("#search-input").value = "no matching archer";
+  vm.runInContext("render(true)", context);
+  assert.equal(nodes.get("#stat-average").textContent, "–");
+});
+
 test("points card includes the leaderboard fallback for missing official totals", async () => {
   const { context, nodes } = await loadDashboard();
   vm.runInContext(`

@@ -108,6 +108,11 @@ function filteredData() {
 
 function groupArchers(results) {
   const grouped = new Map();
+  const reportedRounds = new Map();
+  for (const result of state.results) {
+    if (!reportedRounds.has(result.season)) reportedRounds.set(result.season, new Set());
+    reportedRounds.get(result.season).add(result.round);
+  }
   for (const result of results) {
     const key = `${result.class}\u0000${result.archer_type}\u0000${result.club}\u0000${result.archer}`;
     const totalScore = Number(result.total_score);
@@ -120,6 +125,7 @@ function groupArchers(results) {
         class: archerClassGroup(result.class),
         club: result.club,
         rounds: new Set(),
+        roundResults: [],
         seasonTotals: new Map(),
         roundTotal: 0,
       });
@@ -132,6 +138,7 @@ function groupArchers(results) {
     archer.rounds.add(`${result.season}\u0000${result.round}`);
     const score = Number(result.score) || 0;
     archer.roundTotal += score;
+    archer.roundResults.push({ season: result.season, round: result.round, score });
     if (hasOfficialTotal) {
       season.total = totalScore;
       season.hasOfficialTotal = true;
@@ -140,12 +147,23 @@ function groupArchers(results) {
     }
   }
   return [...grouped.values()]
-    .map(({ rounds, roundTotal, seasonTotals, ...archer }) => ({
-      ...archer,
-      total: [...seasonTotals.values()].reduce((total, season) => total + season.total, 0),
-      roundCount: rounds.size,
-      average: roundTotal / rounds.size,
-    }))
+    .map(({ rounds, roundTotal, seasonTotals, ...archer }) => {
+      for (const season of seasonTotals.keys()) {
+        for (const round of reportedRounds.get(season)) {
+          if (!rounds.has(`${season}\u0000${round}`)) {
+            archer.roundResults.push({ season, round, score: 0 });
+          }
+        }
+      }
+      return {
+        ...archer,
+        total: [...seasonTotals.values()].reduce((total, season) => total + season.total, 0),
+        average: roundTotal / rounds.size,
+        roundResults: archer.roundResults.sort((a, b) =>
+          a.season.localeCompare(b.season, "sv") || a.round - b.round,
+        ),
+      };
+    })
     .sort((a, b) => b.total - a.total || b.average - a.average || a.archer.localeCompare(b.archer, "sv"));
 }
 
@@ -166,6 +184,19 @@ function renderStats(results, archers) {
     .toLocaleString("sv");
 }
 
+function renderArcherRounds(archer, compact) {
+  const showSeason = unique(archer.roundResults.map((result) => result.season)).length > 1;
+  return archer.roundResults.map((result) => {
+    const season = showSeason ? `${escapeHtml(result.season)} · ` : "";
+    const round = escapeHtml(result.round);
+    const score = result.score.toLocaleString("sv");
+    const label = `${season}Omgång ${round}: ${score}`;
+    return compact
+      ? `<span class="archer-round" aria-label="${label}">${season}${round}: ${score}</span>`
+      : `<li aria-label="${label}">${season}${round}: ${score}</li>`;
+  }).join("");
+}
+
 function renderArchers(archers) {
   elements.archerCount.textContent = archers.length.toLocaleString("sv");
   const pageCount = Math.max(1, Math.ceil(archers.length / ARCHER_PAGE_SIZE));
@@ -173,16 +204,28 @@ function renderArchers(archers) {
   const start = (state.archerPage - 1) * ARCHER_PAGE_SIZE;
   const visibleArchers = archers.slice(start, start + ARCHER_PAGE_SIZE);
   elements.archers.innerHTML = visibleArchers.map((archer, index) => `
-    <tr>
+    <tr class="archer-result-row">
       <td class="rank-cell">${String(start + index + 1).padStart(2, "0")}</td>
       <td class="archer-cell">
-        <span class="archer-name" title="${escapeHtml(archer.archer)}">${escapeHtml(archer.archer)}</span>
-        <span class="archer-club" title="${escapeHtml(archer.club)}">${escapeHtml(archer.club)}</span>
+        <div class="archer-desktop-info">
+          <span class="archer-name" title="${escapeHtml(archer.archer)}">${escapeHtml(archer.archer)}</span>
+          <span class="archer-club" title="${escapeHtml(archer.club)}">${escapeHtml(archer.club)}</span>
+        </div>
+        <button class="archer-toggle" type="button" aria-expanded="false" aria-controls="archer-detail-${start + index}" aria-label="Omgångsresultat för ${escapeHtml(archer.archer)}, ${escapeHtml(archer.club)}, ${escapeHtml(archer.class)}">
+          <span class="archer-identity">
+            <span class="archer-name">${escapeHtml(archer.archer)}</span>
+            <span class="archer-club">${escapeHtml(archer.club)}</span>
+          </span>
+          <span class="archer-disclosure" aria-hidden="true"></span>
+        </button>
       </td>
       <td class="class-cell">${escapeHtml(archer.class)}</td>
-      <td class="numeric score-cell">${archer.roundCount}</td>
+      <td class="score-cell archer-round-results">${renderArcherRounds(archer, true)}</td>
       <td class="numeric score-cell">${archer.average.toLocaleString("sv", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</td>
       <td class="numeric total-cell">${archer.total.toLocaleString("sv")}</td>
+    </tr>
+    <tr id="archer-detail-${start + index}" class="archer-detail-row" hidden>
+      <td colspan="4"><strong>Omgångsresultat – ${escapeHtml(archer.archer)}</strong><ul class="archer-round-list">${renderArcherRounds(archer, false)}</ul></td>
     </tr>
   `).join("");
   elements.emptyArchers.hidden = archers.length > 0;
@@ -514,6 +557,18 @@ function handleTabKeydown(event) {
   nextTab.focus();
 }
 
+function handleSingleDisclosure(event) {
+  const summary = event.target.closest("summary");
+  if (!summary) return;
+  const detail = summary.parentElement;
+  const selector = [".round-group", ".fixture", ".standings-group"]
+    .find((candidate) => detail.matches(candidate));
+  if (!selector || detail.open) return;
+  for (const sibling of detail.parentElement.children) {
+    if (sibling !== detail && sibling.matches(selector) && sibling.open) sibling.open = false;
+  }
+}
+
 function initializeFilters() {
   const seasons = unique(state.schedule.map((fixture) => fixture.season).filter(Boolean))
     .sort((a, b) => Number(b.slice(0, 4)) - Number(a.slice(0, 4)));
@@ -551,6 +606,24 @@ function initializeFilters() {
     render(true);
     elements.search.focus();
   });
+  elements.archers.addEventListener("click", (event) => {
+    const row = event.target.closest(".archer-result-row");
+    if (!row || !elements.archers.contains(row)) return;
+    const button = row.querySelector(".archer-toggle");
+    if (!button.getClientRects().length) return;
+    const detail = document.getElementById(button.getAttribute("aria-controls"));
+    const expanded = button.getAttribute("aria-expanded") === "true";
+    if (!expanded) {
+      for (const other of elements.archers.querySelectorAll('.archer-toggle[aria-expanded="true"]')) {
+        document.getElementById(other.getAttribute("aria-controls")).hidden = true;
+        other.setAttribute("aria-expanded", "false");
+      }
+    }
+    detail.hidden = expanded;
+    button.setAttribute("aria-expanded", String(!expanded));
+  });
+  elements.schedule.addEventListener("click", handleSingleDisclosure);
+  elements.standings.addEventListener("click", handleSingleDisclosure);
   for (const previous of elements.archerPrevious) {
     previous.addEventListener("click", () => {
       state.archerPage -= 1;

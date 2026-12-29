@@ -11,6 +11,9 @@ python -m http.server 8000
 
 Open <http://localhost:8000>. The page reads the existing JSON files in
 `data/parsed`; parsing the workbooks is only needed to update the data.
+Skytteligan shows rounds reported for each season. Missing scores are
+displayed as 0 but do not count toward the average. On mobile, select an archer
+to expand the round results.
 
 ## Prerequisites
 

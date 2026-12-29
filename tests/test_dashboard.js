@@ -15,15 +15,17 @@ async function loadDashboard() {
           value: "",
           textContent: "",
           innerHTML: "",
+          listeners: {},
           replaceChildren(option) { this.value = option.value; },
           add() {},
-          addEventListener() {},
+          addEventListener(type, handler) { this.listeners[type] = handler; },
           setAttribute() {},
           removeAttribute() {},
         });
       }
       return nodes.get(selector);
     },
+    getElementById(id) { return nodes.get(`#${id}`); },
     querySelectorAll() { return []; },
   };
   const context = vm.createContext({
@@ -58,7 +60,7 @@ test("points card matches the filtered Skytteliga totals", async () => {
   nodes.get("#season-filter").value = "";
   vm.runInContext("render(true)", context);
   assert.equal(nodes.get("#stat-points").textContent, (1900).toLocaleString("sv"));
-  assert.match(nodes.get("#archer-rows").innerHTML, />10<\/td>\s*<td class="numeric score-cell">270,7<\/td>/);
+  assert.match(nodes.get("#archer-rows").innerHTML, /<td class="numeric score-cell">270,7<\/td>/);
 
   nodes.get("#style-filter").value = "";
   vm.runInContext("render(true)", context);
@@ -138,8 +140,117 @@ test("points card includes the leaderboard fallback for missing official totals"
   nodes.get("#season-filter").value = "";
   vm.runInContext("render(true)", context);
   assert.equal(nodes.get("#stat-points").textContent, "930");
-  assert.match(nodes.get("#archer-rows").innerHTML, />6<\/td>\s*<td class="numeric score-cell">145,0<\/td>/);
+  assert.match(nodes.get("#archer-rows").innerHTML, /<td class="numeric score-cell">145,0<\/td>/);
   assert.match(nodes.get("#archer-rows").innerHTML, />930<\/td>/);
+});
+
+test("archer round results follow the selected season and retain round labels", async () => {
+  const { context, nodes } = await loadDashboard();
+  vm.runInContext(`
+    state.results = [
+      { season: "2026/2027", style: "Recurve", class: "RM", archer_type: "senior",
+        club: "Club", archer: "Archer", round: 3, score: 220, total_score: 420 },
+      { season: "2025/2026", style: "Recurve", class: "RM", archer_type: "senior",
+        club: "Club", archer: "Archer", round: 1, score: 180, total_score: 180 },
+      { season: "2026/2027", style: "Recurve", class: "RM", archer_type: "senior",
+        club: "Club", archer: "Archer", round: 1, score: 200, total_score: 420 },
+      { season: "2026/2027", style: "Barebow", class: "BM", archer_type: "senior",
+        club: "Other Club", archer: "Other", round: 4, score: 150, total_score: 150 },
+      { season: "2026/2027", style: "Barebow", class: "BM", archer_type: "senior",
+        club: "Other Club", archer: "Other", round: 2, score: 160, total_score: 150 },
+      { season: "2026/2027", style: "Barebow", class: "BM", archer_type: "senior",
+        club: "Other Club", archer: "Other", round: 6, score: 170, total_score: 150 },
+    ];
+  `, context);
+  nodes.get("#season-filter").value = "2026/2027";
+  nodes.get("#style-filter").value = "Recurve";
+  vm.runInContext("render(true)", context);
+
+  let html = nodes.get("#archer-rows").innerHTML;
+  assert.match(html, /aria-label="Omgång 1: 200">1: 200<\/span>/);
+  assert.match(html, /aria-label="Omgång 2: 0">2: 0<\/span>/);
+  assert.match(html, /aria-label="Omgång 3: 220">3: 220<\/span>/);
+  assert.match(html, /aria-label="Omgång 4: 0">4: 0<\/span>/);
+  assert.match(html, /aria-label="Omgång 6: 0">6: 0<\/span>/);
+  assert.ok(html.indexOf("Omgång 1: 200") < html.indexOf("Omgång 3: 220"));
+  assert.doesNotMatch(html, /Omgång 5:|>180<\/span>/);
+  assert.match(html, /aria-expanded="false" aria-controls="archer-detail-0"/);
+  assert.match(html, /<tr id="archer-detail-0" class="archer-detail-row" hidden>/);
+  assert.match(html, /<li aria-label="Omgång 1: 200">1: 200<\/li>/);
+  assert.match(html, /<li aria-label="Omgång 2: 0">2: 0<\/li>/);
+  assert.match(html, /<td class="numeric score-cell">210,0<\/td>/);
+  assert.equal(nodes.get("#stat-points").textContent, "420");
+
+  nodes.get("#season-filter").value = "";
+  vm.runInContext("render(true)", context);
+  html = nodes.get("#archer-rows").innerHTML;
+  assert.match(html, /2025\/2026 · Omgång 1: 180/);
+  assert.match(html, /2026\/2027 · Omgång 1: 200/);
+  assert.doesNotMatch(html, /2025\/2026 · Omgång 2:/);
+});
+
+test("opening an archer closes the previously expanded archer", async () => {
+  const { nodes } = await loadDashboard();
+  const container = nodes.get("#archer-rows");
+  const buttons = ["first", "second"].map((id) => ({
+    expanded: "false",
+    getAttribute(name) { return name === "aria-expanded" ? this.expanded : id; },
+    setAttribute(name, value) { if (name === "aria-expanded") this.expanded = value; },
+    getClientRects() { return [{}]; },
+  }));
+  const rows = buttons.map((button) => ({ querySelector() { return button; } }));
+  nodes.set("#first", { hidden: true });
+  nodes.set("#second", { hidden: true });
+  container.contains = (row) => rows.includes(row);
+  container.querySelectorAll = () => buttons.filter((button) => button.expanded === "true");
+  const click = (row) => container.listeners.click({ target: { closest() { return row; } } });
+
+  click(rows[0]);
+  assert.equal(buttons[0].expanded, "true");
+  assert.equal(nodes.get("#first").hidden, false);
+  click(rows[1]);
+  assert.equal(buttons[0].expanded, "false");
+  assert.equal(nodes.get("#first").hidden, true);
+  assert.equal(buttons[1].expanded, "true");
+  assert.equal(nodes.get("#second").hidden, false);
+  click(rows[1]);
+  assert.equal(buttons[1].expanded, "false");
+  assert.equal(nodes.get("#second").hidden, true);
+});
+
+test("opening a disclosure closes only siblings in its own group", async () => {
+  const { nodes } = await loadDashboard();
+  const makeDetail = (name, open) => ({
+    open,
+    matches(selector) { return selector === `.${name}`; },
+  });
+  const open = (container, detail) => {
+    container.listeners.click({ target: { closest() { return { parentElement: detail }; } } });
+    detail.open = true;
+  };
+  const roundOne = makeDetail("round-group", true);
+  const roundTwo = makeDetail("round-group", false);
+  const otherKind = makeDetail("fixture", true);
+  roundTwo.parentElement = { children: [roundOne, roundTwo, otherKind] };
+  open(nodes.get("#schedule-groups"), roundTwo);
+  assert.equal(roundOne.open, false);
+  assert.equal(roundTwo.open, true);
+  assert.equal(otherKind.open, true);
+
+  const matchOne = makeDetail("fixture", true);
+  const matchTwo = makeDetail("fixture", false);
+  matchTwo.parentElement = { children: [matchOne, matchTwo] };
+  open(nodes.get("#schedule-groups"), matchTwo);
+  assert.equal(matchOne.open, false);
+  assert.equal(matchTwo.open, true);
+  assert.equal(roundTwo.open, true);
+
+  const standingOne = makeDetail("standings-group", true);
+  const standingTwo = makeDetail("standings-group", false);
+  standingTwo.parentElement = { children: [standingOne, standingTwo] };
+  open(nodes.get("#team-standings"), standingTwo);
+  assert.equal(standingOne.open, false);
+  assert.equal(standingTwo.open, true);
 });
 
 test("match details show the correct team's recorded scores and missing data", async () => {

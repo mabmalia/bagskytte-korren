@@ -56,6 +56,55 @@ class ParseArcherResultsTests(unittest.TestCase):
             ],
         )
 
+    def test_team_blocks_do_not_inherit_the_previous_team(self):
+        rows = [
+            ["Club A", "Club B", 800],
+            ["Club C", ""],
+            ["Archer One", 275],
+            ["", ""],
+            ["Unknown Club", ""],
+            ["Archer Two", 281],
+            ["", ""],
+            ["Club A", ""],
+            ["Archer Three", 270],
+        ]
+        teams = {"club a": "Club A", "club b": "Club B", "club c 1": "Club C 1"}
+
+        self.assertEqual(
+            parse_archer_results(rows, teams, 1),
+            [
+                {"round": 1, "club": "Club C 1", "archer": "Archer One", "score": 275},
+                {"round": 1, "club": "Unknown Club", "archer": "Archer Two", "score": 281},
+                {"round": 1, "club": "Club A", "archer": "Archer Three", "score": 270},
+            ],
+        )
+
+    def test_ambiguous_unnumbered_team_is_not_assigned_to_a_numbered_team(self):
+        rows = [["Club A", ""], ["Archer", 275]]
+        teams = {"club a 1": "Club A 1", "club a 2": "Club A 2"}
+
+        self.assertEqual(
+            parse_archer_results(rows, teams, 1),
+            [{"round": 1, "club": "Club A", "archer": "Archer", "score": 275}],
+        )
+
+    def test_non_numeric_score_does_not_end_the_team_block(self):
+        rows = [["Club A", ""], ["Archer One", "not reported"], ["Archer Two", 275]]
+
+        self.assertEqual(
+            parse_archer_results(rows, {"club a": "Club A"}, 1),
+            [{"round": 1, "club": "Club A", "archer": "Archer Two", "score": 275}],
+        )
+
+    def test_rejects_more_than_three_archers_for_a_team_in_a_round(self):
+        rows = [
+            ["Club A", ""], ["Archer One", 275], ["Archer Two", 260],
+            ["", ""], ["Club A", ""], ["Archer Three", 250], ["Archer Four", 240],
+        ]
+
+        with self.assertRaisesRegex(ValueError, "Omg1: more than three archers for Club A"):
+            parse_archer_results(rows, {"club a": "Club A"}, 1)
+
 
 class ParseTeamResultsTests(unittest.TestCase):
     def test_extracts_match_scores_and_standings(self):

@@ -141,3 +141,87 @@ test("points card includes the leaderboard fallback for missing official totals"
   assert.match(nodes.get("#archer-rows").innerHTML, />6<\/td>\s*<td class="numeric score-cell">145,0<\/td>/);
   assert.match(nodes.get("#archer-rows").innerHTML, />930<\/td>/);
 });
+
+test("match details show the correct team's recorded scores and missing data", async () => {
+  const { context, nodes } = await loadDashboard();
+  vm.runInContext(`
+    const fixture = { season: "2026/2027", style: "RECURVE", division: "Div 1", round: 1,
+      home_team: "Club A", away_team: "Club B", date_range: "" };
+    state.teamArcherResults = indexTeamArcherResults([
+      { ...fixture, club: "Club A", archer: "Archer <One>", score: 200 },
+      { ...fixture, club: "Club A", archer: "Archer Two", score: 210 },
+      { ...fixture, club: "Club B", archer: "Wrong round", score: 100, round: 2 },
+      { ...fixture, club: "Club B", archer: "Wrong season", score: 100, season: "2025/2026" },
+      { ...fixture, club: "Club B", archer: "Wrong style", score: 100, style: "BAREBOW" },
+      { ...fixture, club: "Club B", archer: "Wrong division", score: 100, division: "Div 2" },
+      { ...fixture, club: "Club B 1", archer: "Wrong team", score: 100 },
+    ]);
+    state.matchResults = indexMatchResults([{
+      ...fixture, matches: [{ home_team: "Club A", away_team: "Club B", home_score: 410, away_score: 100 }],
+    }]);
+    renderSchedule([fixture], [], "");
+  `, context);
+
+  const html = nodes.get("#schedule-groups").innerHTML;
+  assert.match(html, /<details class="fixture">/);
+  assert.match(html, /Archer &lt;One&gt;<\/span><span>200<\/span>/);
+  assert.match(html, /Archer Two<\/span><span>210<\/span>/);
+  assert.match(html, /<h4>Club B<\/h4>\s*<p class="fixture-lineup-note">Inga skyttresultat tillgängliga\.<\/p>/);
+  assert.doesNotMatch(html, /Wrong|Summan av skyttresultaten/);
+});
+
+test("match details flag a discrepancy without altering recorded scores", async () => {
+  const { context, nodes } = await loadDashboard();
+  vm.runInContext(`
+    const fixture = { season: "2026/2027", style: "RECURVE", division: "Div 1", round: 1,
+      home_team: "Club A", away_team: "Club B", date_range: "" };
+    state.teamArcherResults = indexTeamArcherResults([
+      { ...fixture, club: "Club A", archer: "Archer", score: 200 },
+      { ...fixture, club: "Club B", archer: "Other", score: 0 },
+    ]);
+    state.matchResults = indexMatchResults([{
+      ...fixture, matches: [{ home_team: "Club A", away_team: "Club B", home_score: 210, away_score: 0 }],
+    }]);
+    renderSchedule([fixture], [], "");
+  `, context);
+
+  const html = nodes.get("#schedule-groups").innerHTML;
+  assert.match(html, /Archer<\/span><span>200<\/span>/);
+  assert.match(html, /Other<\/span><span>0<\/span>/);
+  assert.equal((html.match(/Summan av skyttresultaten/g) || []).length, 1);
+});
+
+test("match details show the same round scores in each of a team's matches", async () => {
+  const { context, nodes } = await loadDashboard();
+  vm.runInContext(`
+    const fixture = { season: "2026/2027", style: "RECURVE", division: "Div 1", round: 1,
+      home_team: "Club A", away_team: "Club B", date_range: "" };
+    const secondFixture = { ...fixture, home_team: "Club C", away_team: "Club A" };
+    state.teamArcherResults = indexTeamArcherResults([
+      { ...fixture, club: "Club A", archer: "Archer One", score: 200 },
+      { ...fixture, club: "Club A", archer: "Archer Two", score: 210 },
+      { ...fixture, club: "Club A", archer: "Archer Three", score: 190 },
+    ]);
+    state.matchResults = indexMatchResults([{
+      ...fixture, matches: [
+        { home_team: "Club A", away_team: "Club B", home_score: 600, away_score: 500 },
+        { home_team: "Club C", away_team: "Club A", home_score: 500, away_score: 605 },
+      ],
+    }]);
+    renderSchedule([fixture, secondFixture], [], "");
+  `, context);
+
+  const html = nodes.get("#schedule-groups").innerHTML;
+  const fixtures = html.split('<details class="fixture">').slice(1);
+  assert.equal(fixtures.length, 2);
+  for (const fixture of fixtures) {
+    assert.match(fixture, /Archer One<\/span><span>200<\/span>/);
+    assert.match(fixture, /Archer Two<\/span><span>210<\/span>/);
+    assert.match(fixture, /Archer Three<\/span><span>190<\/span>/);
+  }
+  assert.doesNotMatch(fixtures[0], /Summan av skyttresultaten/);
+  assert.match(fixtures[1], /Summan av skyttresultaten/);
+
+  vm.runInContext('renderSchedule([secondFixture], [], "")', context);
+  assert.match(nodes.get("#schedule-groups").innerHTML, /Archer One<\/span><span>200<\/span>/);
+});

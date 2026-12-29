@@ -39,6 +39,10 @@ The script writes
 `data/parsed/schedule.json`, `data/parsed/team_archer_results.json`, and
 `data/parsed/team_results.json`, including round match scores and standings.
 Override the folders with `--input-dir` and `--output-dir`.
+An unnumbered team heading is matched to a numbered fixture team only when
+there is one possible match. Other unmatched headings are retained as written
+and reported as warnings. The parser rejects more than three archer scores for
+the same team and round.
 
 Parse individual workbooks separately with:
 
@@ -81,6 +85,14 @@ about reuse permissions.
 
 The results come from manually maintained Excel workbooks, and the individual
 results parser does not correct the problems below.
+
+### Match details
+
+Some published team scores do not match the sum of their archers' scores.
+Both are kept as recorded in the source workbooks; they are not corrected or
+adjusted to agree. The Matcher tab flags these discrepancies. If a team has
+multiple matches in the same round, the same archer scores are shown for each
+match.
 
 ### Club names
 

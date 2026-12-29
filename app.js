@@ -5,6 +5,7 @@ const state = {
   results: [],
   teamResults: [],
   matchResults: new Map(),
+  teamArcherResults: new Map(),
   activeTab: "archers",
   archerPage: 1,
 };
@@ -226,6 +227,44 @@ function indexMatchResults(teamResults) {
   return matches;
 }
 
+function teamArcherResultKey(season, style, division, round, club) {
+  return [season, style, division, round, club].join("\u0000");
+}
+
+function indexTeamArcherResults(results) {
+  const teams = new Map();
+  for (const result of results) {
+    const key = teamArcherResultKey(
+      result.season, result.style, result.division, result.round, result.club,
+    );
+    if (!teams.has(key)) teams.set(key, []);
+    teams.get(key).push(result);
+  }
+  return teams;
+}
+
+function renderTeamArchers(fixture, team, score) {
+  const key = teamArcherResultKey(
+    fixture.season, fixture.style, fixture.division, fixture.round, team,
+  );
+  const results = state.teamArcherResults.get(key) || [];
+  const mismatch = score !== null && score !== undefined && results.length
+    && results.reduce((total, result) => total + Number(result.score), 0) !== Number(score);
+  return `
+    <section class="fixture-lineup">
+      <h4>${escapeHtml(team)}</h4>
+      ${results.length ? `
+        <ul class="fixture-archers">
+          ${results.map((result) => `
+            <li><span>${escapeHtml(result.archer)}</span><span>${Number(result.score).toLocaleString("sv")}</span></li>
+          `).join("")}
+        </ul>
+        ${mismatch ? '<p class="fixture-lineup-note">Summan av skyttresultaten stämmer inte med lagets resultat.</p>' : ""}
+      ` : '<p class="fixture-lineup-note">Inga skyttresultat tillgängliga.</p>'}
+    </section>
+  `;
+}
+
 function renderTeamStandings(teamResults, search) {
   const snapshots = new Map();
   for (const result of teamResults) {
@@ -356,11 +395,18 @@ function renderSchedule(schedule, teamResults, search) {
           ? `${Number(match.home_score).toLocaleString("sv")}–${Number(match.away_score).toLocaleString("sv")}`
           : match ? "–" : "MÖTER";
         return `
-          <div class="fixture-row">
-            <span class="fixture-team">${escapeHtml(fixture.home_team)}</span>
-            <span class="${hasScore ? "fixture-score" : "fixture-vs"}">${scoreLabel}</span>
-            <span class="fixture-team">${escapeHtml(fixture.away_team)}</span>
-          </div>
+          <details class="fixture">
+            <summary class="fixture-row">
+              <span class="fixture-team">${escapeHtml(fixture.home_team)}</span>
+              <span class="${hasScore ? "fixture-score" : "fixture-vs"}">${scoreLabel}</span>
+              <span class="fixture-team fixture-team-away">${escapeHtml(fixture.away_team)}</span>
+              <span class="disclosure-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="fixture-lineups">
+              ${renderTeamArchers(fixture, fixture.home_team, match?.home_score)}
+              ${renderTeamArchers(fixture, fixture.away_team, match?.away_score)}
+            </div>
+          </details>
         `;
       }).join("")}
     </details>
@@ -558,29 +604,34 @@ function updateDataUpdated(metadata) {
 }
 
 async function loadData() {
-  const [scheduleResponse, resultsResponse, teamResultsResponse, metadata] = await Promise.all([
+  const [scheduleResponse, resultsResponse, teamResultsResponse, teamArcherResponse, metadata] = await Promise.all([
     fetch(`${DATA_PATH}schedule.json`),
     fetch(`${DATA_PATH}archer_results.json`),
     fetch(`${DATA_PATH}team_results.json`),
+    fetch(`${DATA_PATH}team_archer_results.json`),
     loadDataMetadata(),
   ]);
-  if (!scheduleResponse.ok || !resultsResponse.ok || !teamResultsResponse.ok) {
+  if (!scheduleResponse.ok || !resultsResponse.ok || !teamResultsResponse.ok || !teamArcherResponse.ok) {
     throw new Error("Resultatfilerna kunde inte hämtas.");
   }
-  [state.schedule, state.results, state.teamResults] = await Promise.all([
+  const [schedule, results, teamResults, teamArcherResults] = await Promise.all([
     scheduleResponse.json(),
     resultsResponse.json(),
     teamResultsResponse.json(),
+    teamArcherResponse.json(),
   ]);
   if (
-    !Array.isArray(state.schedule)
-    || !Array.isArray(state.results)
-    || !Array.isArray(state.teamResults)
+    !Array.isArray(schedule)
+    || !Array.isArray(results)
+    || !Array.isArray(teamResults)
+    || !Array.isArray(teamArcherResults)
   ) {
     throw new Error("Resultatfilerna har ett ogiltigt format.");
   }
+  [state.schedule, state.results, state.teamResults] = [schedule, results, teamResults];
   updateDataUpdated(metadata);
   state.matchResults = indexMatchResults(state.teamResults);
+  state.teamArcherResults = indexTeamArcherResults(teamArcherResults);
   initializeFilters();
 }
 
@@ -588,7 +639,7 @@ loadData().catch((error) => {
   console.error(error);
   document.querySelector(".content-panel").innerHTML = `
     <p class="empty-state">Kunde inte läsa resultatfilerna eller uppdateringsdatumet. Kontrollera att
-    data/parsed/schedule.json, data/parsed/archer_results.json, data/parsed/team_results.json och
-    data/parsed/metadata.json finns publicerade tillsammans med sidan.</p>
+    data/parsed/schedule.json, data/parsed/archer_results.json, data/parsed/team_results.json,
+    data/parsed/team_archer_results.json och data/parsed/metadata.json finns publicerade tillsammans med sidan.</p>
   `;
 });

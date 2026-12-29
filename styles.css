@@ -145,13 +145,21 @@ td { padding: 12px; border-top: 1px solid #f0f2ef; color: #354239; font-size: 12
 .round-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 15px; background: #f8f9f7; cursor: pointer; }
 .round-heading strong { color: var(--green); font-size: 12px; }
 .round-heading span { color: var(--muted); font-size: 11px; text-align: right; }
-.round-heading .disclosure-icon, .standings-group-heading .disclosure-icon { flex: 0 0 9px; width: 9px; height: 9px; border: solid var(--green); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.round-heading .disclosure-icon, .fixture-row .disclosure-icon, .standings-group-heading .disclosure-icon { flex: 0 0 9px; width: 9px; height: 9px; border: solid var(--green); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 details[open] > summary .disclosure-icon { transform: rotate(225deg); }
-.fixture-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(70px, auto) minmax(0, 1fr); align-items: center; gap: 12px; padding: 13px 15px; border-top: 1px solid #f0f2ef; }
+.fixture-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(70px, auto) minmax(0, 1fr) 9px; align-items: center; gap: 12px; min-height: 44px; padding: 13px 15px; border-top: 1px solid #f0f2ef; cursor: pointer; list-style: none; }
+.fixture-row::-webkit-details-marker { display: none; }
 .fixture-team { overflow: hidden; color: #354239; font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-.fixture-team:last-child { text-align: right; }
+.fixture-team-away { text-align: right; }
 .fixture-vs { color: var(--muted); font-size: 10px; font-weight: 750; text-align: center; letter-spacing: .08em; }
 .fixture-score { color: var(--green); font-size: 12px; font-weight: 750; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fixture-lineups { display: grid; gap: 14px; padding: 4px 15px 15px; }
+.fixture-lineup h4 { margin: 0 0 6px; color: var(--green); font-size: 12px; overflow-wrap: anywhere; }
+.fixture-archers { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.fixture-archers li { display: flex; justify-content: space-between; gap: 12px; color: #354239; font-size: 12px; }
+.fixture-archers li span:first-child { overflow-wrap: anywhere; }
+.fixture-archers li span:last-child { flex: none; font-variant-numeric: tabular-nums; }
+.fixture-lineup-note { margin: 6px 0 0; color: var(--muted); font-size: 11px; }
 .team-filter-row { justify-content: flex-end; padding: 14px 14px 0; }
 .standings-groups { display: grid; gap: 12px; margin-top: 12px; }
 .standings-group { overflow: hidden; border: 1px solid #edf0ec; border-radius: 9px; }

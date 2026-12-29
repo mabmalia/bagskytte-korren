@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import warnings
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any
@@ -95,22 +96,36 @@ def parse_archer_results(
 ) -> list[dict[str, Any]]:
     results: list[dict[str, Any]] = []
     current_club: str | None = None
+    counts: dict[str, int] = {}
+    base_names: dict[str, list[str]] = {}
+    for team in teams.values():
+        base = re.sub(r"\s+\d+$", "", team.casefold())
+        base_names.setdefault(base, []).append(team)
 
     for row in rows:
         archer = _text(_cell(row, 0))
-        normalized = archer.casefold()
-        if normalized in teams:
-            current_club = teams[normalized]
+        value = _cell(row, 1)
+        if archer and not _text(value):
+            normalized = archer.casefold()
+            candidates = base_names.get(normalized, [])
+            current_club = teams.get(normalized)
+            if current_club is None:
+                current_club = candidates[0] if len(candidates) == 1 else archer
             continue
 
-        score = _number(_cell(row, 1))
+        score = _number(value)
         if current_club and archer and score is not None:
+            counts[current_club] = counts.get(current_club, 0) + 1
+            if counts[current_club] > 3:
+                raise ValueError(f"Omg{round_number}: more than three archers for {current_club}")
             results.append({
                 "round": round_number,
                 "club": current_club,
                 "archer": archer,
                 "score": score,
             })
+        elif not archer:
+            current_club = None
 
     return results
 
@@ -255,13 +270,24 @@ def parse_workbook(
         if (match := ROUND_SHEET.fullmatch(name))
     }
     schedule_rounds = sorted({fixture["round"] for fixture in schedule})
+    unmatched_teams: set[str] = set()
     for round_number in schedule_rounds:
         if round_number not in round_sheets:
             raise ValueError(f"{path.name}: missing 'Omg{round_number}' sheet")
         _, rows = round_sheets[round_number]
-        results.extend(
-            {**metadata, **result}
-            for result in parse_archer_results(rows, teams, round_number)
+        try:
+            round_results = parse_archer_results(rows, teams, round_number)
+        except ValueError as error:
+            raise ValueError(f"{path.name}: {error}") from error
+        unmatched_teams.update(
+            result["club"] for result in round_results if result["club"].casefold() not in teams
+        )
+        results.extend({**metadata, **result} for result in round_results)
+
+    if unmatched_teams:
+        warnings.warn(
+            f"{path.name}: team headings not matched to fixtures: {', '.join(sorted(unmatched_teams))}",
+            stacklevel=2,
         )
 
     for round_number in sorted(round_sheets):

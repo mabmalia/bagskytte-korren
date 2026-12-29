@@ -253,6 +253,28 @@ test("opening a disclosure closes only siblings in its own group", async () => {
   assert.equal(standingTwo.open, true);
 });
 
+test("match and standings headings capitalize bow styles", async () => {
+  const { context, nodes } = await loadDashboard();
+  vm.runInContext(`
+    const fixtures = ["BAREBOW", "RECURVE"].map((style) => ({
+      season: "2026/2027", style, division: "Div 1", round: 1,
+      home_team: "Club A", away_team: "Club B", date_range: "",
+    }));
+    renderSchedule(fixtures, [], "");
+    renderTeamStandings(fixtures.map((fixture) => ({
+      ...fixture, standings: [{ club: "Club A", position: 1 }],
+    })), "");
+  `, context);
+
+  const schedule = nodes.get("#schedule-groups").innerHTML;
+  const standings = nodes.get("#team-standings").innerHTML;
+  for (const style of ["Barebow", "Recurve"]) {
+    assert.ok(schedule.includes(`<strong>${style} · Div 1 · Omgång 1</strong>`));
+    assert.ok(standings.includes(`<strong>${style} · Div 1</strong>`));
+    assert.ok(standings.includes(`aria-label="Lagställning ${style} · Div 1"`));
+  }
+});
+
 test("match details show the correct team's recorded scores and missing data", async () => {
   const { context, nodes } = await loadDashboard();
   vm.runInContext(`

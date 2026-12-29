@@ -74,6 +74,10 @@ function styleMatches(style, filter) {
   return !filter || style.toLocaleLowerCase("sv") === filter.toLocaleLowerCase("sv");
 }
 
+function formatBowStyle(style) {
+  return style.charAt(0).toLocaleUpperCase("sv") + style.slice(1).toLocaleLowerCase("sv");
+}
+
 function archerClassGroup(classCode) {
   const seniorClass = /^([RBCLT])[MW]$/i.exec(classCode);
   return seniorClass ? `${seniorClass[1].toUpperCase()}M/${seniorClass[1].toUpperCase()}W` : classCode;
@@ -343,7 +347,7 @@ function renderTeamStandings(teamResults, search) {
   const showSeason = unique(groups.map((group) => group.season)).length > 1;
 
   elements.standings.innerHTML = groups.map((group) => {
-    const title = [showSeason ? group.season : "", group.style, group.division]
+    const title = [showSeason ? group.season : "", formatBowStyle(group.style), group.division]
       .filter(Boolean)
       .join(" · ");
     const snapshotLabel = group.hasPlayed
@@ -416,7 +420,7 @@ function renderSchedule(schedule, teamResults, search) {
   elements.schedule.innerHTML = rounds.map((group) => `
     <details class="round-group">
       <summary class="round-heading">
-        <strong>${showSeason ? `${escapeHtml(group.season)} · ` : ""}${escapeHtml(group.style)} · ${escapeHtml(group.division)} · Omgång ${group.round}</strong>
+        <strong>${showSeason ? `${escapeHtml(group.season)} · ` : ""}${escapeHtml(formatBowStyle(group.style))} · ${escapeHtml(group.division)} · Omgång ${group.round}</strong>
         <span>${escapeHtml(group.date || "")} · ${group.fixtures.length} ${group.fixtures.length === 1 ? "match" : "matcher"}</span>
         <span class="disclosure-icon" aria-hidden="true"></span>
       </summary>

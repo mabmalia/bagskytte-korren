@@ -219,13 +219,13 @@ details[open] > summary .disclosure-icon { transform: rotate(225deg); }
   .standings-legend .standings-legend-points { display: block; }
   .standings-full-label { display: none; }
   .standings-mobile-label { display: inline; }
-  .standings-table th:nth-child(1), .standings-table td:nth-child(1) { width: 12%; text-align: center; }
+  .standings-table th:nth-child(1), .standings-table td:nth-child(1) { width: 9%; text-align: center; }
   .standings-table th:first-child { padding-inline: 3px; }
-  .standings-table th:nth-child(2), .standings-table td:nth-child(2) { width: 32%; }
-  .standings-table .standings-record { display: table-cell; width: 18%; }
+  .standings-table th:nth-child(2), .standings-table td:nth-child(2) { width: 43%; }
+  .standings-table .standings-record { display: table-cell; width: 20%; }
   .standings-table .standings-detail { display: none; }
-  .standings-table th:nth-child(8), .standings-table td:nth-child(8) { width: 19%; }
-  .standings-table th:nth-child(9), .standings-table td:nth-child(9) { width: 19%; }
+  .standings-table th:nth-child(8), .standings-table td:nth-child(8) { width: 17%; }
+  .standings-table th:nth-child(9), .standings-table td:nth-child(9) { width: 11%; }
   .standings-table th:nth-child(8), .standings-table th:nth-child(9) { text-align: right; }
   .standings-table .club-cell { overflow: visible; white-space: normal; line-height: 1.25; overflow-wrap: anywhere; }
   th, td { font-size: 11px; }

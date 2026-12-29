@@ -1,33 +1,66 @@
 # bagskytte-korren
-Parses, and visualizes Swedish Archery Federation Korren league results
+Parses and visualizes Swedish Archery Federation Korren league results.
+
+## Run locally
+
+From the repository root, start a local web server:
+
+```powershell
+python -m http.server 8000
+```
+
+Open <http://localhost:8000>. The page reads the existing JSON files in
+`data/parsed`; parsing the workbooks is only needed to update the data.
+
+## Prerequisites
+
+- Python and pip for the local server, parsers, and Python tests.
+- Node.js for the dashboard tests.
+
+The development environment has Python 3.11 and Node.js 24. Supported
+version ranges have not been established.
 
 ## Export workbook data
 
-Install dependencies and run the parser:
+Download the result workbooks from the
+[Swedish Archery Federation's Korren page](https://www.bagskytte.se/tavlingar--resultat/korren).
+Put team division workbooks (filenames beginning with `Inne-`) in
+`data/raw/winter/team`, and individual junior and senior workbooks in
+`data/raw/winter/individual`.
+
+Install dependencies and run the team parser:
 
 ```powershell
 python -m pip install -r requirements.txt
-python scripts/parse_results.py
+python scripts\parse_results.py
 ```
 
-Put Korren division workbooks (filenames beginning with `Inne-`) in
-`data/raw/winter/team`. The script writes
+The script writes
 `data/parsed/schedule.json`, `data/parsed/team_archer_results.json`, and
 `data/parsed/team_results.json`, including round match scores and standings.
 Override the folders with `--input-dir` and `--output-dir`.
 
-Individual junior and senior workbooks in `data/raw/winter/individual` are
-parsed separately with:
+Parse individual workbooks separately with:
 
 ```powershell
-python scripts/parse_individual_results.py
+python scripts\parse_individual_results.py
 ```
 
 This writes `data/parsed/archer_results.json`, with one record per archer and
 round, including class, position, and season total. Zero-score rounds are
-omitted because they indicate that no points were submitted. Each parser also
-updates `data/parsed/metadata.json`; run both parsers before publishing so the
-page can show the latest result update date.
+omitted because they indicate that no points were submitted. Override the input
+folder with `--input-dir` and the output file with `--output-file`. Each parser
+also updates `data/parsed/metadata.json`; run both parsers before publishing so
+the page can show the latest result update date.
+
+## Tests
+
+After installing the Python dependencies, run the tests from the repository root:
+
+```powershell
+python -m unittest discover -s tests
+node --test tests\test_dashboard.js
+```
 
 ## GitHub Pages
 
@@ -38,11 +71,16 @@ the repository settings and publish from the `main` branch, root folder.
 Re-run the parser and publish the updated JSON files whenever new results are
 available.
 
+## Contributing and license
+
+Report problems or propose changes through the repository's issues or pull
+requests. No license file is currently included; contact the project owner
+about reuse permissions.
+
 ## Data Quality
 
 The results come from manually maintained Excel workbooks, and the individual
-results parser does not correct the problems below. The figures are based on the
-files up to 2026/2027, round 3.
+results parser does not correct the problems below.
 
 ### Club names
 
@@ -60,8 +98,7 @@ Each spelling counts as a separate club, so the **KLUBBAR** card is too high (at
 least 9 extra clubs in 2026/2027). It can also split one archer into several
 rows in Skytteliga, and a club search misses the other spellings.
 
-Some clubs also appear as both `BK` and `BSK`. It is not known whether these are
-the same club.
+Some clubs also appear as both `BK` and `BSK`.
 
 ### Classes in the senior lists (Seniorbästalistan)
 

@@ -112,6 +112,9 @@ about reuse permissions.
 
 ## Data Quality
 
+See [raw data issues](data/RAW_DATA_ISSUES.md) for workbook and cell locations
+to investigate.
+
 The results come from manually maintained Excel workbooks, and the individual
 results parser does not correct the problems below.
 

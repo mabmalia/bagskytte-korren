@@ -11,6 +11,8 @@ python -m http.server 8000
 
 Open <http://localhost:8000>. The page reads the existing JSON files in
 `data/parsed`; parsing the workbooks is only needed to update the data.
+Select a winter or summer season to see its results. The update date reflects
+the selected season's dataset.
 Skytteligan shows rounds reported for each season. Missing scores are
 displayed as 0 but do not count toward the average. On mobile, select an archer
 to expand the round results.
@@ -35,7 +37,7 @@ Install dependencies and run the team parser:
 
 ```powershell
 python -m pip install -r requirements.txt
-python scripts\parse_results.py
+python scripts\parse_winter_results.py
 ```
 
 The script writes
@@ -50,7 +52,7 @@ the same team and round.
 Parse individual workbooks separately with:
 
 ```powershell
-python scripts\parse_individual_results.py
+python scripts\parse_winter_individual_results.py
 ```
 
 This writes `data/parsed/archer_results.json`, with one record per archer and
@@ -59,6 +61,30 @@ omitted because they indicate that no points were submitted. Override the input
 folder with `--input-dir` and the output file with `--output-file`. Each parser
 also updates `data/parsed/metadata.json`; run both parsers before publishing so
 the page can show the latest result update date.
+
+### Summer results
+
+Put summer team and individual workbooks in `data/raw/summer/team` and
+`data/raw/summer/individual`, respectively, then run:
+
+```powershell
+python scripts\parse_summer_results.py
+```
+
+This writes the same four result datasets and a separate metadata file to
+`data/parsed/summer`. Summer seasons use their year (for example, `2023`);
+the default output does not overwrite winter data. Use `--team-input-dir`,
+`--individual-input-dir`, or `--output-dir` to override these paths.
+Unmatched team headings and round matches missing from the schedule are
+retained and reported as warnings, as are repeated individual entries with
+the same archer, club, class, and round. Warnings identify the workbook,
+sheet, cells, and recorded values to help correct the source; possible
+schedule matches are suggestions, not automatic corrections. Re-run the
+parser after editing the raw files. As with winter results, more than three
+archer scores for a team in a round are rejected.
+
+Repeated individual entries are preserved as recorded and can lead to
+duplicate round scores and incorrect averages until the source is corrected.
 
 ## Tests
 
@@ -72,8 +98,8 @@ node --test tests\test_dashboard.js
 ## GitHub Pages
 
 The static results page is in the repository root and reads the JSON files
-from `data/parsed`. The season filter defaults to the current season when
-available, otherwise the newest season in the data. Enable GitHub Pages in
+from `data/parsed`. The season filter defaults to the latest available season,
+ordering each summer before the winter that follows it. Enable GitHub Pages in
 the repository settings and publish from the `main` branch, root folder.
 Re-run the parser and publish the updated JSON files whenever new results are
 available.

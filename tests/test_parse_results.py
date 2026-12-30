@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.parse_results import (
+from scripts.parse_winter_results import (
     parse_archer_results,
     parse_schedule,
     parse_team_results,

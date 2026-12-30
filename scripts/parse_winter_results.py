@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export Korren schedules, archer scores and team results from Excel workbooks."""
+"""Export winter Korren schedules, archer scores and team results from Excel workbooks."""
 
 from __future__ import annotations
 

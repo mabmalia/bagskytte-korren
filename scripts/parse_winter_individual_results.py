@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export junior and senior Korren archer scores from individual workbooks."""
+"""Export junior and senior winter Korren archer scores from individual workbooks."""
 
 from __future__ import annotations
 

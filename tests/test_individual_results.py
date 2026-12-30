@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.parse_individual_results import parse_junior_rows, parse_senior_rows
+from scripts.parse_winter_individual_results import parse_junior_rows, parse_senior_rows
 
 
 class IndividualResultParserTests(unittest.TestCase):

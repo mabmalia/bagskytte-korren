@@ -6,6 +6,7 @@ const state = {
   teamResults: [],
   matchResults: new Map(),
   teamArcherResults: new Map(),
+  metadata: {},
   activeTab: "archers",
   archerPage: 1,
 };
@@ -575,19 +576,20 @@ function handleSingleDisclosure(event) {
 
 function initializeFilters() {
   const seasons = unique(state.schedule.map((fixture) => fixture.season).filter(Boolean))
-    .sort((a, b) => Number(b.slice(0, 4)) - Number(a.slice(0, 4)));
+    .sort((a, b) => Number(b.slice(0, 4)) - Number(a.slice(0, 4))
+      || Number(b.includes("/")) - Number(a.includes("/")));
   const seasonOptions = seasons.map((value) => [
     value,
-    /^\d{4}\/\d{4}$/.test(value) ? `${value} (vinter)` : value,
+    /^\d{4}\/\d{4}$/.test(value) ? `${value} (vinter)`
+      : /^\d{4}$/.test(value) ? `${value} (sommar)` : value,
   ]);
   elements.season.replaceChildren(...seasonOptions.map(([value, label]) => new Option(label, value)));
-  const now = new Date();
-  const seasonStart = now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1;
-  const currentSeason = `${seasonStart}/${seasonStart + 1}`;
-  elements.season.value = seasons.includes(currentSeason) ? currentSeason : seasons[0] || "";
+  elements.season.value = seasons[0] || "";
   elements.style.value = "";
+  updateDataUpdated(state.metadata[seasonKind(elements.season.value)]);
 
   elements.season.addEventListener("change", () => {
+    updateDataUpdated(state.metadata[seasonKind(elements.season.value)]);
     updateStyles();
     updateClasses();
     updateScheduleDivisions();
@@ -647,8 +649,12 @@ function initializeFilters() {
   setActiveTab(state.activeTab);
 }
 
-async function loadDataMetadata() {
-  const response = await fetch(`${DATA_PATH}metadata.json`);
+function seasonKind(season) {
+  return /^\d{4}$/.test(season) ? "summer" : "winter";
+}
+
+async function loadDataMetadata(dataPath) {
+  const response = await fetch(`${dataPath}metadata.json`);
   if (response.status === 404) return null;
   if (!response.ok) throw new Error("Uppdateringsdatumet kunde inte hämtas.");
   const metadata = await response.json();
@@ -680,13 +686,13 @@ function updateDataUpdated(metadata) {
   }).format(lastUpdated)}`;
 }
 
-async function loadData() {
+async function loadSeasonData(dataPath) {
   const [scheduleResponse, resultsResponse, teamResultsResponse, teamArcherResponse, metadata] = await Promise.all([
-    fetch(`${DATA_PATH}schedule.json`),
-    fetch(`${DATA_PATH}archer_results.json`),
-    fetch(`${DATA_PATH}team_results.json`),
-    fetch(`${DATA_PATH}team_archer_results.json`),
-    loadDataMetadata(),
+    fetch(`${dataPath}schedule.json`),
+    fetch(`${dataPath}archer_results.json`),
+    fetch(`${dataPath}team_results.json`),
+    fetch(`${dataPath}team_archer_results.json`),
+    loadDataMetadata(dataPath),
   ]);
   if (!scheduleResponse.ok || !resultsResponse.ok || !teamResultsResponse.ok || !teamArcherResponse.ok) {
     throw new Error("Resultatfilerna kunde inte hämtas.");
@@ -705,10 +711,20 @@ async function loadData() {
   ) {
     throw new Error("Resultatfilerna har ett ogiltigt format.");
   }
-  [state.schedule, state.results, state.teamResults] = [schedule, results, teamResults];
-  updateDataUpdated(metadata);
+  return { schedule, results, teamResults, teamArcherResults, metadata };
+}
+
+async function loadData() {
+  const [winter, summer] = await Promise.all([
+    loadSeasonData(DATA_PATH),
+    loadSeasonData(`${DATA_PATH}summer/`),
+  ]);
+  state.schedule = [...winter.schedule, ...summer.schedule];
+  state.results = [...winter.results, ...summer.results];
+  state.teamResults = [...winter.teamResults, ...summer.teamResults];
+  state.metadata = { winter: winter.metadata, summer: summer.metadata };
   state.matchResults = indexMatchResults(state.teamResults);
-  state.teamArcherResults = indexTeamArcherResults(teamArcherResults);
+  state.teamArcherResults = indexTeamArcherResults([...winter.teamArcherResults, ...summer.teamArcherResults]);
   initializeFilters();
 }
 
@@ -717,6 +733,6 @@ loadData().catch((error) => {
   document.querySelector(".content-panel").innerHTML = `
     <p class="empty-state">Kunde inte läsa resultatfilerna eller uppdateringsdatumet. Kontrollera att
     data/parsed/schedule.json, data/parsed/archer_results.json, data/parsed/team_results.json,
-    data/parsed/team_archer_results.json och data/parsed/metadata.json finns publicerade tillsammans med sidan.</p>
+    data/parsed/team_archer_results.json och motsvarande filer i data/parsed/summer finns publicerade tillsammans med sidan.</p>
   `;
 });

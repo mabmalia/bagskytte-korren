@@ -16,11 +16,13 @@ async function loadDashboard() {
           textContent: "",
           innerHTML: "",
           listeners: {},
-          replaceChildren(option) { this.value = option.value; },
-          add() {},
+          options: [],
+          attributes: {},
+          replaceChildren(...options) { this.options = options; this.value = options[0]?.value || ""; },
+          add(option) { this.options.push(option); },
           addEventListener(type, handler) { this.listeners[type] = handler; },
-          setAttribute() {},
-          removeAttribute() {},
+          setAttribute(name, value) { this.attributes[name] = value; },
+          removeAttribute(name) { delete this.attributes[name]; },
         });
       }
       return nodes.get(selector);
@@ -44,6 +46,7 @@ async function loadDashboard() {
 
 test("points card matches the filtered Skytteliga totals", async () => {
   const { context, nodes } = await loadDashboard();
+  vm.runInContext('state.results = state.results.filter((result) => result.season.includes("/"))', context);
   nodes.get("#season-filter").value = "2025/2026";
   nodes.get("#search-input").value = "Jimmy Pålson";
   vm.runInContext("render(true)", context);
@@ -72,6 +75,83 @@ test("points card matches the filtered Skytteliga totals", async () => {
   vm.runInContext("render(true)", context);
   assert.equal(nodes.get("#stat-points").textContent, "0");
   assert.equal(nodes.get("#archer-rows").innerHTML, "");
+});
+
+test("summer seasons load separately with their own results and update date", async () => {
+  const { context, nodes } = await loadDashboard();
+  const season = nodes.get("#season-filter");
+  assert.ok(season.options.some((option) => option.value === "2026" && option.label === "2026 (sommar)"));
+  assert.ok(season.options.some((option) => option.value === "2026/2027" && option.label === "2026/2027 (vinter)"));
+
+  vm.runInContext(`
+    state.metadata.winter = {
+      individual_results_updated_at: "2025-01-01T00:00:00Z",
+      schedule_updated_at: "2025-01-01T00:00:00Z",
+      team_results_updated_at: "2025-01-01T00:00:00Z",
+    };
+    state.metadata.summer = {
+      individual_results_updated_at: "2026-01-01T00:00:00Z",
+      schedule_updated_at: "2026-01-01T00:00:00Z",
+      team_results_updated_at: "2026-01-01T00:00:00Z",
+    };
+  `, context);
+  season.value = "2026";
+  season.listeners.change();
+  assert.equal(nodes.get("#data-updated").attributes.datetime, "2026-01-01T00:00:00.000Z");
+  assert.ok(Number(nodes.get("#fixture-count").textContent) > 0);
+  assert.ok(nodes.get("#archer-rows").innerHTML.includes("archer-result-row"));
+  assert.equal(vm.runInContext(`
+    (() => {
+      const data = filteredData();
+      return data.schedule.length > 0 && data.results.length > 0 && data.teamResults.length > 0
+        && [...data.schedule, ...data.results, ...data.teamResults].every((item) => item.season === "2026")
+        && data.schedule.some((fixture) => {
+          const match = state.matchResults.get(matchResultKey(
+            fixture.season, fixture.style, fixture.division, fixture.round, fixture.home_team, fixture.away_team,
+          ));
+          return match && match.home_score !== null
+            && state.teamArcherResults.has(teamArcherResultKey(
+              fixture.season, fixture.style, fixture.division, fixture.round, fixture.home_team,
+            ));
+        });
+    })()
+  `, context), true);
+
+  season.value = "2026/2027";
+  season.listeners.change();
+  assert.equal(nodes.get("#data-updated").attributes.datetime, "2025-01-01T00:00:00.000Z");
+  assert.equal(vm.runInContext('filteredData().schedule.every((fixture) => fixture.season === "2026/2027")', context), true);
+});
+
+test("the latest available season is selected in summer and winter order", async () => {
+  const { context, nodes } = await loadDashboard();
+  vm.runInContext(`
+    state.schedule = state.schedule.filter((fixture) =>
+      fixture.season === "2026" || fixture.season === "2026/2027",
+    );
+    initializeFilters();
+  `, context);
+  const season = nodes.get("#season-filter");
+  assert.equal(season.value, "2026/2027");
+  assert.deepEqual(Array.from(season.options, (option) => option.value), ["2026/2027", "2026"]);
+
+  vm.runInContext(`
+    state.schedule.push({ ...state.schedule[0], season: "2027" });
+    initializeFilters();
+  `, context);
+  assert.equal(season.value, "2027");
+  assert.deepEqual(Array.from(season.options, (option) => option.value), ["2027", "2026/2027", "2026"]);
+});
+
+test("missing summer result files surface a loading error", async () => {
+  const { context } = await loadDashboard();
+  context.fetch = async (url) => {
+    if (url.endsWith("schedule.json")) return { ok: false };
+    if (url.endsWith("metadata.json")) return { ok: true, json: async () => ({}) };
+    return { ok: true, json: async () => [] };
+  };
+  await assert.rejects(vm.runInContext('loadSeasonData("./data/parsed/summer/")', context),
+    /Resultatfilerna kunde inte hämtas/);
 });
 
 test("archer card counts each name once across junior and senior results", async () => {
